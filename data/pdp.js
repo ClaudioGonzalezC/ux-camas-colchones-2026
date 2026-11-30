@@ -80,8 +80,22 @@
     const rating = $('.pdp-info .rating');
     if (bloqueTipos.children.length > 2) rating.insertAdjacentElement('afterend', bloqueTipos);
 
+    // El chip del tipo actual sigue a la medida (y a la base) elegida, para que nunca muestre otro precio que la ficha
+    const chipActual = bloqueTipos.querySelector('.pdp-tipo-chip.active');
+    const actualizarPrecioSinChip = actualizarPrecio;
+    window.actualizarPrecio = function () {
+        actualizarPrecioSinChip();
+        const x = PDP_DATA.tamanos[medidaActual];
+        if (chipActual && x) chipActual.textContent = TIPO_CHIP[tipoKey] + ' $' + x.precio.toLocaleString('es-CL');
+    };
+
     // ---- 3. El colchón New style 6 de 2 Plazas ya es la ficha completa: solo se le agregó el puente y los enlaces ----
-    if (esNS6 && tipoKey === 'colchon' && tamano === '2-plazas') return;
+    // Su HTML parte en 150 x 200cm; si la URL trae otra medida (p. ej. 150 x 190cm desde Líneas), se elige esa.
+    if (esNS6 && tipoKey === 'colchon' && tamano === '2-plazas') {
+        const pill = medidaParam && [...$$('.tamano-colchon .firme')].find(p => p.dataset.medida === medidaParam);
+        if (pill && !pill.classList.contains('selected')) pill.click(); else actualizarPrecio();
+        return;
+    }
 
     // ---- 4. Encabezado ----
     document.title = nombreCompleto + ' | Rosen';
