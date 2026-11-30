@@ -134,7 +134,16 @@
               limite: 'El dataset de GA4 no tiene clics del home, así que las cifras de acceso (1.622 y 9.238) no se pudieron ratificar y no deben citarse como medidas. El orden de las secciones es decisión de diseño.',
               solidez: 'Baja (acceso, sin ratificar) · Alta (clics de recomendador, ayudas y filtro)',
               medir: 'Sesiones que entran a la Guía desde el menú y desde la portada. Para eso hace falta incorporar los clics del home al dataset.',
-              fuente: 'Análisis v1 (acceso, no ratificado) y GA4 (exportado a BigQuery), 24-11-2026.' }
+              fuente: 'Análisis v1 (acceso, no ratificado) y GA4 (exportado a BigQuery), 24-11-2026.' },
+            { id: 'G13', decision: 'D4', sel: ['#servDespacho h3'], tipo: 'parcial', pos: 'texto', titulo: 'Despacho y devoluciones en la Guía',
+              propone: 'Entre los servicios del final, "Despacho a domicilio" (desde $29.990, fecha a elegir al comprar, armado incluido en las camas) y "Cambios y devoluciones" (30 días corridos). Reemplazan un segundo acceso a tiendas y el "Servicio de armado" suelto. La vista rápida de la vista previa muestra lo mismo bajo sus botones.',
+              datos: 'Montos y condiciones publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
+              porque: 'La Guía es la puerta de entrada: responder ahí cuánto cuesta el despacho y cómo se devuelve quita dos dudas antes de que la persona elija un modelo.',
+              limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. Los servicios están al final de la página, donde llega menos gente; la vista rápida lo acerca. Es un "desde" de la Región Metropolitana.',
+              refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
+              solidez: 'Media (montos publicados, con contradicciones entre páginas)',
+              medir: 'Clics en "Despacho a domicilio" y "Cambios y devoluciones" de los servicios y en "Ver condiciones" de la vista rápida.',
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' }
         ],
         lineas: [
             { id: 'M1', sel: ['#hyRes'], tipo: 'datos', pos: 'texto', titulo: 'Modelos también es página de entrada',
@@ -183,7 +192,16 @@
               datos: SIN_DATO,
               porque: 'Es una decisión de diseño: "Modelos" describe lo que la página lista, y las líneas quedan como filtro.',
               solidez: '—',
-              medir: 'Uso de las pestañas.' }
+              medir: 'Uso de las pestañas.' },
+            { id: 'M7', decision: 'C4', sel: ['#confianza'], tipo: 'parcial', titulo: 'Despacho y devoluciones sobre los resultados',
+              propone: 'Sobre la grilla de modelos, dos líneas: el costo de despacho desde el que se parte y el plazo de cambios y devoluciones, con enlace a las condiciones. Las mismas dos líneas van en la vista rápida.',
+              datos: 'Montos y condiciones publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
+              porque: 'Quien compara modelos ya está pensando en el total y en si podrá devolverlo. Saberlo desde la lista evita que esa duda aparezca recién en el carro.',
+              limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. Es un "desde" de la Región Metropolitana; el costo exacto depende de la comuna, y las páginas de rosen.cl se contradicen en algunos puntos de cobertura.',
+              refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
+              solidez: 'Media (montos publicados, con contradicciones entre páginas)',
+              medir: 'Clics en "Ver condiciones" y abandono del carro en el paso de despacho, antes y después.',
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' }
         ],
         pdp: [
             { id: 'F1', decision: 'C4', sel: ['#medidas'], tipo: 'datos', titulo: 'Primero la medida',
