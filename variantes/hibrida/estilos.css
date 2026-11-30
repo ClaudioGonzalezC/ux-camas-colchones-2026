@@ -704,3 +704,6 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .wrap-pdp { max-width: 1500px; padding: 0 40px; }
 
 @media (max-width: 760px) { .ux-bloque { padding-top: 48px; scroll-margin-top: -16px; } }
+
+/* "La innovación del descanso" va a todo lo ancho, bajo la ficha y sobre "Si dudas, mira también"; la imagen (772 px de origen) se limita para no pixelarse */
+.hy-capas { max-width: 880px; margin-inline: auto; } .hy-capas > h2, .hy-capas-sub { text-align: center; } .hy-capas-txt { text-align: left; }

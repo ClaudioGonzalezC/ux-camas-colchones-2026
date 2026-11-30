@@ -250,12 +250,12 @@ function iniciar() {
         '<a class="ux-val" href="#preguntas" id="verOpiniones">' + HY.estrellas(item.calificacion) + '<span>' + item.calificacion.toString().replace('.', ',') + ' · ' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></a>' +
         '<div class="ux-pdp-precio" id="precio" aria-live="polite"></div><p class="ux-cuotas" id="cuotas"></p>' +
         '<p class="hy-entrega">' + ICO_ENTREGA + '<span>Despacho a domicilio o retiro en tienda, según tu comuna</span></p></div>' +
-        seccionesFicha() + capasSec +
+        seccionesFicha() +
 
         '<section class="ux-bloque" id="preguntas"><h2>Más información</h2>' + masInfo() +
           '<h3 style="font-size:var(--t-h3);margin:28px 0 8px">Preguntas frecuentes</h3><div class="ux-acordeon">' +
           FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div></section>' +
-      '</div></div>' +
+      '</div></div>' + capasSec +
 
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
     '<div class="ux-carrusel" tabindex="0" role="region" aria-label="Alternativas (desliza para ver más)">' + alts.map(a => HY.tarjeta(a, { extra: dif(a) })).join('') + '</div></section>' +
