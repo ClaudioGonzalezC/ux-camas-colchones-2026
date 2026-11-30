@@ -211,9 +211,9 @@ function iniciar() {
 
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Medidas y precios</h2>' + medirLink + '</div><div class="ux-filas">' +
           tamanos.map(t => t.id === item.id ? fila('a', 'aria-current="true" href="' + Cat.hrefPdp(HY.RUTA, t) + '" onclick="return false"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio)) : fila('a', 'href="' + Cat.hrefPdp(HY.RUTA, t) + '"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio))).join('') + '</div>' +
-          (medidas.length > 1 ? '<h3 style="font-size:24px;margin:22px 0 10px">Largo</h3><div class="ux-filas" id="segMedida"></div>' : '') +
-          (baseElegible ? '<h3 style="font-size:24px;margin:22px 0 10px">Base</h3><div class="ux-filas" id="segBase"></div>' : (claves.length ? '<p class="ux-meta" style="margin-top:14px">Base ' + claves[0] + '</p>' : '')) +
-          (basesTam.length ? '<h3 style="font-size:24px;margin:22px 0 4px">Complementa con una base</h3><details class="hy-porque"><summary>¿Por qué agregar una base?</summary><p>Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.</p></details><div class="ux-filas" id="segBaseC" style="margin-top:10px"></div>' : '') +
+          (medidas.length > 1 ? '<h3 style="font-size:var(--t-h3);margin:22px 0 10px">Largo</h3><div class="ux-filas" id="segMedida"></div>' : '') +
+          (baseElegible ? '<h3 style="font-size:var(--t-h3);margin:22px 0 10px">Base</h3><div class="ux-filas" id="segBase"></div>' : (claves.length ? '<p class="ux-meta" style="margin-top:14px">Base ' + claves[0] + '</p>' : '')) +
+          (basesTam.length ? '<h3 style="font-size:var(--t-h3);margin:22px 0 4px">Complementa con una base</h3><details class="hy-porque"><summary>¿Por qué agregar una base?</summary><p>Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.</p></details><div class="ux-filas" id="segBaseC" style="margin-top:10px"></div>' : '') +
           otrosTipos(t => Cat.hrefPdp(HY.RUTA, t)) +
         '</section>' +
 
@@ -253,7 +253,7 @@ function iniciar() {
         seccionesFicha() + capasSec +
 
         '<section class="ux-bloque" id="preguntas"><h2>Más información</h2>' + masInfo() +
-          '<h3 style="font-size:24px;margin:28px 0 8px">Preguntas frecuentes</h3><div class="ux-acordeon">' +
+          '<h3 style="font-size:var(--t-h3);margin:28px 0 8px">Preguntas frecuentes</h3><div class="ux-acordeon">' +
           FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div></section>' +
       '</div></div>' +
 
