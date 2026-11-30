@@ -152,9 +152,7 @@ function iniciar() {
     // "Ver medidas" (solo si hay imagen con medidas para lo elegido) y "Cómo medir tu colchón", junto al título de la selección
     const medirLink = '<span class="hy-h2-l"><button type="button" class="ux-link" id="verMedidas" data-ver-medidas hidden>Ver medidas</button>' +
         (item.tipoKey === 'colchon' ? '<button type="button" class="ux-link" id="medirBtn">Cómo medir tu colchón</button>' : '') + '</span>';
-    const navCapas = CAPAS.length ? [['capas', 'Por dentro']] : [];
-    const navVideo = [];
-    const PORQUE_BASE = 'Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.';
+        const PORQUE_BASE = 'Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.';
     const ICO_SIN_BASE = '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="16" width="38" height="12" rx="2"/><path d="M9 28v8M39 28v8M5 22h38"/></svg>';
     const ICO_FLECHA = '<svg class="fb-flecha" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
     const nav = lista => '<nav class="ux-nav ux-vidrio" id="secNav" aria-label="Secciones de la ficha">' + lista.map(x => '<a href="#' + x[0] + '">' + x[1] + '</a>').join('') + '</nav>';
@@ -177,7 +175,7 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fa-grupo" id="fBaseG"><div class="fa-gh"><h3>Base <small>(opcional)</small></h3></div><details class="hy-porque"><summary>¿Por qué agregar una base?</summary><p>' + PORQUE_BASE + '</p></details>' +
             '<div class="fa-tira" id="fBaseC" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fa-card') + basesTam.map(b => tarjetaBase(b, 'fa-card')).join('') + '</div>' +
             '<p class="ux-meta" id="fBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat(navCapas, [['preguntas', 'Más información']], navVideo)) +
+        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat([['preguntas', 'Más información']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Arma tu compra</h2>' + medirLink + '</div>' + tamL + grupoLargo('Largo') + grupoBaseCama + baseL + otrosTipos(hrefF) +
           '<div class="fa-nota" id="fNota" role="group" aria-label="Resumen de tu compra" aria-live="polite"></div></section>' +
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><dl class="fa-hechos">' + hechos.map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' + lineaTxt + pitch + '</section>' + firmezaSec;
@@ -200,14 +198,14 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fb-base" id="fbBase"><button type="button" class="fb-base-btn" id="fbBaseBtn" aria-expanded="false" aria-controls="fbBaseGrid"><span><strong>Agregar una base</strong><small>Opcional</small></span><span class="fb-base-sel" id="fbBaseSel">Sin base</span>' + ICO_FLECHA + '</button>' +
             '<div id="fbBaseGrid" hidden><p class="fb-why">' + PORQUE_BASE + '</p><div class="fb-grid" id="fbBaseG" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fb-tile') + basesTam.map(b => tarjetaBase(b, 'fb-tile')).join('') + '</div></div>' +
             '<p class="ux-meta" id="fbBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen']].concat(navCapas, [['preguntas', 'Más información']], navVideo)) +
+        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen']].concat([['preguntas', 'Más información']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Elige tu tamaño</h2>' + medirLink + '</div>' + tabla + grupoLargo('Largo') + grupoBaseCama + baseL +
           '<p class="fb-sel" id="fbSel" aria-live="polite"></p></section>' +
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><div class="fb-res"><dl class="fa-hechos fb-h2">' + hechos.slice(0, 2).map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' +
           '<div class="fb-esc">' + HY.escala('Firmeza', item.firmezaN) + HY.escala('Adaptación', item.adaptacion) + '</div></div>' + lineaTxt + pitch + '</section>';
     }
 
-    function seccionActual() { return nav([['medidas', 'Medidas y precios'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat(navCapas, [['preguntas', 'Más información']], navVideo)) +
+    function seccionActual() { return nav([['medidas', 'Medidas y precios'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat([['preguntas', 'Más información']])) +
 
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Medidas y precios</h2>' + medirLink + '</div><div class="ux-filas">' +
           tamanos.map(t => t.id === item.id ? fila('a', 'aria-current="true" href="' + Cat.hrefPdp(HY.RUTA, t) + '" onclick="return false"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio)) : fila('a', 'href="' + Cat.hrefPdp(HY.RUTA, t) + '"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio))).join('') + '</div>' +
@@ -341,7 +339,7 @@ function iniciar() {
     // La sección visible se marca en la navegación
     const enlaces = [...document.querySelectorAll('#secNav a')];
     const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) enlaces.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false')); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    ['resumen-d', 'medidas', 'firmeza', 'capas', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
+    ['resumen-d', 'medidas', 'firmeza', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
 }
 </script>
 <script src="variantes/hibrida/notas.js"></script>
