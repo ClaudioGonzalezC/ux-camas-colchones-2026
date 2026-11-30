@@ -44,7 +44,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .v-migas [aria-current] { color: var(--pri); font-weight: 600; }
 .v-nav { list-style: none; display: flex; gap: 4px; margin-left: auto; }
 .v-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-weight: 600; font-size: 13.5px; border-bottom: 2px solid transparent; }
-.v-nav a:hover { color: var(--acc-osc); } .v-nav a[aria-current="page"] { border-bottom-color: var(--oferta); }
+.v-nav a:hover { color: var(--acc-osc); } .v-nav a[aria-current="page"] { border-bottom-color: var(--sec); }
 
 /* El carro usa la bolsa que ya dibuja el encabezado: un botón invisible encima, con el contador */
 .v-top-wrap { position: relative; }
