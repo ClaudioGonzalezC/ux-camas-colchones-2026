@@ -693,6 +693,7 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 
 /* Ficha con el ancho y la proporción de la v1: contenido de hasta 1500 px, galería 1,5 : información 1 */
 .wrap-pdp { max-width: 1500px; padding: 0 40px; }
+@media (max-width: 760px) { .wrap-pdp { padding-left: 16px; padding-right: 16px; } }
 
 @media (max-width: 760px) { .ux-bloque { padding-top: 48px; scroll-margin-top: -16px; } }
 
@@ -717,3 +718,40 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-ent-chev { margin-left: auto; color: var(--t2); display: grid; }
 .hy-ent-ops li.off { opacity: .45; } .hy-ent-ops li.off strong { color: var(--gris-marca); }
 @media (max-width: 420px) { .hy-ent-ops strong { font-size: 13px; } .hy-ent-ops small, .hy-ent-ops a { font-size: 12px; } .hy-ent-ops { gap: 6px; padding-inline: 6px; } }
+
+/* Ficha: puntos clave, zona de compra en la página, ficha técnica con imagen y secciones abiertas (Baymard) */
+.hy-puntos { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--borde); border-radius: 10px; }
+.hy-puntos h2 { margin: 0 0 10px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--t2); }
+.hy-pk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 0 0 14px; } .hy-pk dt { font-size: 12.5px; color: var(--t2); } .hy-pk dd { margin: 0; font-weight: 600; font-size: 15px; }
+.hy-pk .hy-pk-w { grid-column: 1 / -1; } .hy-pk .hy-pk-w dd { font-weight: 500; font-size: 14.5px; }
+.hy-pk-e { display: grid; gap: 8px; } .hy-pk-e .ux-escala { grid-template-columns: 170px 1fr; }
+.hy-comprar { margin-top: 26px; padding: 18px; border: 1px solid var(--borde); border-radius: 10px; background: #fff; }
+.hy-comprar-r { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hy-comprar-r span { font-size: 14px; color: var(--t2); } .hy-comprar-r strong { font: 700 var(--t-precio-s) var(--serif); white-space: nowrap; }
+.hy-comprar-a { display: flex; gap: 12px; margin-top: 14px; } .hy-comprar-a .v-btn { flex: 1; min-height: 52px; }
+.hy-comprar .hy-ent { margin-top: 16px; }
+.hy-devol { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; color: var(--sec); } .hy-devol svg { flex: none; margin-top: 1px; } .hy-devol a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-devol a:hover { color: var(--oferta); }
+.ux-compra { transition: transform .25s, opacity .25s; } .ux-compra.hy-fuera { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ux-compra { transition: none; } }
+.hy-ft-w.con-img { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.hy-ft-img { margin: 0; } .hy-ft-img img { display: block; width: 100%; height: auto; background: var(--acc-tenue); border: 1px solid var(--borde); } .hy-ft-img figcaption { margin-top: 6px; }
+@media (max-width: 640px) { .hy-ft-w.con-img { grid-template-columns: 1fr; } .hy-pk-e .ux-escala { grid-template-columns: 140px 1fr; } }
+#descripcion p + p { margin-top: 10px; }
+/* Ficha técnica como tabla de una columna, etiqueta a la izquierda (Baymard) */
+.hy-ft { grid-template-columns: 1fr; max-width: none; } .hy-ft div { display: flex; justify-content: space-between; gap: 16px; } .hy-ft dd { text-align: right; }
+@media (max-width: 640px) { .hy-ft { grid-template-columns: 1fr; } }
+.hy-ft dd { font-size: 14.5px; } .hy-ft dt { font-size: 13px; }
+
+/* Móvil: botones a todo el ancho (salvo los que comparten fila con otro control, como la barra fija de compra o "Cerrar" en el comparador) */
+@media (max-width: 760px) {
+    .v-btn { width: 100%; }
+    .ux-compra .v-btn, .ux-cmp-h .v-btn, .ux-quiz-top .v-btn { width: auto; }
+    .hy-comprar-a { flex-wrap: wrap; } .hy-comprar-a .v-btn { flex-basis: 100%; }
+    /* Resultado del cuestionario: el botón principal arriba, luego "Usar en mi frase" y al final "Empezar de nuevo" */
+    .ux-quiz-pie { flex-direction: column-reverse; align-items: stretch; gap: 14px; } .ux-quiz-pie > span { flex-direction: column-reverse; width: 100%; } .ux-quiz-pie > .ux-link { align-self: center; }
+}
+
+/* Entrega con costo y garantía junto a la compra */
+.hy-ent-ops .hy-ent-precio { font-weight: 600; color: var(--pri); }
+.hy-ent-det { border-top: 1px solid var(--borde); } .hy-ent-det summary { padding: 10px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.hy-ent-det ul { margin: 0; padding: 0 14px 12px 32px; font-size: 13.5px; color: var(--sec); display: grid; gap: 4px; }
+.hy-devol + .hy-devol { margin-top: 6px; }

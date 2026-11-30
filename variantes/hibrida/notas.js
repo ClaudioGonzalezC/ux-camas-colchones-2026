@@ -28,7 +28,12 @@
     const REF = {
         saatva: ['Saatva', 'https://www.saatva.com/mattresses'], simba: ['Simba', 'https://simbasleep.com/collections/simba-hybrid-mattresses'], eve: ['Eve', 'https://www.evesleep.co.uk/collections/mattresses'],
         purple: ['Purple', 'https://purple.com/mattresses'], leesa: ['Leesa', 'https://www.leesa.com/collections/mattresses'], nolah: ['Nolah', 'https://www.nolahsleep.com/collections/nolah-mattresses'],
-        apple: ['Apple', 'https://www.apple.com/cl/'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
+        apple: ['Apple', 'https://www.apple.com/cl/'],
+        bTabs: ['Baymard: evitar pestañas horizontales', 'https://baymard.com/blog/avoid-horizontal-tabs'], bPuntos: ['Baymard: descripción en puntos clave', 'https://baymard.com/blog/structure-descriptions-by-highlights'],
+        bFicha: ['Baymard: buenas prácticas de ficha 2026', 'https://baymard.com/blog/current-state-ecommerce-product-page-ux'], bComprar: ['Baymard: 35 buenas prácticas', 'https://baymard.com/blog/ecommerce-ux-best-practices'],
+        bMedidas: ['Baymard: imagen con medidas', 'https://baymard.com/blog/dimensions-measurements-product-size-image'], bDevol: ['Baymard: devoluciones y despacho a la vista', 'https://baymard.com/blog/footer-needs-return-shipping-links'],
+        nngFicha: ['NN/g: fichas de producto', 'https://www.nngroup.com/articles/ecommerce-product-pages/'],
+        bDespacho: ['Baymard: costo de despacho en la ficha', 'https://baymard.com/blog/show-shipping-costs-on-product-pages'], bFecha: ['Baymard: fecha de entrega, no plazo', 'https://baymard.com/blog/shipping-speed-vs-delivery-date'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
     };
     const SIN_DATO = 'No hay una medición del sitio actual que respalde o descarte esto.';
 
@@ -193,13 +198,14 @@
               solidez: 'Alta (reparto)',
               medir: 'Clics en "También disponible como".',
               fuente: 'GA4, ' + VENTANA + '.' },
-            { id: 'F3', decision: 'C4', sel: ['.ux-compra'], tipo: 'datos', titulo: 'Barra de compra con la medida',
-              propone: 'En móvil, la barra fija de compra muestra la medida elegida sobre el precio, la cantidad y el botón.',
+            { id: 'F3', decision: 'C4', sel: ['#comprar', '.ux-compra'], tipo: 'datos', titulo: 'Zona de compra con la medida, y barra fija de apoyo',
+              refs: { n: 'Baymard recomienda que precio, disponibilidad y botón principal estén juntos y sin competencia, con un botón de estilo único; si el botón es fijo, con aire alrededor y no a todo el ancho. Recomienda además que la política de devolución esté en la ficha: el 60 % la busca ahí.', l: ['bComprar', 'bFicha', 'bDevol'] },
+              propone: 'Después de elegir medida y base, una zona de compra en la página con la selección, el total, la cantidad, el botón, las opciones de entrega y una línea de cambios y devoluciones. La barra fija de abajo, que también muestra la medida, aparece solo cuando esa zona no está a la vista.',
               datos: 'Cerca del 72 % de las grabaciones de ficha son en móvil: 72,9 % en Autonomy Sky (1.131 de 1.551) y 71,7 % en otra ficha (264 de 368).',
-              porque: 'La mayoría ve la ficha en un teléfono, donde la barra queda siempre a la vista. Ver la medida ahí evita agregar al carro una medida que no era.',
+              porque: 'La mayoría ve la ficha en un teléfono. El botón queda junto a lo que se acaba de elegir y la barra fija lo mantiene a mano al bajar, sin mostrar dos botones a la vez. Ver la medida en ambos evita agregar al carro una medida que no era.',
               limite: 'Es una muestra de grabaciones de Clarity; GA4 no trae el dispositivo por ficha.',
               solidez: 'Media',
-              medir: 'Agregados al carro desde la barra en móvil.',
+              medir: 'Agregados al carro desde la zona de compra y desde la barra, por dispositivo.',
               fuente: 'Microsoft Clarity, grabaciones, ' + VENTANA + '.' },
             { id: 'F4', sel: ['.v-migas a'], tipo: 'datos', pos: 'arriba', titulo: 'Volver a la Guía desde la ficha',
               propone: 'La miga "Camas y Colchones" y la pestaña "Guía" vuelven a la Guía con el tamaño y el tipo de esta ficha.',
@@ -225,12 +231,14 @@
               solidez: 'Alta (poco uso del carrusel actual)',
               medir: 'Clics en las alternativas, contra el 0,1 % actual.',
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '; GA4 (exportado a BigQuery), ' + VENTANA + '.' },
-            { id: 'F7', sel: ['#firmeza', '#preguntas'], tipo: 'sindato', titulo: 'Firmeza, más información y preguntas',
-              propone: 'Escalas de firmeza y adaptación, pestañas con materiales y preguntas frecuentes.',
+            { id: 'F7', decision: 'C3', sel: ['#puntos', '#descripcion'], tipo: 'sindato', titulo: 'Puntos clave arriba y secciones abiertas, sin pestañas',
+              propone: 'Junto al título y el precio, los puntos clave: línea, alto, tecnología, firmeza y adaptación (reemplazan "Resumen" y "Firmeza", que repetían datos y quedaban bajo las medidas). Más abajo, Descripción, Ficha técnica, Opiniones y Preguntas van como secciones abiertas con el índice fijo, en vez de seis pestañas; materiales, cuidados y devoluciones quedan en plegables.',
               datos: SIN_DATO,
-              porque: 'Es una decisión de diseño para explicar el producto en la misma ficha.',
+              porque: 'No hay datos del sitio sobre este orden. La razón viene de investigación externa: Baymard encontró que las pestañas horizontales son el peor de los cuatro diseños de ficha que evaluó (la gente no las ve y desaparecen al bajar; en Crutchfield, el 21 % no encontró lo que buscaba dentro de ellas) y que organizar la descripción en 2 a 6 puntos clave aumenta el interés.',
+              limite: 'Son estudios de Baymard en otros sitios, no de Rosen. La página queda más larga; el índice fijo y los plegables compensan.',
+              refs: { n: 'Investigación de usabilidad de Baymard y Nielsen Norman Group.', l: ['bTabs', 'bPuntos', 'nngFicha'] },
               solidez: '—',
-              medir: 'Apertura de pestañas y preguntas.' },
+              medir: 'Clics en el índice, alcance de cada sección (Clarity) y apertura de los plegables, contra el uso actual de las pestañas.' },
             { id: 'F8', sel: ['#mini'], tipo: 'parcial', titulo: 'Miniaturas al costado; medidas y video primero',
               propone: 'En escritorio, las miniaturas van en una columna a la izquierda, como en rosen.cl; en móvil se desliza la foto. La imagen con medidas y el video pasan a ser la segunda y la tercera miniatura (antes iban al final).',
               datos: 'En las fichas de Autonomy Sky, Bock y Pratta, la galería se lleva el 12,8 % de los clics y toques (2.940 de 22.975) y está en el primer pantallazo: la ve casi todo el que entra.',
@@ -247,22 +255,32 @@
               solidez: 'Alta (uso) · Media (alcance)',
               medir: 'Visitas que tocan al menos un paso y cuántos pasos recorren.',
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30-11-2026.' },
-            { id: 'F10', decision: 'C4', sel: ['[data-tab="ficha"]', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
-              propone: 'Una pestaña "Ficha técnica" con ancho, largo y alturas, y el enlace "Ver medidas" junto al título de la selección cuando hay imagen con medidas.',
+            { id: 'F10', decision: 'C4', sel: ['#fichaT', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
+              refs: { n: 'Baymard: medidas escritas (49 %) e imagen con medidas (42 %) son lo que más se usa en muebles para saber si algo cabe; la imagen debe ir junto a las medidas escritas.', l: ['bMedidas'] },
+              propone: 'Una sección "Ficha técnica" abierta, en tabla de una columna, con ancho, largo y alturas, y la imagen con medidas al lado cuando existe. "Ver medidas", junto al título de la selección, lleva a esa imagen.',
               datos: 'En las mismas fichas, la pestaña "Ficha técnica" (características y dimensiones) se lleva el 9,0 % de los clics y toques (2.072 de 22.975). Además, el 74 % de los saltos entre fichas son para ver otra medida del mismo modelo.',
               porque: 'Las medidas son de lo que más se busca en la ficha, y la v2 no mostraba las alturas.',
               limite: 'En el prototipo, las alturas solo están para New style 6 (leídas en sus imágenes con medidas); en el sitio vienen de la ficha técnica de cada producto.',
               solidez: 'Alta (uso)',
-              medir: 'Aperturas de la pestaña y clics en "Ver medidas".',
+              medir: 'Alcance de la sección y clics en "Ver medidas".',
               fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '; GA4 (saltos entre fichas), ' + VENTANA + '.' },
             { id: 'F11', sel: ['#verOpiniones'], tipo: 'parcial', pos: 'texto', titulo: 'Opiniones a un clic de las estrellas',
-              propone: 'Las estrellas del encabezado abren la pestaña "Opiniones", donde van el resumen y los comentarios verificados.',
+              propone: 'Las estrellas del encabezado llevan a la sección "Opiniones", donde van el resumen y los comentarios verificados.',
               datos: 'En el sitio, las opiniones están al 64 % de la página y las alcanza 1 de cada 8 visitas en móvil (11–14 %). Reciben el 2,0 % de los clics y toques (467 de 22.975), y las estrellas junto al título también reciben clics.',
               porque: 'Quien quiere leer opiniones las busca desde las estrellas: así no tiene que bajar dos tercios de la página.',
               limite: 'La ficha original del prototipo traía comentarios de otro producto (un sofá cama) y cifras inventadas: aquí no se muestran. Las estrellas del prototipo son de referencia.',
               solidez: 'Media',
-              medir: 'Clics en las estrellas y aperturas de la pestaña.',
-              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '.' }
+              medir: 'Clics en las estrellas y alcance de la sección de opiniones.',
+              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '.' },
+            { id: 'F12', decision: 'C4', sel: ['.hy-ent', '.hy-devol'], tipo: 'parcial', titulo: 'Costo de despacho y devoluciones junto al botón',
+              propone: 'En la zona de compra: el costo de despacho ("desde $29.990"), cómo se elige la fecha, por qué la entrega express no aplica, un detalle de horarios y costos, y dos líneas con las condiciones de cambio y la garantía. La política completa queda en un plegable más abajo y en rosen.cl.',
+              datos: 'Los montos y condiciones son los publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; express solo para ropa de cama y almohadas. Cambios: 30 días corridos desde la entrega, sin uso y con embalaje original; el retiro cuesta lo mismo que el despacho. Garantía legal de 6 meses y 6 adicionales en colchones y bases.',
+              porque: 'Costo de despacho y política de devolución son de lo primero que se busca antes de comprar un producto grande. Mostrarlos junto al botón evita que la duda aparezca recién en el carro.',
+              limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. La tabla de costos publicada no llega a Ñuñoa (comuna de ejemplo), por eso dice "desde"; y el sitio no publica un plazo en días para colchones, así que no se muestra una fecha estimada: debe venir del sistema de despacho. Las páginas de rosen.cl se contradicen en algunos puntos (cobertura de la II región, monto de Antofagasta, qué productos se retiran en tienda) y la pregunta frecuente del prototipo "¿Hacen despacho a todo Chile?" dice que sí.',
+              refs: { n: 'Baymard: el 64 % busca el costo de despacho en la ficha y el 43 % de los sitios no lo muestra; recomienda dar una fecha de entrega y no solo un plazo. El 60 % busca la política de devolución en la ficha.', l: ['bDespacho', 'bFecha', 'bDevol'] },
+              solidez: 'Media (montos publicados, con contradicciones entre páginas)',
+              medir: 'Aperturas de "Horarios y costos de despacho" y de "Ver condiciones", y abandono del carro en el paso de despacho.',
+              fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30-11-2026).' }
         ]
     };
 
@@ -363,14 +381,14 @@
         const fila = (t, v) => v ? '<dt>' + t + '</dt><dd>' + v + '</dd>' : '';
         const dec = n.decision && DECISIONES[n.decision] ? '<strong>' + n.decision + ' · ' + DECISIONES[n.decision].p + '</strong><br>' + DECISIONES[n.decision].r : '';
         const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' +
-            '<small class="nt-refs-n">Ejemplos y recomendaciones citados en el análisis v1. No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
+            '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30-11-2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
         cuerpo.innerHTML =
             '<button type="button" class="nt-volver" data-indice>← Todas las notas</button>' +
             '<p class="nt-tipo">' + chip(n) + TIPOS[n.tipo] + '</p>' +
             '<h3 class="nt-h">' + n.titulo + '</h3>' +
             '<dl class="nt-dl">' +
             fila('Qué propone', n.propone) + fila('Anotación del autor', n.anota) + fila('Decisión del usuario', dec) + fila('Lo que dicen los datos', n.datos) + fila('Por qué esta opción', n.porque) +
-            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Referencias de mercado', refs) +
+            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Referencias externas', refs) +
             '</dl>' +
             '<div class="nt-pasos">' + (ant ? '<button type="button" data-ir="' + ant.id + '">← ' + ant.id + '</button>' : '<span></span>') +
             (sig ? '<button type="button" data-ir="' + sig.id + '">' + sig.id + ' →</button>' : '') + '</div>';
