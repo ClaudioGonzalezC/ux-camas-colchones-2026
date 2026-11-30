@@ -704,3 +704,12 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-capas-img { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
 .hy-capas-nombre { margin: 24px 0 6px; font-size: 16px; font-weight: 700; letter-spacing: 0; }
 .hy-capas-desc { max-width: 460px; margin: 0 auto; font-size: 14px; line-height: 1.45; color: var(--t2); }
+
+/* Opciones de entrega (como en la ficha v1) */
+.hy-ent { margin-top: 18px; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.hy-ent-cab { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--acc-tenue); font-size: 15px; } .hy-ent-cab svg { flex: none; }
+.hy-ent-ops { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 20px 12px 18px; text-align: center; }
+.hy-ent-ops li { display: grid; justify-items: center; align-content: start; gap: 4px; }
+.hy-ent-ico { position: relative; display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 6px; border: 1px solid var(--borde); border-radius: 50%; color: var(--pri); }
+.hy-ent-ok { position: absolute; top: -4px; right: -6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pri); color: #fff; }
+.hy-ent-ops strong { font-size: 15px; } .hy-ent-ops small, .hy-ent-ops a { font-size: 13.5px; color: var(--t2); } .hy-ent-ops a { text-decoration: underline; text-underline-offset: 3px; } .hy-ent-ops a:hover { color: var(--oferta); }
