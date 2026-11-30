@@ -40,11 +40,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .v-bar-in { flex-wrap: wrap; max-width: var(--ancho); margin: 0 auto; padding: 8px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
 .v-migas { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: var(--t2); }
 .v-migas li + li::before { content: '/'; margin-right: 10px; color: var(--borde); }
-.v-migas a { text-decoration: none; } .v-migas a:hover { color: var(--acc-osc); text-decoration: underline; }
+.v-migas a { text-decoration: none; } .v-migas a:hover { color: var(--oferta); text-decoration: underline; }
 .v-migas [aria-current] { color: var(--pri); font-weight: 600; }
 .v-nav { list-style: none; display: flex; gap: 4px; margin-left: auto; }
 .v-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-weight: 600; font-size: 13.5px; border-bottom: 2px solid transparent; }
-.v-nav a:hover { color: var(--acc-osc); } .v-nav a[aria-current="page"] { border-bottom-color: var(--sec); }
+.v-nav a:hover { color: var(--oferta); } .v-nav a[aria-current="page"] { border-bottom-color: var(--sec); }
 
 /* El carro usa la bolsa que ya dibuja el encabezado: un botón invisible encima, con el contador */
 .v-top-wrap { position: relative; }
@@ -55,7 +55,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .v-footer img { width: 100%; height: auto; margin-top: 80px; }
 
 .v-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: 2px; border: 1px solid var(--borde); background: #fff; font-weight: 600; font-size: 13px; letter-spacing: .02em; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
-.v-btn:hover { border-color: var(--acc); color: var(--acc-osc); }
+.v-btn:hover { border-color: var(--oferta); color: var(--oferta); }
 .v-btn-primario { background: #000; border-color: #000; color: #fff; letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; }
 .v-btn-primario:hover { background: var(--sec); border-color: var(--sec); color: #fff; }
 .v-btn-primario:disabled { background: var(--gris-marca); border-color: var(--gris-marca); cursor: not-allowed; }
@@ -93,7 +93,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .ux-grupo-t { font-size: 12.5px; font-weight: 600; color: var(--t2); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
 .ux-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ux-chip { min-height: 44px; padding: 8px 16px; border: 1px solid var(--borde); background: #fff; border-radius: 2px; font-size: 13.5px; font-weight: 500; transition: border-color .2s, background-color .2s, color .2s; }
-.ux-chip:hover { border-color: var(--acc); color: var(--acc-osc); }
+.ux-chip:hover { border-color: var(--oferta); color: var(--oferta); }
 .ux-chip[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
 .ux-sel { min-height: 44px; border: 1px solid var(--borde); background: #fff; border-radius: 2px; padding: 0 12px; font-weight: 500; width: 100%; }
 .ux-puerta .v-btn { margin-top: auto; }
@@ -150,7 +150,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 @media (hover: none) { .ux-vista { opacity: 1; transform: none; } }
 .ux-card-c { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .ux-linea { font-size: 12px; color: var(--t2); font-weight: 600; letter-spacing: .04em; }
-.ux-card h3 { font-size: 19px; line-height: 1.2; } .ux-card h3 a { text-decoration: none; } .ux-card h3 a:hover { color: var(--acc-osc); }
+.ux-card h3 { font-size: 19px; line-height: 1.2; } .ux-card h3 a { text-decoration: none; } .ux-card h3 a:hover { color: var(--oferta); }
 .ux-meta { font-size: 13px; color: var(--t2); }
 .ux-card .ux-precio { margin-top: auto; padding-top: 10px; font: 600 18px var(--serif); line-height: 1; } .ux-card .ux-precio s { display: block; margin-top: 6px; font-weight: 400; color: var(--t2); }
 .ux-card .ux-precio:has(s) { color: var(--oferta); } /* como en los listados del sitio: rebajado en rojo y el normal tachado debajo */
@@ -208,7 +208,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .ux-cuotas { color: var(--t2); font-size: 14px; }
 .ux-nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 4px; margin: 28px 0 0; padding: 0 8px; overflow-x: auto; }
 .ux-nav a { padding: 14px 16px; text-decoration: none; font-weight: 600; font-size: 13.5px; white-space: nowrap; border-bottom: 2px solid transparent; min-height: 48px; display: inline-flex; align-items: center; }
-.ux-nav a:hover { color: var(--acc-osc); } .ux-nav a[aria-current="true"] { border-bottom-color: var(--acc); }
+.ux-nav a:hover { color: var(--oferta); } .ux-nav a[aria-current="true"] { border-bottom-color: var(--acc); }
 .ux-bloque { padding-top: 32px; } .ux-bloque > h2 { font-size: 26px; margin-bottom: 14px; }
 .ux-hechos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--borde); border: 1px solid var(--borde); } .ux-hechos div { background: #fff; padding: 14px 16px; } .ux-hechos dt { font-size: 11.5px; font-weight: 600; color: var(--t2); letter-spacing: .05em; text-transform: uppercase; } .ux-hechos dd { font: 600 19px var(--serif); }
 .ux-filas { display: grid; gap: 8px; }
@@ -686,3 +686,6 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
     .hy-acc-comp { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13px; font-weight: 600; color: var(--pri); cursor: pointer; }
     .hy-acc-comp input { width: 18px; height: 18px; margin: 0; accent-color: var(--pri); }
 }
+
+/* Hover de enlaces de texto: rojo 200 C del manual. */
+.ux-link:hover, a.ux-val:hover span { color: var(--oferta); }
