@@ -101,3 +101,18 @@ const HY = (() => {
     const iconoTarjeta = '<svg class="hy-ico-cuotas" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>';
     return { RUTA, dim, escala, estrellas, tarjeta, fotos, iconoTarjeta };
 })();
+
+// Los enlaces internos (#seccion) se resuelven aquí: las páginas usan <base href="../../"> y, sin esto,
+// un "#resumen" llevaría a la portada del sitio en vez de a la sección de la misma página.
+document.addEventListener('click', ev => {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    const id = a && a.getAttribute('href').slice(1);
+    const t = id && document.getElementById(decodeURIComponent(id));
+    if (!t) return;
+    ev.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch (e) {}
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus({ preventScroll: true });
+});
