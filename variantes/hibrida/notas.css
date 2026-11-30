@@ -80,3 +80,12 @@
     .nt-cuerpo { padding: 14px 16px 18px; }
     .nt-pie { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
 }
+
+/* Decisión del usuario (filtro) y referencias de mercado */
+.nt-decs { margin: 0 0 12px; } .nt-decs-t { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--t2); }
+.nt-decs-b { display: flex; flex-wrap: wrap; gap: 6px; } .nt-decs-b button { min-width: 40px; min-height: 32px; padding: 0 10px; border: 1px solid var(--borde); border-radius: 16px; background: #fff; color: var(--pri); font: 600 13px var(--sans); cursor: pointer; }
+.nt-decs-b button:hover { border-color: var(--pri); } .nt-decs-b button[aria-pressed="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
+.nt-decs-b button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.nt-decs-p { margin: 8px 0 0; font-size: 13.5px; color: var(--sec); }
+.nt-refs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 4px; padding: 0; list-style: none; } .nt-refs a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .nt-refs a:hover { color: var(--oferta); }
+.nt-refs-n { display: block; margin-top: 4px; font-size: 12.5px; color: var(--t2); }

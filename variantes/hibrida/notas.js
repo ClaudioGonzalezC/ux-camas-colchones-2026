@@ -12,13 +12,31 @@
         contra: 'Contra el dato'
     };
     const VENTANA = '22-03 al 20-06-2026';
+    // Decisiones del usuario, de la Guía v1 (index-guia.html): D1–D4 son las de la Guía y C2–C4 las de la capa "Cognición". El texto es el del análisis v1,
+    // acortado; la cifra del 68,5 % de C3 se reemplaza por la que sí se pudo verificar (ratificacion-bigquery.md, GA4 del 24-11-2026).
+    // Qué nota resuelve qué decisión es asignación del prototipo.
+    const DECISIONES = {
+        D1: { p: '¿Estoy en el lugar correcto para decidir?', r: 'Necesita confirmar que la página resolverá su necesidad antes de seguir explorando. Por eso la Guía es accionable, no descriptiva: invita a decidir en lugar de solo informar.' },
+        D2: { p: '¿Qué tipo de producto necesito?', r: 'Antes de avanzar, identifica qué categoría busca. Por eso el filtro de tipos va en el primer viewport, sin necesidad de scroll. Camas y colchones son las categorías con más peso; el resto permite descubrir soluciones que no buscaba.' },
+        D3: { p: '¿Hay una herramienta que me ayude?', r: 'Si no tiene claro qué elegir, busca una guía asistida. Por eso el recomendador se mantiene visible, aunque hoy deriva a un dominio externo y no se puede medir qué ocurre después de ese salto.' },
+        D4: { p: '¿Puedo obtener ayuda humana?', r: 'En los momentos de mayor duda, busca hablar con alguien. Por eso se mantiene el acceso a contacto (venta telefónica o asesor) donde esa duda es más probable.' },
+        C2: { p: '¿Cuál es mi nivel de calidad y precio?', r: 'Identificado el tipo, necesita ubicarse en el rango de precio y calidad que puede pagar. Por eso se muestran, para un mismo tamaño, las líneas con su firmeza y precio en paralelo. En la v1 esta decisión no siempre se resolvía en la Guía: la comparación seguía siendo manual.' },
+        C3: { p: '¿Cuál de estos productos me sirve?', r: 'Acotado el rango, necesita comparar modelos concretos. El análisis v1 la señaló como la mayor brecha del recorrido: se resuelve saltando de ficha en ficha, sin apoyo de comparación. La cifra de 68,5 % de sesiones que lo hacían no se sostuvo; en GA4 (24-11-2026) pasa de una ficha a otra el 10,2 % de las sesiones que ven alguna ficha (7,3 % en móvil, 19,0 % en escritorio). El "Comparar" de la tarjeta busca traer esa comparación a Modelos.' },
+        C4: { p: '¿Qué variante o medida exacta compro?', r: 'Antes de comprar necesita fijar tamaño, firmeza y tipo. No ocurre en la Guía: se resuelve en la ficha, con el selector de medida. La Guía y Modelos dejan el tamaño preseleccionado como punto de partida.' }
+    };
+    // Referencias de mercado que cita el análisis v1 (no las volví a revisar). Son ejemplos y recomendaciones, no datos del sitio de Rosen.
+    const REF = {
+        saatva: ['Saatva', 'https://www.saatva.com/mattresses'], simba: ['Simba', 'https://simbasleep.com/collections/simba-hybrid-mattresses'], eve: ['Eve', 'https://www.evesleep.co.uk/collections/mattresses'],
+        purple: ['Purple', 'https://purple.com/mattresses'], leesa: ['Leesa', 'https://www.leesa.com/collections/mattresses'], nolah: ['Nolah', 'https://www.nolahsleep.com/collections/nolah-mattresses'],
+        apple: ['Apple', 'https://www.apple.com/cl/'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
+    };
     const SIN_DATO = 'No hay una medición del sitio actual que respalde o descarte esto.';
 
     // Cada nota: id, sel (selectores en orden de preferencia; se usa el primero visible), tipo, titulo,
     // propone, datos, porque, limite (opcional), solidez, medir, fuente (opcional), pos ('izq' para la esquina izquierda)
     const NOTAS = {
         guia: [
-            { id: 'G1', sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
+            { id: 'G1', decision: 'D2', refs: { n: 'Ejemplo de carrusel de categorías a la entrada.', l: ['saatva'] }, sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
               propone: 'El panel empieza preguntando qué tipo de producto se busca, con tarjetas a la vista en vez de una lista desplegable.',
               datos: 'En móvil, el elemento más clicado de la Guía actual es el carrusel de categorías: 13,49 % de los clics. Elegir el tipo es lo primero que hace la gente.',
               porque: 'Poner el tipo primero y a la vista repite lo que la gente ya hace en la Guía actual, sin esconderlo en un desplegable.',
@@ -26,7 +44,7 @@
               solidez: 'Media',
               medir: 'Sin línea base. Hay que medir cuántas sesiones eligen un tipo en el panel.',
               fuente: 'Microsoft Clarity, clics de la Guía actual por dispositivo, ' + VENTANA + '.' },
-            { id: 'G2', sel: ['#fTipos > :first-child'], tipo: 'datos', titulo: 'Abre en "Todos los tipos"',
+            { id: 'G2', decision: 'D2', refs: { n: 'Ejemplo de acceso "Ver todo" a la categoría completa.', l: ['casper'] }, sel: ['#fTipos > :first-child'], tipo: 'datos', titulo: 'Abre en "Todos los tipos"',
               propone: 'La Guía abre sin un tipo elegido. Antes abría en "Colchones".',
               datos: 'En el carrusel de categorías de la Guía actual, camas suma 12.986 clics y colchones 11.107: un reparto de ≈54 % y 46 %.',
               porque: 'Ninguno de los dos domina. Abrir en uno solo dejaría fuera de entrada a casi la mitad de las personas; con "Todos los tipos" cada quien elige.',
@@ -34,7 +52,7 @@
               solidez: 'Alta',
               medir: 'Qué tipo eligen primero quienes usan el panel.',
               fuente: 'GA4, clics del carrusel de categorías (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G3', sel: ['.hyB-otros'], tipo: 'datos', titulo: 'Otros tipos de cama, a un clic',
+            { id: 'G3', decision: 'D2', sel: ['.hyB-otros'], tipo: 'datos', titulo: 'Otros tipos de cama, a un clic',
               propone: 'Una fila con los siete tipos que el prototipo no filtra: camas con muebles, guarda objetos, nido y divanes, bases, camas eléctricas, sofás cama y camarotes. Cada uno lleva a su categoría en rosen.cl.',
               datos: 'De los 31.877 clics en el carrusel de categorías de la Guía actual, el 24 % va a esos siete tipos: camas con muebles 2.683, guarda objetos 1.815, nido y divanes 1.117, bases 1.044, eléctricas 467, sofás cama 439 y camarotes 219. En escritorio es el 31,5 %; en móvil, el 13,5 %.',
               porque: 'Uno de cada cuatro clics busca algo que la Guía propuesta no filtra. Sin esta fila, esas personas no tendrían salida desde el panel.',
@@ -42,7 +60,7 @@
               solidez: 'Alta',
               medir: 'Clics en "Otros tipos de cama", contra el 24 % actual.',
               fuente: 'GA4, clics del carrusel de categorías (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G4', sel: ['.hyB-campo:first-child'], tipo: 'datos', titulo: '2 Plazas por defecto',
+            { id: 'G4', decision: 'C4', sel: ['.hyB-campo:first-child'], tipo: 'datos', titulo: '2 Plazas por defecto',
               propone: 'El tamaño abre en 2 Plazas · 150 × 200 cm.',
               datos: '"Camas 2 Plazas" es el filtro más usado de la Guía actual: 1.558 clics (584 en móvil y 962 en escritorio). "Colchones 2 Plazas" le sigue con 1.240.',
               porque: 'Es el tamaño que más se busca. Abrir en él muestra resultados útiles desde el primer momento a la mayor cantidad de personas.',
@@ -50,7 +68,7 @@
               solidez: 'Alta',
               medir: 'Cuántas sesiones cambian el tamaño por defecto.',
               fuente: 'GA4, clics de la Guía (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G5', sel: ['.hyB-campo:last-child'], tipo: 'parcial', titulo: 'Buscar con cuatro datos',
+            { id: 'G5', decision: 'C2', sel: ['.hyB-campo:last-child'], tipo: 'parcial', titulo: 'Buscar con cuatro datos',
               propone: 'Arriba, cuatro datos que arman una frase: tipo, tamaño, firmeza y presupuesto. Los modelos se ajustan a medida que se eligen.',
               datos: 'En escritorio, el elemento más clicado de la Guía actual es el buscador del sitio: 3,67 % de los clics (581). La gente quiere buscar directamente.',
               porque: 'El panel ofrece una búsqueda guiada con los datos que definen la compra, en el lugar donde hoy está la intención de buscar.',
@@ -58,7 +76,7 @@
               solidez: 'Media',
               medir: 'Uso de cada campo del panel y paso a Modelos desde "Ver los modelos".',
               fuente: 'Microsoft Clarity, clics de la Guía actual por dispositivo, ' + VENTANA + '.' },
-            { id: 'G6', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
+            { id: 'G6', decision: 'D3', anota: 'El recomendador y el filtro por tamaño resuelven la misma necesidad, encontrar la cama o el colchón correcto, para dos perfiles distintos. El recomendador guía a quien no tiene claridad y entrega modelos como punto de partida. El tamaño y Modelos son para quien ya sabe qué busca: elige y ve de inmediato las opciones con firmeza y precio, sin ir ficha por ficha.', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
               propone: 'Un cuestionario de seis preguntas que recomienda tres modelos.',
               datos: 'El recomendador de la Guía actual lo usa el 2,5 % de las sesiones (1.539 de 62.121; 1.757 clics).',
               porque: 'Los datos no respaldan darle protagonismo: hoy lo usa muy poca gente. Queda como apoyo secundario, junto a "Ver los modelos", por decisión de diseño.',
@@ -66,13 +84,13 @@
               solidez: 'Alta (uso)',
               medir: 'Sesiones que abren el cuestionario y cuántas lo terminan, contra el 2,5 % actual.',
               fuente: 'GA4, ' + VENTANA + '.' },
-            { id: 'G7', sel: ['.pvA-cab', '#prevRoot'], tipo: 'sindato', titulo: 'Vista previa de modelos',
+            { id: 'G7', decision: 'C3', sel: ['.pvA-cab', '#prevRoot'], tipo: 'sindato', titulo: 'Vista previa de modelos',
               propone: 'Un carrusel con los modelos que coinciden con la búsqueda, ordenable por valoración, precio o descuento, para ver resultados sin salir de la Guía.',
               datos: SIN_DATO,
               porque: 'Es una decisión de diseño: mostrar resultados mientras se elige, para que el efecto de cada dato se vea de inmediato.',
               solidez: '—',
               medir: 'Clics en los modelos del carrusel y en "Ver todos".' },
-            { id: 'G8', sel: ['#ayudaT'], tipo: 'parcial', pos: 'texto', titulo: 'Guía de compra antes que venta telefónica',
+            { id: 'G8', decision: 'D4', anota: 'Decisión de diseño: mantener las ayudas pese a los pocos clics de la venta telefónica, porque responde a otro momento, el de quien ni el recomendador ni la comparación por tamaño le resolvieron la duda y necesita hablar con alguien. Se conservan la guía de compra y la venta telefónica, y se suma "Compara nuestros modelos" como tercera ayuda.', sel: ['#ayudaT'], tipo: 'parcial', pos: 'texto', titulo: 'Guía de compra antes que venta telefónica',
               propone: 'Tres ayudas en este orden: guía de compra, comparar modelos y venta telefónica.',
               datos: 'En la Guía actual, la guía de compra recibe 1.150 clics y la venta telefónica, 58.',
               porque: 'La guía de compra se usa unas 20 veces más que la venta telefónica; por eso va primero.',
@@ -80,7 +98,7 @@
               solidez: 'Alta',
               medir: 'Clics en cada ayuda.',
               fuente: 'GA4, clics de la Guía (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G9', sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
+            { id: 'G9', decision: 'D1', refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
               propone: 'Dos pestañas fijas, Guía y Modelos, en las tres páginas. Las dos llevan la búsqueda actual.',
               datos: 'Como mínimo, el 5,6 % de las sesiones de la Guía pasa a Líneas (6,8 % en móvil y 4,3 % en escritorio). Como página de entrada, la Guía convierte más que Líneas: entre 1,6 % y 2,1 %, contra entre 0,07 % y 0,94 %.',
               porque: 'La Guía es la mejor puerta de entrada, pero hoy pocas personas pasan de ella a ver los modelos. Un acceso visible y permanente a Modelos hace explícito ese paso.',
@@ -96,12 +114,20 @@
               solidez: 'Media',
               medir: 'Compra de quienes visitan la Guía: 3,1 % en móvil y 9,5 % en escritorio.',
               fuente: 'GA4 (exportado a BigQuery), ' + VENTANA + '.' },
-            { id: 'G11', sel: ['#hyLineas'], tipo: 'sindato', pos: 'texto', titulo: '"Cuatro líneas" y servicios',
+            { id: 'G11', decision: 'C2', sel: ['#hyLineas'], tipo: 'sindato', pos: 'texto', titulo: '"Cuatro líneas" y servicios',
               propone: 'Bajo la vista previa, las cuatro líneas de Rosen ordenadas por inversión según la búsqueda y, al final, los servicios: tiendas, prueba, retiro, medios de pago, asesoría y armado.',
               datos: SIN_DATO,
               porque: 'Es una decisión de diseño: explicar las líneas con la búsqueda de la persona y cerrar con lo que da confianza para comprar.',
               solidez: '—',
-              medir: 'Clics en cada línea y en cada servicio.' }
+              medir: 'Clics en cada línea y en cada servicio.' },
+            { id: 'G12', sel: ['.v-migas'], tipo: 'parcial', pos: 'arriba', decision: 'D1', titulo: 'Cómo se llega a la Guía y qué se mantiene',
+              propone: 'La Guía conserva lo que más se toca hoy (elegir el tipo de producto) en el primer lugar de la página, y reparte la ayuda según el momento de duda: guía de compra, comparación por tamaño y, al final, la venta telefónica.',
+              datos: 'Acceso, del análisis v1 y sin ratificar: el menú "Camas y Colchones" sería el 4.º elemento más clicado del home (1.622 clics) y el home, la página que más tráfico aporta a la Guía (9.238 clics). Lo verificado en GA4: el recomendador suma 1.757 clics (1.076 en móvil, 660 en escritorio y 21 en tablet) y lo usa el 2,5 % de las sesiones; la guía de compra recibe 1.150 clics y la venta telefónica 58; "Camas 2 Plazas" es el filtro más usado, con 1.558.',
+              porque: 'Quien llega por el menú trae la promesa "Camas y Colchones": la Guía le responde de inmediato con el tipo de producto a la vista. Lo que sirve a quien ya sabe qué busca va primero y la ayuda humana queda al final, donde esa duda es más probable.',
+              limite: 'El dataset de GA4 no tiene clics del home, así que las cifras de acceso (1.622 y 9.238) no se pudieron ratificar y no deben citarse como medidas. El orden de las secciones es decisión de diseño.',
+              solidez: 'Baja (acceso, sin ratificar) · Alta (clics de recomendador, ayudas y filtro)',
+              medir: 'Sesiones que entran a la Guía desde el menú y desde la portada. Para eso hace falta incorporar los clics del home al dataset.',
+              fuente: 'Análisis v1 (acceso, no ratificado) y GA4 (exportado a BigQuery), 24-11-2026.' }
         ],
         lineas: [
             { id: 'M1', sel: ['#hyRes'], tipo: 'datos', pos: 'texto', titulo: 'Modelos también es página de entrada',
@@ -112,14 +138,14 @@
               solidez: 'Alta',
               medir: 'Sesiones que entran por Modelos y cuántas llegan a una ficha.',
               fuente: 'GA4 y BigQuery, ' + VENTANA + '.' },
-            { id: 'M2', sel: ['#rail', '#abrirRail'], tipo: 'parcial', titulo: 'Precio por modelo, filtros y orden',
+            { id: 'M2', decision: 'C2', sel: ['#rail', '#abrirRail'], tipo: 'parcial', titulo: 'Precio por modelo, filtros y orden',
               propone: 'Cada tarjeta muestra el precio del modelo en el tamaño elegido. Hay filtros de tamaño, firmeza, presupuesto y línea, y orden por valoración, precio, descuento o nombre.',
               datos: 'La página de Líneas actual no muestra el precio de cada modelo.',
               porque: 'Sin precio no se puede comparar ni filtrar por presupuesto, que es uno de los cuatro datos de la búsqueda.',
               limite: 'Es una observación del sitio, no una medición de GA4, BigQuery ni Clarity.',
               solidez: '—',
               medir: 'Uso de filtros y orden, y paso de Modelos a una ficha.' },
-            { id: 'M3', sel: ['.ux-card'], tipo: 'datos', pos: 'izq', titulo: 'Tarjetas pensadas para móvil',
+            { id: 'M3', decision: 'C3', anota: 'Jerarquía de la tarjeta, según el análisis v1: la línea va como título porque es lo que realmente diferencia las opciones; el tipo y las dimensiones pasan a texto secundario porque solo confirman lo ya elegido; la firmeza responde a la comodidad, el precio al presupuesto y el botón cierra la acción. La valoración es el indicador de confianza: una recomendación cercana de quienes ya compraron. La tarjeta actual adapta este criterio.', refs: { n: 'Ejemplo de jerarquía de la tarjeta de producto.', l: ['nectar'] }, sel: ['.ux-card'], tipo: 'datos', pos: 'izq', titulo: 'Tarjetas pensadas para móvil',
               propone: 'En móvil, "Vista rápida" y "Comparar" van bajo el precio y la foto se ve entera.',
               datos: 'El 70,7 % de los usuarios que visitan Líneas usa móvil, y el 82,9 % de los que entran por ella.',
               porque: 'La mayoría ve esta página en un teléfono. Antes los controles tapaban ≈40 % de la foto en tarjetas de 163 px de ancho.',
@@ -127,7 +153,7 @@
               solidez: 'Alta',
               medir: 'Paso de Modelos a una ficha en móvil.',
               fuente: 'GA4, ' + VENTANA + '.' },
-            { id: 'M4', sel: ['.ux-card .hy-acc-comp', '.ux-card .hy-comp', '.ux-card .ux-comparar'], tipo: 'datos', pos: 'texto', titulo: 'Comparar sin saltar entre fichas',
+            { id: 'M4', decision: 'C3', refs: { n: 'Ejemplo de comparación desde la tarjeta de producto.', l: ['nectar'] }, sel: ['.ux-card .hy-acc-comp', '.ux-card .hy-comp', '.ux-card .ux-comparar'], tipo: 'datos', pos: 'texto', titulo: 'Comparar sin saltar entre fichas',
               propone: 'Marcar modelos y verlos lado a lado en una tabla.',
               datos: 'De las sesiones que ven alguna ficha, el 19,0 % en escritorio pasa de una ficha a otra, contra el 7,3 % en móvil. Entre quienes vieron la Guía: 33,9 % y 19,6 %.',
               porque: 'Hoy se compara saltando entre fichas, sobre todo en escritorio. El comparador lo permite sin ir y volver.',
@@ -151,7 +177,7 @@
               medir: 'Uso de las pestañas.' }
         ],
         pdp: [
-            { id: 'F1', sel: ['#medidas'], tipo: 'datos', titulo: 'Primero la medida',
+            { id: 'F1', decision: 'C4', sel: ['#medidas'], tipo: 'datos', titulo: 'Primero la medida',
               propone: 'Justo después del precio van las medidas: tamaño, largo 190/200 cm y base, dentro de la misma ficha.',
               datos: 'En camas y colchones, el 74 % de los saltos de una ficha a otra es el mismo modelo en otra medida, incluido el largo 190 ↔ 200 cm. En la cama Autonomy Sky, 158 visitas llegan desde la versión King y 114 desde la de 1,5 plazas.',
               porque: 'Cuando la gente salta entre fichas, sobre todo busca otra medida del mismo modelo. Cambiarla dentro de la ficha ahorra ese salto.',
@@ -159,7 +185,7 @@
               solidez: 'Alta (reparto) · Media (magnitud)',
               medir: 'Sesiones con ficha que pasan a otra ficha, contra el 10,2 %. Hay que registrar los cambios de medida dentro de la ficha.',
               fuente: 'GA4, 111.402 vistas de fichas de camas y colchones que llegan desde otra ficha, ' + VENTANA + '.' },
-            { id: 'F2', sel: ['.hy-otros-tipos', '#fbComp'], tipo: 'datos', titulo: 'El tipo, como opción secundaria',
+            { id: 'F2', decision: 'C4', sel: ['.hy-otros-tipos', '#fbComp'], tipo: 'datos', titulo: 'El tipo, como opción secundaria',
               propone: 'Los otros tipos del mismo modelo (colchón, cama europea, box spring) aparecen como enlace al final de la selección, no como primer paso.',
               datos: 'Solo ≈1 % de los saltos entre fichas de camas y colchones es el mismo modelo en otro tipo.',
               porque: 'Casi nadie cambia de tipo saltando entre fichas. Ponerlo primero ocuparía el lugar de lo que sí se hace: cambiar de medida.',
@@ -167,7 +193,7 @@
               solidez: 'Alta (reparto)',
               medir: 'Clics en "También disponible como".',
               fuente: 'GA4, ' + VENTANA + '.' },
-            { id: 'F3', sel: ['.ux-compra'], tipo: 'datos', titulo: 'Barra de compra con la medida',
+            { id: 'F3', decision: 'C4', sel: ['.ux-compra'], tipo: 'datos', titulo: 'Barra de compra con la medida',
               propone: 'En móvil, la barra fija de compra muestra la medida elegida sobre el precio, la cantidad y el botón.',
               datos: 'Cerca del 72 % de las grabaciones de ficha son en móvil: 72,9 % en Autonomy Sky (1.131 de 1.551) y 71,7 % en otra ficha (264 de 368).',
               porque: 'La mayoría ve la ficha en un teléfono, donde la barra queda siempre a la vista. Ver la medida ahí evita agregar al carro una medida que no era.',
@@ -221,7 +247,7 @@
               solidez: 'Alta (uso) · Media (alcance)',
               medir: 'Visitas que tocan al menos un paso y cuántos pasos recorren.',
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30-11-2026.' },
-            { id: 'F10', sel: ['[data-tab="ficha"]', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
+            { id: 'F10', decision: 'C4', sel: ['[data-tab="ficha"]', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
               propone: 'Una pestaña "Ficha técnica" con ancho, largo y alturas, y el enlace "Ver medidas" junto al título de la selección cuando hay imagen con medidas.',
               datos: 'En las mismas fichas, la pestaña "Ficha técnica" (características y dimensiones) se lleva el 9,0 % de los clics y toques (2.072 de 22.975). Además, el 74 % de los saltos entre fichas son para ver otra medida del mismo modelo.',
               porque: 'Las medidas son de lo que más se busca en la ficha, y la v2 no mostraba las alturas.',
@@ -314,7 +340,10 @@
 
     // ---- Contenido del panel ----
     const chip = n => '<span class="nt-chip nt-' + n.tipo + '">' + n.id + '</span>';
+    let filtroDec = '';   // decisión elegida en el índice ('' = todas)
     function indice() {
+        const decs = Object.keys(DECISIONES).filter(d => notas.some(n => n.decision === d));
+        if (filtroDec && decs.indexOf(filtroDec) < 0) filtroDec = '';
         const cuenta = {}; notas.forEach(n => { cuenta[n.tipo] = (cuenta[n.tipo] || 0) + 1; });
         cuerpo.innerHTML =
             '<p class="nt-intro">Cada marca en la página explica una decisión con datos del sitio actual: GA4, Microsoft Clarity y GTmetrix, del ' + VENTANA + '. ' +
@@ -324,18 +353,24 @@
             '<li><strong>Alta:</strong> tabla completa, unidad correcta y muestra amplia.</li>' +
             '<li><strong>Media:</strong> cifra correcta con una limitación conocida, como muestreo, datos agrupados o una definición incompleta.</li>' +
             '<li><strong>Baja:</strong> mediciones sueltas. Sirve como señal, no como medida.</li></ul></details>' +
-            '<ol class="nt-lista">' + notas.map(n => '<li><button type="button" data-ir="' + n.id + '">' + chip(n) + '<span><strong>' + n.titulo + '</strong><small>' + TIPOS[n.tipo] + '</small></span></button></li>').join('') + '</ol>';
+            (decs.length ? '<div class="nt-decs" role="group" aria-label="Filtrar por decisión del usuario"><p class="nt-decs-t">Decisión del usuario que resuelve</p><div class="nt-decs-b">' +
+                '<button type="button" data-dec="" aria-pressed="' + !filtroDec + '">Todas</button>' + decs.map(d => '<button type="button" data-dec="' + d + '" aria-pressed="' + (filtroDec === d) + '" title="' + DECISIONES[d].p + '">' + d + '</button>').join('') + '</div>' +
+                (filtroDec ? '<p class="nt-decs-p"><strong>' + filtroDec + '</strong> ' + DECISIONES[filtroDec].p + '</p>' : '') + '</div>' : '') +
+            '<ol class="nt-lista">' + notas.filter(n => !filtroDec || n.decision === filtroDec).map(n => '<li><button type="button" data-ir="' + n.id + '">' + chip(n) + '<span><strong>' + n.titulo + '</strong><small>' + TIPOS[n.tipo] + (n.decision ? ' · ' + n.decision : '') + '</small></span></button></li>').join('') + '</ol>';
     }
     function detalle(n) {
         const i = notas.indexOf(n), ant = notas[i - 1], sig = notas[i + 1];
         const fila = (t, v) => v ? '<dt>' + t + '</dt><dd>' + v + '</dd>' : '';
+        const dec = n.decision && DECISIONES[n.decision] ? '<strong>' + n.decision + ' · ' + DECISIONES[n.decision].p + '</strong><br>' + DECISIONES[n.decision].r : '';
+        const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' +
+            '<small class="nt-refs-n">Ejemplos y recomendaciones citados en el análisis v1. No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
         cuerpo.innerHTML =
             '<button type="button" class="nt-volver" data-indice>← Todas las notas</button>' +
             '<p class="nt-tipo">' + chip(n) + TIPOS[n.tipo] + '</p>' +
             '<h3 class="nt-h">' + n.titulo + '</h3>' +
             '<dl class="nt-dl">' +
-            fila('Qué propone', n.propone) + fila('Lo que dicen los datos', n.datos) + fila('Por qué esta opción', n.porque) +
-            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) +
+            fila('Qué propone', n.propone) + fila('Anotación del autor', n.anota) + fila('Decisión del usuario', dec) + fila('Lo que dicen los datos', n.datos) + fila('Por qué esta opción', n.porque) +
+            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Referencias de mercado', refs) +
             '</dl>' +
             '<div class="nt-pasos">' + (ant ? '<button type="button" data-ir="' + ant.id + '">← ' + ant.id + '</button>' : '<span></span>') +
             (sig ? '<button type="button" data-ir="' + sig.id + '">' + sig.id + ' →</button>' : '') + '</div>';
@@ -388,6 +423,7 @@
     panel.querySelector('.nt-x').addEventListener('click', cerrarPanel);
     panel.querySelector('.nt-apagar').addEventListener('click', apagar);
     cuerpo.addEventListener('click', ev => {
+        const fd = ev.target.closest('[data-dec]'); if (fd) { filtroDec = fd.dataset.dec; indice(); const b = cuerpo.querySelector('[data-dec="' + filtroDec + '"]'); if (b) b.focus(); return; }
         const ir = ev.target.closest('[data-ir]'); if (ir) { abrirNota(ir.dataset.ir, true); cuerpo.querySelector('.nt-volver').focus(); return; }
         if (ev.target.closest('[data-indice]')) verIndice();
     });
