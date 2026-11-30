@@ -690,6 +690,10 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 /* Hover de enlaces de texto: rojo 200 C del manual. */
 .ux-link:hover, a.ux-val:hover span { color: var(--oferta); }
 
-/* Imagen con medidas bajo "Medidas y precios" y video al final de la ficha */
-.hy-medimg { margin-top: 24px; } .hy-medimg img { display: block; width: 100%; max-width: 640px; height: auto; background: var(--acc-tenue); } .hy-medimg p { margin-top: 8px; }
+
+/* Bajo la galería del colchón New style 6: foto de ambiente + imagen con medidas, y el video. La galería deja de ser fija porque queda más alta que la pantalla. */
+.ux-gal:has(.hy-gal-bajo) { position: static; }
+.hy-gal-bajo { grid-column: 2; display: grid; gap: 12px; margin-top: 12px; min-width: 0; }
+.hy-gal-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; } .hy-gal-2 img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--acc-tenue); border: 1px solid var(--borde); } .hy-gal-2 img[hidden] { display: none; } #galCota { object-fit: contain; }
 .hy-video { position: relative; aspect-ratio: 16 / 9; background: #000; } .hy-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 1100px) { .hy-gal-bajo { grid-column: auto; } }

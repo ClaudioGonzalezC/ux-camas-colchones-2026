@@ -67,12 +67,15 @@ function iniciar() {
     const imagenes = () => {
         let fotos;
         if (galeriaNS6) { const b = base === 'dividida' ? 'dividida' : 'completa'; fotos = [1, 2, 3, 4].map(n => 'images/productos/cama-ns6-' + b + '-' + n + '.webp').concat(['images/productos/cama-ns6-5.webp', 'images/productos/cama-ns6-6.webp']); }
-        else if (esNS6C) fotos = [item.imagen].concat(['14017393-3', '14017393-4', '14017393-5', '14017393-2'].map(n => 'images/productos/' + n + '.webp'));
+        else if (esNS6C) fotos = [item.imagen].concat(['14017393-3', '14017393-4', '14017393-5'].map(n => 'images/productos/' + n + '.webp'));
         // resto: la foto principal (o la de la base elegida) y las dos fotos adicionales de rosen.cl
         else { const b = base && item.base[base] && item.base[base].imagen; fotos = [b || item.imagen].concat(HY.fotos(item).slice(1)); }
-        const c = cota();
-        return [fotos[0]].concat(c ? [c] : [], esNS6C ? ['video'] : [], fotos.slice(1));
+        const c = esNS6C ? null : cota();   // en el colchón, la imagen con medidas y el video van bajo la galería (GAL_BAJO)
+        return [fotos[0]].concat(c ? [c] : [], fotos.slice(1));
     };
+    // Bajo la galería del colchón New style 6, como en la ficha de rosen.cl: la foto de ambiente, la imagen con medidas y el video (en el sitio, la ficha técnica con dimensiones se lleva el 9 % de los clics; del video no hay dato)
+    const galBajo = () => '<div class="hy-gal-bajo" id="galBajo"><div class="hy-gal-2"><img src="images/productos/14017393-2.webp" alt="' + Cat.esc(item.nombreCompleto) + ' en un dormitorio" loading="lazy"><img id="galCota" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy" hidden></div>' +
+        '<div class="hy-video"><iframe src="' + VIDEO_NS6 + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
     const VIDEO_NS6 = 'https://player.vimeo.com/video/1012402342?autoplay=1&loop=1&muted=1';
     const ICO_PLAY = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
     const precio = () => {
@@ -150,9 +153,7 @@ function iniciar() {
     const medirLink = '<span class="hy-h2-l"><button type="button" class="ux-link" id="verMedidas" data-ver-medidas hidden>Ver medidas</button>' +
         (item.tipoKey === 'colchon' ? '<button type="button" class="ux-link" id="medirBtn">Cómo medir tu colchón</button>' : '') + '</span>';
     const navCapas = CAPAS.length ? [['capas', 'Por dentro']] : [];
-    // Video del colchón (el de la ficha de rosen.cl): sección propia al final de la ficha, además de la galería. Se pide solo al acercarse (loading=lazy).
-    const videoSec = esNS6C ? '<section class="ux-bloque" id="video" aria-labelledby="videoT"><h2 id="videoT">Video del colchón</h2><div class="hy-video"><iframe src="' + VIDEO_NS6.replace('autoplay=1&', '') + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>' : '';
-    const navVideo = esNS6C ? [['video', 'Video']] : [];
+    const navVideo = [];
     const PORQUE_BASE = 'Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.';
     const ICO_SIN_BASE = '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="16" width="38" height="12" rx="2"/><path d="M9 28v8M39 28v8M5 22h38"/></svg>';
     const ICO_FLECHA = '<svg class="fb-flecha" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -243,17 +244,17 @@ function iniciar() {
 
     main.innerHTML =
     '<div class="ux-ficha" id="resumen">' +
-      '<div class="ux-gal"><div class="ux-gal-p"><img id="principal" src="' + item.imagen + '" alt="' + Cat.esc(item.nombreCompleto) + '" width="900" height="900" fetchpriority="high"><div class="ux-gal-v" id="galVideo" hidden></div><span class="ux-dto" id="galDto" hidden></span><span class="ux-gal-cont" id="galCont" aria-hidden="true" hidden></span></div><div class="ux-gal-m" id="mini" aria-label="Fotos del producto"></div></div>' +
+      '<div class="ux-gal"><div class="ux-gal-p"><img id="principal" src="' + item.imagen + '" alt="' + Cat.esc(item.nombreCompleto) + '" width="900" height="900" fetchpriority="high"><div class="ux-gal-v" id="galVideo" hidden></div><span class="ux-dto" id="galDto" hidden></span><span class="ux-gal-cont" id="galCont" aria-hidden="true" hidden></span></div><div class="ux-gal-m" id="mini" aria-label="Fotos del producto"></div>' + (esNS6C ? galBajo() : '') + '</div>' +
       '<div>' +
         '<div class="ux-cabeza"><span class="ux-linea">' + item.linea + '</span><h1>' + Cat.esc(item.nombreCompleto) + '</h1>' +
         '<a class="ux-val" href="#preguntas" id="verOpiniones">' + HY.estrellas(item.calificacion) + '<span>' + item.calificacion.toString().replace('.', ',') + ' · ' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></a>' +
         '<div class="ux-pdp-precio" id="precio" aria-live="polite"></div><p class="ux-cuotas" id="cuotas"></p>' +
         '<p class="hy-entrega">' + ICO_ENTREGA + '<span>Despacho a domicilio o retiro en tienda, según tu comuna</span></p></div>' +
-        seccionesFicha().replace('</section>', '<div id="medImg" class="hy-medimg" hidden></div></section>') + capasSec +
+        seccionesFicha() + capasSec +
 
         '<section class="ux-bloque" id="preguntas"><h2>Más información</h2>' + masInfo() +
           '<h3 style="font-size:24px;margin:28px 0 8px">Preguntas frecuentes</h3><div class="ux-acordeon">' +
-          FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div></section>' + videoSec +
+          FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div></section>' +
       '</div></div>' +
 
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
@@ -296,7 +297,7 @@ function iniciar() {
             (s === 'video' ? '<span class="ux-gal-play">' + ICO_PLAY + '<small>Video</small></span>' : '<img src="' + s + '" alt="" loading="lazy">' + (s === laCota ? '<span class="ux-gal-tag">Medidas</span>' : '')) + '</button>').join('') : '';
         $('galCont').textContent = (imgIdx + 1) + ' / ' + im.length; $('galCont').hidden = im.length < 2;
         $('verMedidas').hidden = !laCota;
-        const mi = $('medImg'); if (mi) { mi.hidden = !laCota; mi.innerHTML = laCota ? '<img src="' + laCota + '" alt="Medidas de ' + Cat.esc(item.nombreCompleto) + ': ancho, largo y alto" loading="lazy"><p class="ux-meta">Medidas de ' + Cat.esc(item.nombreCompleto) + '. Pueden variar +/- 1 cm por el proceso de fabricación.</p>' : ''; }
+        const gc = $('galCota'); if (gc) { gc.hidden = !laCota; if (laCota) gc.src = laCota; }
         if ($('fichaT')) $('fichaT').innerHTML = fichaTecnica();
         if ($('capaTxt')) { $('capaTxt').innerHTML = '<h3>' + CAPAS[capa][1] + '</h3><p>' + CAPAS[capa][2] + '</p>' + (capa < CAPAS.length - 1 ? '<button type="button" class="ux-link" data-capa="' + (capa + 1) + '">Siguiente capa: ' + CAPAS[capa + 1][0] + '</button>' : '');
             document.querySelectorAll('.hy-capas-pasos [data-capa]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.capa === capa)); }
@@ -313,8 +314,8 @@ function iniciar() {
         const fb = ev.target.closest('#fbBaseBtn'); if (fb) { const ab = $('fbBaseGrid').hidden; $('fbBaseGrid').hidden = !ab; fb.setAttribute('aria-expanded', ab); }
         const t = ev.target.closest('[data-img]'); if (t) { imgActual = imagenes()[parseInt(t.dataset.img, 10)]; pintar(); }
         // "Ver medidas": muestra la imagen con medidas en la galería y, si la galería no está a la vista (móvil), sube hasta ella
-        if (ev.target.closest('[data-ver-medidas]')) { imgActual = cota(); pintar();
-            const g = document.querySelector('.ux-gal').getBoundingClientRect();
+        if (ev.target.closest('[data-ver-medidas]')) { if (!esNS6C) { imgActual = cota(); pintar(); }
+            const g = (esNS6C ? $('galCota') : document.querySelector('.ux-gal')).getBoundingClientRect();
             if (g.top < 0 || g.top > innerHeight * .5) scrollTo({ top: scrollY + g.top - 70, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
         const c = ev.target.closest('[data-capa]'); if (c) { capa = parseInt(c.dataset.capa, 10); pintar(); }
     });
@@ -343,7 +344,7 @@ function iniciar() {
     // La sección visible se marca en la navegación
     const enlaces = [...document.querySelectorAll('#secNav a')];
     const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) enlaces.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false')); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    ['resumen-d', 'medidas', 'firmeza', 'capas', 'preguntas', 'video'].map($).filter(Boolean).forEach(el => io.observe(el));
+    ['resumen-d', 'medidas', 'firmeza', 'capas', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
 }
 </script>
 <script src="variantes/hibrida/notas.js"></script>
