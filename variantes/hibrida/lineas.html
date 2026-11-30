@@ -27,7 +27,9 @@
                 <input type="range" class="hy-rango" id="gMax" aria-labelledby="gMaxT" aria-describedby="gMaxSel gMaxV">
                 <div class="hy-rango-v" id="gMaxV"></div>
             </div>
+            <fieldset class="hy-grupo"><legend>Adaptación</legend><div id="gAdapt"></div></fieldset>
             <fieldset class="hy-grupo"><legend>Línea</legend><div id="gLinea"></div></fieldset>
+            <fieldset class="hy-grupo"><legend>Valoración</legend><div id="gVal"></div></fieldset>
             <div class="hy-grupo"><button type="button" class="ux-link" id="gLimpiar">Quitar los filtros (menos el tamaño)</button></div>
             <button type="button" class="v-btn v-btn-primario hy-rail-x" id="railCerrar">Ver los modelos</button>
         </aside>
@@ -43,6 +45,7 @@
                 </div>
             </div>
             <div class="hy-activos" id="activos" aria-label="Filtros aplicados"></div>
+            <div class="hy-confianza" id="confianza"></div>
             <div class="ux-grid hy-grid" id="grid"></div>
         </section>
     </div>
@@ -73,25 +76,36 @@
 <script>
 const $ = id => document.getElementById(id);
 const u = Cat.leerUrl();
+// Filtros que agrega la v2 (Baymard: cada dato que muestra la tarjeta debería poder filtrarse; valoración es uno de los 5 filtros esenciales):
+// adaptación y valoración mínima. Se leen aparte porque Cat.leerUrl no los conoce. (No hay filtro "con descuento": 243 de los 248 productos lo tienen, no acotaría nada.)
+const q0 = new URLSearchParams(location.search);
+const ADAPTS = ['baja', 'media', 'alta'], VALS = [4.5, 4];
 const est = { tamano: Cat.TAMANOS.some(t => t.id === u.tamano) ? u.tamano : '2-plazas', tipo: u.tipo, firmeza: u.firmeza, linea: u.linea.filter(l => Cat.LINEAS.includes(l)), min: u.min, max: u.max,
+    adapt: (q0.get('adapt') || '').split(',').filter(a => ADAPTS.includes(a)), val: VALS.includes(parseFloat(q0.get('val'))) ? parseFloat(q0.get('val')) : 0,
     orden: ['relevancia', 'menor', 'mayor', 'descuento', 'az'].includes(u.orden) ? u.orden : 'relevancia' };
 const carro = Shell.montar({ ruta: HY.RUTA, actual: 'lineas', guiaConBusqueda: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'], ['Modelos']] });
-const f = extra => Cat.filtrar(Object.assign({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max }, extra || {}));
+const f = extra => { const o = Object.assign({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max, adapt: est.adapt, val: est.val }, extra || {});
+    return Cat.filtrar(o).filter(i => (!o.adapt.length || o.adapt.includes(Cat.palabraAdapt(i.adaptacion))) && (!o.val || i.calificacion >= o.val)); };
 const nombreTam = () => Cat.TAMANOS.find(t => t.id === est.tamano).label;
 let lista = [];
 
 // ---- Panel de filtros (se arma una vez; después solo se actualizan los números) ----
 $('gTamano').innerHTML = Cat.TAMANOS.map(t => '<label class="hy-opcion"><input type="radio" name="tamano" value="' + t.id + '"> <span>' + t.label + '<small>' + HY.dim(t.dimensiones) + '</small></span><span class="n" data-n="tamano:' + t.id + '"></span></label>').join('');
 $('gFirmeza').innerHTML = Cat.FIRMEZAS.map(x => '<label class="hy-opcion"><input type="checkbox" name="firmeza" value="' + x + '"> <span>' + (x === 'intermedio' ? 'Intermedia' : x.charAt(0).toUpperCase() + x.slice(1)) + '</span><span class="n" data-n="firmeza:' + x + '"></span></label>').join('');
+$('gAdapt').innerHTML = ADAPTS.map(a => '<label class="hy-opcion"><input type="checkbox" name="adapt" value="' + a + '"> <span>' + a.charAt(0).toUpperCase() + a.slice(1) + '</span><span class="n" data-n="adapt:' + a + '"></span></label>').join('');
+$('gVal').innerHTML = ['0'].concat(VALS.map(String)).map(v => '<label class="hy-opcion"><input type="radio" name="val" value="' + v + '"> <span>' + (v === '0' ? 'Cualquiera' : HY.estrellas(parseFloat(v)) + ' ' + v.replace('.', ',') + ' o más') + '</span><span class="n" data-n="val:' + v + '"></span></label>').join('');
 $('gLinea').innerHTML = Cat.LINEAS.map(l => '<label class="hy-opcion"><input type="checkbox" name="linea" value="' + l + '"> <span>' + Cat.LINEA_CORTA[l] + '<small data-desde="' + l + '"></small></span><span class="n" data-n="linea:' + l + '"></span></label>').join('');
 
 function panel() {
     document.querySelectorAll('input[name=tamano]').forEach(i => { i.checked = i.value === est.tamano; });
     document.querySelectorAll('input[name=firmeza]').forEach(i => { i.checked = est.firmeza.includes(i.value); });
     document.querySelectorAll('input[name=linea]').forEach(i => { i.checked = est.linea.includes(i.value); });
+    document.querySelectorAll('input[name=adapt]').forEach(i => { i.checked = est.adapt.includes(i.value); });
+    document.querySelectorAll('input[name=val]').forEach(i => { i.checked = parseFloat(i.value) === est.val; });
     document.querySelectorAll('[data-n]').forEach(el => {
         const [dim, val] = el.dataset.n.split(':'); const extra = {};
-        if (dim === 'tamano') extra.tamano = val; else if (dim === 'firmeza') extra.firmeza = [val]; else extra.linea = [val];
+        if (dim === 'tamano') extra.tamano = val; else if (dim === 'firmeza') extra.firmeza = [val]; else if (dim === 'adapt') extra.adapt = [val];
+        else if (dim === 'val') extra.val = parseFloat(val); else extra.linea = [val];
         const n = f(extra).length; el.textContent = n; const op = el.closest('.hy-opcion'); op.classList.toggle('sin', n === 0); op.hidden = n === 0 && !op.querySelector('input').checked;   // no se ofrece lo que no tiene modelos
     });
     document.querySelectorAll('[data-desde]').forEach(el => { const r = f({ linea: [el.dataset.desde] }); el.textContent = r.length ? 'Desde ' + Cat.fmt(Cat.minimo(r)) : 'Sin modelos con estos filtros'; });
@@ -111,6 +125,8 @@ function chips() {
     if (est.min || est.max) c.push(['Precio ' + (est.min && est.max ? Cat.fmt(est.min) + ' a ' + Cat.fmt(est.max) : est.max ? 'hasta ' + Cat.fmt(est.max) : 'desde ' + Cat.fmt(est.min)), () => { est.min = 0; est.max = 0; }]);
     est.firmeza.forEach(x => c.push(['Firmeza ' + (x === 'intermedio' ? 'intermedia' : x), () => { est.firmeza = est.firmeza.filter(y => y !== x); }]));
     est.linea.forEach(l => c.push([Cat.LINEA_CORTA[l], () => { est.linea = est.linea.filter(y => y !== l); }]));
+    est.adapt.forEach(a => c.push(['Adaptación ' + a, () => { est.adapt = est.adapt.filter(y => y !== a); }]));
+    if (est.val) c.push(['Valoración ' + String(est.val).replace('.', ',') + ' o más', () => { est.val = 0; }]);
     return c;
 }
 let chipsAct = [];
@@ -137,7 +153,7 @@ function actualizarAyuda() {
 
 function dibujar() {
     lista = Cat.ordenar(f(), est.orden);
-    Cat.escribirUrl({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min || '', max: est.max || '', orden: est.orden });
+    Cat.escribirUrl({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min || '', max: est.max || '', orden: est.orden, adapt: est.adapt, val: est.val || '' });
     setTimeout(Cat.recordarLista, 0);
     Cat.guardarBusqueda({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, max: est.max || 0 });
     $('orden').value = est.orden; selectsPropios.forEach(x => x.sync());
@@ -153,16 +169,19 @@ function dibujar() {
         $('grid').innerHTML = '<div class="ux-vacio"><h2>No hay modelos con estos filtros</h2><p>' + (sug ? 'Prueba quitando uno:' : 'Prueba con otro tamaño o tipo.') + '</p><div class="ux-chips" style="justify-content:center">' + sug + '</div></div>';
     }
     panel(); tabs(); bandeja(); actualizarAyuda();
+    $('confianza').innerHTML = lista.length ? HY.confianza() : '';
 }
 $('rail').addEventListener('change', ev => {
     const t = ev.target;
     if (t.name === 'tamano') est.tamano = t.value;
     else if (t.name === 'firmeza') est.firmeza = Cat.FIRMEZAS.filter(x => document.querySelector('input[name=firmeza][value=' + x + ']').checked);
     else if (t.name === 'linea') est.linea = Cat.LINEAS.filter(l => Array.from(document.querySelectorAll('input[name=linea]')).find(i => i.value === l).checked);
+    else if (t.name === 'adapt') est.adapt = ADAPTS.filter(a => document.querySelector('input[name=adapt][value=' + a + ']').checked);
+    else if (t.name === 'val') est.val = parseFloat(t.value) || 0;
     dibujar();
 });
 $('gMax').addEventListener('input', () => { const v = parseInt($('gMax').value, 10); est.min = 0; est.max = v >= parseInt($('gMax').max, 10) ? 0 : v; dibujar(); });
-$('gLimpiar').addEventListener('click', () => { est.firmeza = []; est.linea = []; est.min = 0; est.max = 0; dibujar(); });
+$('gLimpiar').addEventListener('click', () => { est.firmeza = []; est.linea = []; est.min = 0; est.max = 0; est.adapt = []; est.val = 0; dibujar(); });
 $('orden').addEventListener('change', () => { est.orden = $('orden').value; dibujar(); });
 selectorPropio($('orden'), 'lblOrden');
 $('tipos').addEventListener('click', ev => { const a = ev.target.closest('[data-tipo]'); if (!a) return; ev.preventDefault(); est.tipo = a.dataset.tipo; dibujar(); });
@@ -188,7 +207,7 @@ function pintarVista() {
         '<div class="ux-vv-b">' + HY.escala('Firmeza', i.firmezaN) + HY.escala('Adaptación', i.adaptacion) + '</div>' +
         (otros.length ? '<p class="ux-meta">Este modelo también como: ' + otros.map(o => '<a href="' + Cat.hrefPdp(HY.RUTA, o) + '">' + o.tipo.nombre.toLowerCase() + ' ' + Cat.fmt(o.precio) + '</a>').join(' · ') + '</p>' : '') +
         '<p class="ux-meta hy-cuotas">' + HY.iconoTarjeta + '<span>12 cuotas sin interés de ' + Cat.fmt(Math.round(i.precio / 12)) + '</span></p>' +
-        '<div style="display:grid;gap:10px;margin-top:10px"><a class="v-btn v-btn-primario" href="' + Cat.hrefPdp(HY.RUTA, i) + '">Ver la ficha completa</a><button type="button" class="v-btn" id="vvAgregar">Agregar al carro</button></div>' +
+        '<div style="display:grid;gap:10px;margin-top:10px"><a class="v-btn v-btn-primario" href="' + Cat.hrefPdp(HY.RUTA, i) + '">Ver la ficha completa</a><button type="button" class="v-btn" id="vvAgregar">Agregar al carro</button></div>' + '<div class="hy-vv-conf">' + HY.confianza() + '</div>' +
         '<div class="ux-vv-nav"><button type="button" class="ux-link" id="vvPrev"' + (vi === 0 ? ' disabled' : '') + '>Anterior</button><span class="ux-meta">' + (vi + 1) + ' de ' + lista.length + '</span><button type="button" class="ux-link" id="vvNext"' + (vi === lista.length - 1 ? ' disabled' : '') + '>Siguiente</button></div></div>';
     $('vvX').addEventListener('click', () => $('vv').close());
     $('vv').querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => {
@@ -213,17 +232,29 @@ function bandeja() {
 document.addEventListener('comparador:cambio', bandeja);
 $('bandejaItems').addEventListener('click', ev => { const b = ev.target.closest('[data-quitar-c]'); if (b) Cat.comparador.quitar(b.dataset.quitarC); });
 $('bandejaVaciar').addEventListener('click', () => Cat.comparador.vaciar());
+// Comparador (Baymard: quitar lo que es igual, agrupar los atributos y dejar fijos los nombres de las columnas y de las filas)
 $('bandejaVer').addEventListener('click', () => {
     const l = Cat.comparador.lista().map(Cat.porId); if (l.length < 2) return;
-    const min = Math.min(...l.map(i => i.precio));
-    const filas = [['Línea', i => i.linea], ['Tipo', i => i.tipo.nombre], ['Tamaño', i => i.tamanoLabel + ' (' + HY.dim(i.dimensiones) + ')'], ['Firmeza', i => Cat.palabraFirmeza(i.firmezaN) + ' (' + i.firmezaN + ' de 5)'], ['Adaptación', i => Cat.palabraAdapt(i.adaptacion) + ' (' + i.adaptacion + ' de 5)']];
-    const iguales = [], dif = [];
-    filas.forEach(([n, fn]) => { const v = l.map(fn); (v.every(x => x === v[0]) ? iguales : dif).push([n, fn, v[0]]); });
-    $('cmpC').innerHTML = (iguales.length ? '<p class="ux-iguales"><strong>Iguales en los ' + l.length + ':</strong> ' + iguales.map(x => x[0].toLowerCase() + ' ' + x[2]).join(' · ') + '</p>' : '') +
-        '<div style="overflow-x:auto"><table class="ux-tabla"><thead><tr><th></th>' + l.map(i => '<th scope="col"><img src="' + i.imagen + '" alt="">' + Cat.esc(i.nombreCompleto) + '</th>').join('') + '</tr></thead><tbody>' +
-        dif.map(([n, fn]) => '<tr><th scope="row">' + n + '</th>' + l.map(i => '<td>' + Cat.esc(fn(i)) + '</td>').join('') + '</tr>').join('') +
-        '<tr><th scope="row">Precio</th>' + l.map(i => '<td' + (i.precio === min ? ' class="mejor"' : '') + '>' + Cat.fmt(i.precio) + '<span class="ux-delta">' + (i.precio === min ? 'El más económico' : '+' + Cat.fmt(i.precio - min) + ' vs. el más económico') + '</span></td>').join('') + '</tr>' +
-        '<tr><th scope="row"></th>' + l.map(i => '<td><a class="v-btn v-btn-primario" href="' + Cat.hrefPdp(HY.RUTA, i) + '">Ver ficha</a></td>').join('') + '</tr></tbody></table></div>';
+    const min = Math.min(...l.map(i => i.precio)), maxVal = Math.max(...l.map(i => i.calificacion));
+    const GRUPOS = [
+        ['Precio', [['Precio', i => Cat.fmt(i.precio), i => i.precio === min, i => i.precio === min ? 'El más económico' : '+' + Cat.fmt(i.precio - min) + ' vs. el más económico'],
+            ['Precio normal', i => i.descuento ? Cat.fmt(i.precioNormal) + ' (−' + i.descuento + ' %)' : 'Sin descuento'],
+            ['12 cuotas sin interés', i => Cat.fmt(Math.round(i.precio / 12))]]],
+        ['Sensación', [['Firmeza', i => Cat.palabraFirmeza(i.firmezaN) + ' (' + i.firmezaN + ' de 5)', null, null, i => HY.escala('', i.firmezaN)],
+            ['Adaptación', i => Cat.palabraAdapt(i.adaptacion) + ' (' + i.adaptacion + ' de 5)', null, null, i => HY.escala('', i.adaptacion)]]],
+        ['Producto', [['Línea', i => i.linea], ['Tipo', i => i.tipo.nombre], ['Tamaño', i => i.tamanoLabel + ' (' + HY.dim(i.dimensiones) + ')'],
+            ['Valoración', i => i.calificacion.toString().replace('.', ',') + ' · ' + i.resenas.toLocaleString('es-CL') + ' reseñas', i => i.calificacion === maxVal]]]
+    ];
+    const iguales = [];
+    const cuerpo = GRUPOS.map(([g, filas]) => {
+        const dif = filas.filter(([n, fn]) => { const v = l.map(fn); if (v.every(x => x === v[0])) { iguales.push(n.toLowerCase() + ' ' + v[0]); return false; } return true; });
+        if (!dif.length) return '';
+        return '<tr class="ux-cmp-g"><th scope="rowgroup" colspan="' + (l.length + 1) + '"><span>' + g + '</span></th></tr>' + dif.map(([n, fn, mejor, nota, extra]) => '<tr><th scope="row">' + n + '</th>' +
+            l.map(i => '<td' + (mejor && mejor(i) ? ' class="mejor"' : '') + '>' + Cat.esc(fn(i)) + (extra ? extra(i) : '') + (nota ? '<span class="ux-delta">' + nota(i) + '</span>' : '') + '</td>').join('') + '</tr>').join('');
+    }).join('');
+    $('cmpC').innerHTML = (iguales.length ? '<p class="ux-iguales"><strong>Iguales en los ' + l.length + ':</strong> ' + Cat.esc(iguales.join(' · ')) + '</p>' : '') +
+        '<table class="ux-tabla ux-tabla-cmp"><thead><tr><th><span class="sr-only">Atributo</span></th>' + l.map(i => '<th scope="col"><img src="' + i.imagen + '" alt="">' + Cat.esc(i.nombreCompleto) + '</th>').join('') + '</tr></thead><tbody>' +
+        cuerpo + '<tr><th scope="row"><span class="sr-only">Acción</span></th>' + l.map(i => '<td><a class="v-btn v-btn-primario" href="' + Cat.hrefPdp(HY.RUTA, i) + '">Ver ficha</a></td>').join('') + '</tr></tbody></table>';
     $('cmp').showModal();
 });
 $('cmpX').addEventListener('click', () => $('cmp').close());

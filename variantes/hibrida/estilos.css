@@ -755,3 +755,17 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-ent-det { border-top: 1px solid var(--borde); } .hy-ent-det summary { padding: 10px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .hy-ent-det ul { margin: 0; padding: 0 14px 12px 32px; font-size: 13.5px; color: var(--sec); display: grid; gap: 4px; }
 .hy-devol + .hy-devol { margin-top: 6px; }
+
+/* Modelos y Guía: despacho y devoluciones antes del carro, y comparador agrupado con encabezados fijos */
+.hy-confianza { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; } .hy-confianza .hy-devol { margin: 0; }
+.hy-vv-conf { margin-top: 12px; }
+.ux-tabla-cmp { border-collapse: separate; border-spacing: 0; }
+.ux-tabla-cmp thead th { position: sticky; top: -20px; z-index: 2; background: #fff; }
+.ux-tabla-cmp th[scope="row"], .ux-tabla-cmp thead th:first-child { position: sticky; left: -28px; z-index: 1; background: #fff; }
+.ux-tabla-cmp thead th:first-child { z-index: 3; }
+.ux-tabla-cmp .ux-cmp-g th { position: static; padding-top: 18px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--t2); text-align: left; background: none; }
+.ux-tabla-cmp .ux-escala { grid-template-columns: 1fr; margin-top: 6px; } .ux-tabla-cmp .ux-escala span { display: none; }
+@media (max-width: 760px) { .hy-confianza { display: grid; } }
+/* La tabla del comparador se desplaza dentro de su caja, así el encabezado del diálogo y los nombres de las columnas quedan fijos */
+.ux-cmp[open] { display: flex; flex-direction: column; overflow: hidden; } .ux-cmp .ux-cmp-c { flex: 1 1 auto; min-height: 0; }
+.ux-tabla-cmp .ux-cmp-g th span { position: sticky; left: -14px; display: inline-block; }

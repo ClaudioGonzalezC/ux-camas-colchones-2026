@@ -99,7 +99,14 @@ const HY = (() => {
     }
     // Ícono de tarjeta de crédito (decorativo) para el texto de las cuotas
     const iconoTarjeta = '<svg class="hy-ico-cuotas" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>';
-    return { RUTA, dim, escala, estrellas, tarjeta, fotos, iconoTarjeta };
+    // Despacho y devoluciones antes del carro (Baymard: el 64 % busca el costo de despacho en la ficha; el 60 %, la política de devolución).
+    // Montos y condiciones publicados en rosen.cl (preguntas frecuentes y cambios y devoluciones, leídos el 30-11-2026).
+    const ICO_CAMION = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
+    const ICO_VUELTA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>';
+    const DESPACHO = 'Despacho desde $29.990 en la Región Metropolitana; eliges la fecha al comprar';
+    const DEVOLUCION = 'Cambios y devoluciones: 30 días corridos desde la entrega';
+    const confianza = () => '<p class="hy-devol">' + ICO_CAMION + '<span>' + DESPACHO + '.</span></p><p class="hy-devol">' + ICO_VUELTA + '<span>' + DEVOLUCION + '. <a href="https://www.rosen.cl/cambios-y-devoluciones" target="_blank" rel="noopener">Ver condiciones<span class="sr-only"> (se abre en rosen.cl)</span></a></span></p>';
+    return { RUTA, dim, escala, estrellas, tarjeta, fotos, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
 })();
 
 // Los enlaces internos (#seccion) se resuelven aquí: las páginas usan <base href="../../"> y, sin esto,
