@@ -202,7 +202,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .ux-gal-p { background: #F4F4F4; aspect-ratio: 1 / 1; } .ux-gal-p img { width: 100%; height: 100%; object-fit: contain; }
 .ux-gal-m { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; } .ux-gal-m button { flex: none; width: 84px; height: 84px; border: 1px solid var(--borde); background: #F4F4F4; padding: 0; } .ux-gal-m button[aria-current="true"] { border-color: var(--pri); box-shadow: inset 0 0 0 1px var(--pri); } .ux-gal-m img { width: 100%; height: 100%; object-fit: contain; }
 .ux-cabeza .ux-linea { font-size: 13px; } .ux-cabeza h1 { font-size: clamp(32px, 3.2vw, 46px); margin: 6px 0 10px; letter-spacing: -.005em; }
-.ux-val { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--t2); }
+.ux-val { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--t2); } a.ux-val { width: fit-content; min-height: 32px; text-decoration: none; } a.ux-val:hover span { color: var(--pri); text-decoration: underline; text-underline-offset: 3px; }
 .ux-est { position: relative; display: inline-block; font-size: 16px; letter-spacing: 2px; color: #CDD2D1; line-height: 1; } .ux-est::before { content: '★★★★★'; } .ux-est i { position: absolute; inset: 0; overflow: hidden; color: var(--acc); font-style: normal; white-space: nowrap; } .ux-est i::before { content: '★★★★★'; }
 .ux-pdp-precio { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin: 20px 0 4px; } .ux-pdp-precio strong { font: 700 44px var(--serif); line-height: 1; } .ux-pdp-precio s { color: var(--t2); font-size: 18px; } .ux-pdp-precio .ux-dto { position: static; align-self: center; font-size: 15px; }
 .ux-cuotas { color: var(--t2); font-size: 14px; }
@@ -555,20 +555,33 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 /* ===== Ficha: lo rescatado de la estructura anterior (bases, más información, cómo medir, entrega, accesorios) ===== */
 .hy-entrega { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; color: var(--sec); } .hy-entrega svg { flex: none; color: var(--acc-osc); }
 .hy-pitch { margin-top: 14px; max-width: 62ch; color: var(--sec); font-size: 15px; }
-.hy-h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; } .hy-h2 h2 { font-size: 26px; margin: 0; } .hy-h2 .ux-link { min-height: 32px; font-size: 14px; }
+.hy-h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; } .hy-h2 h2 { font-size: 26px; margin: 0; } .hy-h2 .ux-link { min-height: 32px; font-size: 14px; } .hy-h2-l { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .hy-porque { margin: 0 0 4px; } .hy-porque summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--acc-osc); min-height: 36px; display: flex; align-items: center; } .hy-porque p { padding: 0 0 8px; color: var(--t2); font-size: 14px; max-width: 62ch; }
 .hy-fila-base { grid-template-columns: 24px minmax(0, 1fr) auto; } .hy-bimg { display: flex; align-items: center; gap: 12px; min-width: 0; } .hy-bimg img { flex: none; width: 48px; height: 48px; object-fit: cover; background: var(--suave); }
 .hy-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--borde); margin-bottom: 16px; overflow-x: auto; }
 .hy-tabs [role=tab] { min-height: 44px; padding: 0 16px; border: 0; background: none; font: 600 14.5px var(--sans); color: var(--t2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; transition: color .2s, border-color .2s; }
 .hy-tabs [role=tab]:hover { color: var(--pri); } .hy-tabs [role=tab][aria-selected="true"] { color: var(--pri); border-bottom-color: var(--acc); }
 .hy-panel p, .hy-panel li { color: var(--t2); max-width: 66ch; } .hy-panel ul { padding-left: 18px; display: grid; gap: 8px; } .hy-panel p + ul { margin-top: 10px; }
-.hy-capas { display: grid; gap: 14px; } .hy-capas article { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; } .hy-capas img { width: 96px; height: 96px; object-fit: cover; background: var(--suave); }
-.hy-capas h3 { font-size: 17px; margin-bottom: 4px; } .hy-capas p { font-size: 14.5px; }
+/* "La innovación del descanso": las capas paso a paso, como en las fichas de rosen.cl */
+.hy-capas-sub { margin: -6px 0 16px; }
+.hy-capas-img { background: #F4F4F4; aspect-ratio: 772 / 118; overflow: hidden; } .hy-capas-img img { width: 100%; height: auto; display: block; }
+.hy-capas-pasos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; margin: 18px 0 6px; }
+.hy-capas-pasos::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 22px; height: 2px; background: var(--borde); }
+.hy-capas-pasos button { position: relative; display: grid; justify-items: center; gap: 6px; width: 100%; min-height: 72px; padding: 4px; border: 0; background: none; font: 600 13px var(--sans); color: var(--t2); }
+.hy-capas-n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid var(--borde); color: var(--t2); font-size: 14px; transition: background-color .2s, border-color .2s, color .2s; }
+.hy-capas-pasos button:hover .hy-capas-n { border-color: var(--acc); }
+.hy-capas-pasos button[aria-pressed="true"] { color: var(--pri); } .hy-capas-pasos button[aria-pressed="true"] .hy-capas-n { background: var(--pri); border-color: var(--pri); color: #fff; }
+.hy-capas-txt { padding: 14px 18px 8px; background: var(--acc-tenue); } .hy-capas-txt h3 { font-size: 18px; margin-bottom: 6px; } .hy-capas-txt p { color: var(--sec); max-width: 62ch; font-size: 15px; } .hy-capas-txt .ux-link { min-height: 40px; font-size: 14px; }
+/* Ficha técnica y opiniones (pestañas de "Más información") */
+.hy-ft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--borde); border: 1px solid var(--borde); max-width: 560px; } .hy-ft div { background: #fff; padding: 10px 14px; } .hy-ft dt { font-size: 12.5px; color: var(--t2); } .hy-ft dd { font-weight: 600; }
+.hy-panel .hy-ft-nota { margin-top: 10px; font-size: 13px; } .hy-panel .hy-ft-nota + .ux-link { min-height: 40px; font-size: 14px; }
+.hy-op-n { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; } .hy-panel .hy-op-n { color: var(--pri); } .hy-op-n strong { font-size: 32px; line-height: 1; } .hy-op-n span { font-size: 14px; color: var(--t2); }
+.hy-linea-txt { margin-top: 14px; max-width: 62ch; color: var(--t2); font-size: 14.5px; } .hy-linea-txt strong { color: var(--pri); }
 .hy-medir { width: min(520px, calc(100% - 24px)); } .hy-medir-c { padding: 28px; display: grid; gap: 10px; } .hy-medir-c h2 { font-size: 26px; } .hy-medir-c h3 { font-size: 17px; margin-top: 6px; } .hy-medir-c ul { padding-left: 18px; display: grid; gap: 4px; } .hy-medir-c .v-btn { margin-top: 10px; width: 100%; }
 .v-cajon-sug { padding: 14px 24px 8px; border-top: 1px solid var(--borde); background: #fff; max-height: 38%; overflow: auto; } .v-cajon-sug h3 { font-size: 17px; margin-bottom: 8px; }
 .hy-sug { list-style: none; display: grid; gap: 10px; } .hy-sug li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .hy-sug img { width: 64px; height: 64px; object-fit: cover; background: var(--suave); }
 .hy-sug strong { display: block; font-size: 13.5px; line-height: 1.3; } .hy-sug span { font-size: 13px; color: var(--t2); } .hy-sug s { margin-left: 4px; } .hy-sug .ux-link { min-height: 32px; font-size: 13px; text-align: right; }
-@media (max-width: 640px) { .hy-capas article { grid-template-columns: 72px minmax(0, 1fr); } .hy-capas img { width: 72px; height: 72px; } .hy-sug li { grid-template-columns: 56px minmax(0, 1fr); } .hy-sug img { width: 56px; height: 56px; } .hy-sug .ux-link { grid-column: 2; text-align: left; } }
+@media (max-width: 640px) { .hy-capas-pasos button { font-size: 12px; } .hy-ft { grid-template-columns: 1fr 1fr; } .hy-sug li { grid-template-columns: 56px minmax(0, 1fr); } .hy-sug img { width: 56px; height: 56px; } .hy-sug .ux-link { grid-column: 2; text-align: left; } }
 
 /* ===== Ficha, selección de tipo, tamaño y base: opción a (frontend-design) y opción b (UI UX Pro Max) ===== */
 .fa-hechos { display: flex; flex-wrap: wrap; gap: 8px 28px; } .fa-hechos div { display: grid; gap: 1px; } .fa-hechos dt { font-size: 12.5px; color: var(--t2); } .fa-hechos dd { font-size: 17px; font-weight: 600; }
@@ -618,6 +631,15 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .ux-gal-p { position: relative; } .ux-gal-v { position: absolute; inset: 0; background: #000; } .ux-gal-v iframe { width: 100%; height: 100%; border: 0; }
 .ux-gal-play { display: grid; place-items: center; gap: 2px; width: 100%; height: 100%; align-content: center; background: var(--suave); } .ux-gal-play small { font-size: 12px; font-weight: 600; color: var(--pri); }
 .ux-gal-m button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.ux-gal-m button { position: relative; } .ux-gal-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0; background: rgba(255, 255, 255, .92); font-size: 11px; font-weight: 700; color: var(--pri); text-align: center; }
+.ux-gal-cont { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--pri); font-variant-numeric: tabular-nums; }
+/* Escritorio: miniaturas en columna a la izquierda, como en rosen.cl; la columna mide lo mismo que la foto y se desplaza si no caben */
+@media (min-width: 1101px) {
+    .ux-gal { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: stretch; } .ux-gal-p { grid-column: 2; grid-row: 1; }
+    .ux-gal-m { grid-column: 1; grid-row: 1; flex-direction: column; margin-top: 0; overflow-x: hidden; overflow-y: auto; contain: size; scrollbar-width: thin; }
+    .ux-gal-m button { width: 76px; height: 76px; } .ux-gal-cont { display: none; }
+}
+@media (max-width: 760px) { .ux-gal-m button { width: 64px; height: 64px; } }
 
 /* Ficha: el tamaño va primero; el tipo queda como línea secundaria y la tabla de la opción B muestra solo el tipo actual hasta que se pide comparar */
 .hy-otros-tipos { margin: 18px 0 0; font-size: 14.5px; color: var(--t2); line-height: 1.6; } .hy-otros-tipos a { color: var(--acc-osc); font-weight: 600; text-underline-offset: 3px; }

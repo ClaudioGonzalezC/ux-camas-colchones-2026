@@ -47,21 +47,31 @@ function iniciar() {
     const claves = item.base ? Object.keys(item.base) : [];
     const baseElegible = claves.length > 1 && claves.every(k => item.base[k].precio);
     let base = claves.includes(q.get('base')) ? q.get('base') : (claves.includes('completa') ? 'completa' : (claves[0] || null));
-    let qty = 1, imgIdx = 0;
-    const esNS6C = item.nombre === 'New style 6' && item.tipoKey === 'colchon';   // el único modelo con contenido propio (capas, materiales, cuidados)
+    let qty = 1, imgIdx = 0, imgActual = null, capa = 0;
+    const esNS6 = item.nombre === 'New style 6';                  // el único modelo con contenido propio (capas, materiales, cuidados)
+    const esNS6C = esNS6 && item.tipoKey === 'colchon';
     // Bases (solo para colchones): las de 200 cm de largo del tamaño, con precios reales de rosen.cl
     const largoDe = m => parseInt(String(m).split('x')[1], 10);
     const basesTam = item.tipoKey === 'colchon' ? (BASES[item.tamano] || []) : [];
     let baseC = (basesTam.find(b => b.nombre === q.get('base')) || {}).nombre || null;
     const baseActiva = () => (basesTam.length && largoDe(medida) === 200 && baseC) ? basesTam.find(b => b.nombre === baseC) : null;
     const galeriaNS6 = item.nombre === 'New style 6' && item.tipoKey === 'camaEuropea' && item.tamano === '2-plazas';
+    // Imagen con medidas (cota) de la ficha de rosen.cl. Solo existe para New style 6: la del colchón es de 150 × 190, así que solo aparece con ese largo.
+    const cota = () => galeriaNS6 ? 'images/productos/cama-ns6-' + (base === 'dividida' ? 'dividida' : 'completa') + '-cota.webp'
+        : (esNS6C && item.tamano === '2-plazas' && largoDe(medida) === 190 ? 'images/productos/14017393-ft1.webp' : null);
+    // Alturas leídas en esas mismas imágenes con medidas; el resto de los modelos no las tiene en el prototipo
+    const ALTURAS = !esNS6 ? null : item.tipoKey === 'colchon' ? [['Alto', 29]]
+        : item.tipoKey === 'camaEuropea' ? [['Alto total', 64], ['Altura del colchón', 29], ['Altura de la base', 16], ['Altura de las patas', 19]] : null;
+    // Galería: la foto principal, luego la de medidas y el video (en el sitio, la ficha técnica con dimensiones se lleva el 9 % de los clics
+    // de la ficha; del video no hay dato) y después el resto de las fotos
     const imagenes = () => {
-        if (galeriaNS6) { const b = base === 'dividida' ? 'dividida' : 'completa'; return [1, 2, 3, 4].map(n => 'images/productos/cama-ns6-' + b + '-' + n + '.webp').concat(['images/productos/cama-ns6-5.webp', 'images/productos/cama-ns6-6.webp', 'images/productos/cama-ns6-' + b + '-cota.webp']); }
-        // New style 6 (colchón): las fotos y el video de su ficha original; la imagen con medidas (cota) es de 150 × 190, así que solo aparece con ese largo
-        if (esNS6C) { const f = ['14017393-3', '14017393-4', '14017393-5', '14017393-2'].map(n => 'images/productos/' + n + '.webp');
-            return [item.imagen].concat(f, item.tamano === '2-plazas' && largoDe(medida) === 190 ? ['images/productos/14017393-ft1.webp'] : [], 'video'); }
+        let fotos;
+        if (galeriaNS6) { const b = base === 'dividida' ? 'dividida' : 'completa'; fotos = [1, 2, 3, 4].map(n => 'images/productos/cama-ns6-' + b + '-' + n + '.webp').concat(['images/productos/cama-ns6-5.webp', 'images/productos/cama-ns6-6.webp']); }
+        else if (esNS6C) fotos = [item.imagen].concat(['14017393-3', '14017393-4', '14017393-5', '14017393-2'].map(n => 'images/productos/' + n + '.webp'));
         // resto: la foto principal (o la de la base elegida) y las dos fotos adicionales de rosen.cl
-        const b = base && item.base[base] && item.base[base].imagen; return [b || item.imagen].concat(HY.fotos(item).slice(1));
+        else { const b = base && item.base[base] && item.base[base].imagen; fotos = [b || item.imagen].concat(HY.fotos(item).slice(1)); }
+        const c = cota();
+        return [fotos[0]].concat(c ? [c] : [], esNS6C ? ['video'] : [], fotos.slice(1));
     };
     const VIDEO_NS6 = 'https://player.vimeo.com/video/1012402342?autoplay=1&loop=1&muted=1';
     const ICO_PLAY = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
@@ -82,24 +92,45 @@ function iniciar() {
     const FAQ_PDP = FAQ.concat([['¿Puedo pagar en cuotas?', 'Sí, este producto está disponible hasta en 12 cuotas sin interés con las tarjetas participantes.']],
         basesTam.length ? [['¿Qué pasa si agrego una base?', 'Puedes elegir una de las bases disponibles para tu tamaño desde la sección "Complementa con una base" de esta misma página; el costo se suma automáticamente al total de tu compra.']] : []);
     const li = ([t, x]) => '<li>' + (t ? '<strong>' + t + ':</strong> ' : '') + x + '</li>';
-    // Pestañas de "Más información". Capas, materiales y cuidados son contenido propio de New style 6; los demás modelos muestran solo lo que tienen.
+    // "La innovación del descanso": las capas de New style 6, paso a paso como en el sitio (en las fichas de rosen.cl es lo que más clics recibe
+    // después de elegir la medida: 13,2 %). Une los bloques "Floating System", "Topper" y "Jacquard" de la ficha original, que son las mismas capas.
+    const CAPAS = esNS6 ? [['Resortes', 'Resortes Pocket enfundados', 'Individualmente para dar independencia de movimiento y mayor adaptabilidad.'],
+        ['Floating System', 'Floating System con resortes Pocket Advance', 'La estructura de resortes Pocket Advance enfundados (cada uno dentro de una funda) permite una perfecta adaptación del colchón al contorno y peso del cuerpo. Además, evita que los movimientos producidos en un lado del colchón se transmitan y/o sientan al otro costado.'],
+        ['Topper', 'Topper de espuma firme', 'Son capas de espumas unidas que van sobre los resortes cuya función es dar mayor comodidad, aportando más adaptabilidad al cuerpo. Sus espumas brindan el soporte y firmeza adecuado para tu descanso.'],
+        ['Cubierta', 'Revestida en tela Jacquard', 'Su cubierta de tela Jacquard no solo aporta un acabado elegante, sino que también ofrece una mayor resistencia al desgaste.']] : [];
+    const capasSec = CAPAS.length ? '<section class="ux-bloque hy-capas" id="capas" aria-labelledby="capasT"><h2 id="capasT">La innovación del descanso</h2>' +
+        '<p class="ux-meta hy-capas-sub">Las capas de la tecnología interior de New Style 6.</p>' +
+        '<div class="hy-capas-img"><img src="images/slide-1-colchon.webp" alt="Corte del colchón New Style 6 con sus resortes Pocket enfundados" width="772" height="243" loading="lazy"></div>' +
+        '<ol class="hy-capas-pasos">' + CAPAS.map((c, k) => '<li><button type="button" data-capa="' + k + '" aria-pressed="' + (k === 0) + '"><span class="hy-capas-n" aria-hidden="true">' + (k + 1) + '</span><span>' + c[0] + '</span></button></li>').join('') + '</ol>' +
+        '<div class="hy-capas-txt" id="capaTxt" aria-live="polite"></div></section>' : '';
+    // Ficha técnica: lo que hoy es la pestaña "Ficha técnica" de rosen.cl (9 % de los clics de la ficha). Ancho y largo salen de la medida elegida.
+    function fichaTecnica() {
+        const [an, la] = String(medida).split('x').map(s => parseInt(s, 10));
+        const incluye = item.tipoKey === 'colchon' ? 'Colchón' : 'Colchón y base' + (base ? ' ' + base : '');
+        const filas = [['Tamaño', item.tamanoLabel + ' · ' + HY.dim(medida)], ['Tipo', item.tipo.nombre], ['Incluye', incluye], ['Firmeza', mayus(Cat.palabraFirmeza(item.firmezaN))],
+            ['Ancho', an + ' cm'], ['Largo', la + ' cm']].concat((ALTURAS || []).map(a => [a[0], a[1] + ' cm']));
+        return '<dl class="hy-ft">' + filas.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
+            '<p class="ux-meta hy-ft-nota">Las medidas son aproximadas y pueden variar +/- 1 cm por el proceso de fabricación.' + (ALTURAS ? '' : ' En el sitio, esta pestaña también trae las alturas del modelo.') + '</p>' +
+            (cota() ? '<button type="button" class="ux-link" data-ver-medidas>Ver la imagen con medidas</button>' : '');
+    }
+    // Pestañas de "Más información". Materiales y cuidados son contenido propio de New style 6; los demás modelos muestran solo lo que tienen.
     function masInfo() {
-        const P = [['Descripción', '<p>' + Cat.esc(Cat.descripcion(item)) + '</p>']];
+        const P = [['Descripción', '<p>' + Cat.esc(Cat.descripcion(item)) + '</p>'], ['Ficha técnica', '<div id="fichaT"></div>', 'ficha']];
         if (esNS6C) {
-            P.push(['Por dentro', '<div class="hy-capas">' + [['slide-1-colchon', 'Resortes Pocket enfundados', 'Individualmente para dar independencia de movimiento y mayor adaptabilidad.'],
-                ['floating-1', 'Floating System resortes Pocket Advance', 'La estructura de resortes Pocket Advance enfundados (cada uno dentro de una funda) permite una perfecta adaptación del colchón al contorno y peso del cuerpo. Además, esta estructura evita que los movimientos producidos en un lado del colchón se transmitan y/o sientan al otro costado.'],
-                ['topper-2', 'Topper espuma firme', 'Son capas de espumas unidas que van sobre los resortes cuya función es dar mayor comodidad, aportando más adaptabilidad al cuerpo. Sus espumas brindan el soporte y firmeza adecuado para tu descanso.'],
-                ['revestida-3', 'Revestida en tela Jacquard', 'Su cubierta de tela Jacquard no solo aporta un acabado elegante, sino que también ofrece una mayor resistencia al desgaste.']]
-                .map(c => '<article><img src="images/' + c[0] + '.webp" alt="" width="160" height="160" loading="lazy"><div><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div></article>').join('') + '</div>']);
             P.push(['Materialidades', '<ul>' + [['Estructura interna', 'parrilla de resortes Pocket Advance enfundados de manera individual, lámina superior de poliuretano en 3.5 cm D22 soft (topper), y marco de poliuretano D25 x 18 cm de altura (Floating system). Lámina inferior masías deshilachado 2 cm.'],
                 ['Sistema Airflow', 'mejora la circulación de aire y transpirabilidad del colchón para un descanso más grato.'], ['Rellenos', 'fibra LYOCELL, otorga una superficie cálida en invierno y fresca en verano.'], ['Fuelles', 'tela tejido de punto.'],
                 ['Cubiertas', 'cubierta superior con tela tejido de punto de origen belga muy suave al tacto, con atractivo y moderno diseño. La cubierta inferior es de tela Jacquard con acolchado lineal. Fibra poliéster 160 gr/m2. TNT 20 gr/m2. Tiene una lámina de fibroespuma termofusionada, elaborada con materiales sobrantes (a fin de evitar residuos).']].map(li).join('') + '</ul>']);
             P.push(['Cuidados', '<p>Conoce cómo mantener tu colchón de la mejor forma <a href="https://vimeo.com/903394700" target="_blank" rel="noopener">acá</a>.</p><ul>' + [['Respuesta independiente de movimiento', 'movimientos producidos en un lado del colchón no repercuten en el otro.'],
                 ['Colchón One Side', 'girar el colchón cada 15 días los primeros 4 meses y, posteriormente, es recomendable hacerlo 1 vez por mes, a fin de garantizar funcionalidad y calidad a largo plazo.'], ['Garantía', '1 año.']].map(li).join('') + '</ul>']);
         }
+        // Opiniones: en el sitio están a 2/3 de la página y las alcanza 1 de cada 8 visitas en móvil; aquí quedan a una pestaña de las estrellas del encabezado.
+        // Las cifras del prototipo son de referencia: los comentarios reales vienen de Verificado.
+        P.push(['Opiniones (' + item.resenas.toLocaleString('es-CL') + ')', '<div class="hy-op"><p class="hy-op-n"><strong>' + item.calificacion.toString().replace('.', ',') + '</strong>' + HY.estrellas(item.calificacion) +
+            '<span>' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></p><p>Aquí van las opiniones verificadas de quienes compraron este modelo (Verificado, como hoy en rosen.cl): el resumen, el reparto por estrellas y los comentarios. ' +
+            'En el prototipo no se muestran: la valoración es de referencia.</p></div>', 'opiniones']);
         P.push(['Cambios y devoluciones', '<ul>' + [['', 'Podrás solicitar el cambio o devolución dentro de los 30 días corridos desde la fecha de entrega del producto en tiendas Store - Outlets, Venta Telefónica y a través de nuestros canales de comunicación.'],
             ['', 'Para realizar el cambio se debe presentar boleta, factura, guía de despacho o ticket de cambio.'], ['', 'Se excluyen: productos de segunda selección y productos hechos a la medida.']].map(li).join('') + '</ul>']);
-        return '<div class="hy-tabs" role="tablist" aria-label="Más información del producto">' + P.map((p, k) => '<button type="button" role="tab" id="mi-t' + k + '" aria-controls="mi-p' + k + '" aria-selected="' + (k === 0) + '" tabindex="' + (k === 0 ? 0 : -1) + '">' + p[0] + '</button>').join('') + '</div>' +
+        return '<div class="hy-tabs" role="tablist" aria-label="Más información del producto">' + P.map((p, k) => '<button type="button" role="tab" id="mi-t' + k + '" aria-controls="mi-p' + k + '" aria-selected="' + (k === 0) + '" tabindex="' + (k === 0 ? 0 : -1) + '"' + (p[2] ? ' data-tab="' + p[2] + '"' : '') + '>' + p[0] + '</button>').join('') + '</div>' +
             P.map((p, k) => '<div role="tabpanel" class="hy-panel" id="mi-p' + k + '" aria-labelledby="mi-t' + k + '"' + (k ? ' hidden' : '') + '>' + p[1] + '</div>').join('');
     }
     // Accesorios que se sugieren al agregar al carro (se muestran dentro del cajón del carro)
@@ -111,8 +142,14 @@ function iniciar() {
     const hrefF = t => Cat.hrefPdp(HY.RUTA, t, FICHA ? { ficha: FICHA } : {});
     const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
     const hechos = [['Línea', item.lineaCorta], ['Tipo', item.tipo.nombre], ['Firmeza', mayus(Cat.palabraFirmeza(item.firmezaN))], ['Adaptación', mayus(Cat.palabraAdapt(item.adaptacion))]];
-    const pitch = esNS6C ? '<p class="hy-pitch">Un descanso que se adapta a ti, no al revés. Cada resorte Pocket Advance responde de forma independiente a la forma y el peso de tu cuerpo, entregando el soporte justo donde lo necesitas.</p>' : '';
-    const medirLink = item.tipoKey === 'colchon' ? '<button type="button" class="ux-link" id="medirBtn">Cómo medir tu colchón</button>' : '';
+    // "¿Por qué elegirlo?" de la ficha original: solo el texto (la franja con foto grande pesa y en el sitio la alcanza 1 de cada 3 visitas en móvil)
+    const pitch = esNS6 ? '<p class="hy-pitch">Un descanso que se adapta a ti, no al revés. Cada resorte Pocket Advance responde de forma independiente a la forma y el peso de tu cuerpo, entregando el soporte justo donde lo necesitas. Con el topper de New Style 6, esa adaptabilidad se siente desde el primer segundo en que te acuestas.</p>' : '';
+    const txtLinea = Cat.TEXTO_LINEA[item.linea] || '';
+    const lineaTxt = txtLinea ? '<p class="hy-linea-txt">' + (txtLinea.indexOf(item.linea) >= 0 ? '' : '<strong>' + item.linea + '.</strong> ') + txtLinea + '</p>' : '';
+    // "Ver medidas" (solo si hay imagen con medidas para lo elegido) y "Cómo medir tu colchón", junto al título de la selección
+    const medirLink = '<span class="hy-h2-l"><button type="button" class="ux-link" id="verMedidas" data-ver-medidas hidden>Ver medidas</button>' +
+        (item.tipoKey === 'colchon' ? '<button type="button" class="ux-link" id="medirBtn">Cómo medir tu colchón</button>' : '') + '</span>';
+    const navCapas = CAPAS.length ? [['capas', 'Por dentro']] : [];
     const PORQUE_BASE = 'Usar base entrega el soporte y la altura adecuados, y mejora la ventilación para un descanso más duradero.';
     const ICO_SIN_BASE = '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="16" width="38" height="12" rx="2"/><path d="M9 28v8M39 28v8M5 22h38"/></svg>';
     const ICO_FLECHA = '<svg class="fb-flecha" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -136,10 +173,10 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fa-grupo" id="fBaseG"><div class="fa-gh"><h3>Base <small>(opcional)</small></h3></div><details class="hy-porque"><summary>¿Por qué agregar una base?</summary><p>' + PORQUE_BASE + '</p></details>' +
             '<div class="fa-tira" id="fBaseC" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fa-card') + basesTam.map(b => tarjetaBase(b, 'fa-card')).join('') + '</div>' +
             '<p class="ux-meta" id="fBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza'], ['preguntas', 'Más información']]) +
+        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat(navCapas, [['preguntas', 'Más información']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Arma tu compra</h2>' + medirLink + '</div>' + tamL + grupoLargo('Largo') + grupoBaseCama + baseL + otrosTipos(hrefF) +
           '<div class="fa-nota" id="fNota" role="group" aria-label="Resumen de tu compra" aria-live="polite"></div></section>' +
-        '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><dl class="fa-hechos">' + hechos.map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' + pitch + '</section>' + firmezaSec;
+        '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><dl class="fa-hechos">' + hechos.map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' + lineaTxt + pitch + '</section>' + firmezaSec;
     }
 
     function seccionB() {
@@ -159,16 +196,16 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fb-base" id="fbBase"><button type="button" class="fb-base-btn" id="fbBaseBtn" aria-expanded="false" aria-controls="fbBaseGrid"><span><strong>Agregar una base</strong><small>Opcional</small></span><span class="fb-base-sel" id="fbBaseSel">Sin base</span>' + ICO_FLECHA + '</button>' +
             '<div id="fbBaseGrid" hidden><p class="fb-why">' + PORQUE_BASE + '</p><div class="fb-grid" id="fbBaseG" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fb-tile') + basesTam.map(b => tarjetaBase(b, 'fb-tile')).join('') + '</div></div>' +
             '<p class="ux-meta" id="fbBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen'], ['preguntas', 'Más información']]) +
+        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen']].concat(navCapas, [['preguntas', 'Más información']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Elige tu tamaño</h2>' + medirLink + '</div>' + tabla + grupoLargo('Largo') + grupoBaseCama + baseL +
           '<p class="fb-sel" id="fbSel" aria-live="polite"></p></section>' +
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><div class="fb-res"><dl class="fa-hechos fb-h2">' + hechos.slice(0, 2).map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' +
-          '<div class="fb-esc">' + HY.escala('Firmeza', item.firmezaN) + HY.escala('Adaptación', item.adaptacion) + '</div></div>' + pitch + '</section>';
+          '<div class="fb-esc">' + HY.escala('Firmeza', item.firmezaN) + HY.escala('Adaptación', item.adaptacion) + '</div></div>' + lineaTxt + pitch + '</section>';
     }
 
-    function seccionActual() { return         '<nav class="ux-nav ux-vidrio" id="secNav" aria-label="Secciones de la ficha"><a href="#medidas">Medidas y precios</a><a href="#resumen-d">Resumen</a><a href="#firmeza">Firmeza</a><a href="#preguntas">Más información</a></nav>' +
+    function seccionActual() { return nav([['medidas', 'Medidas y precios'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat(navCapas, [['preguntas', 'Más información']])) +
 
-        '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Medidas y precios</h2>' + (item.tipoKey === 'colchon' ? '<button type="button" class="ux-link" id="medirBtn">Cómo medir tu colchón</button>' : '') + '</div><div class="ux-filas">' +
+        '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Medidas y precios</h2>' + medirLink + '</div><div class="ux-filas">' +
           tamanos.map(t => t.id === item.id ? fila('a', 'aria-current="true" href="' + Cat.hrefPdp(HY.RUTA, t) + '" onclick="return false"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio)) : fila('a', 'href="' + Cat.hrefPdp(HY.RUTA, t) + '"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio))).join('') + '</div>' +
           (medidas.length > 1 ? '<h3 style="font-size:24px;margin:22px 0 10px">Largo</h3><div class="ux-filas" id="segMedida"></div>' : '') +
           (baseElegible ? '<h3 style="font-size:24px;margin:22px 0 10px">Base</h3><div class="ux-filas" id="segBase"></div>' : (claves.length ? '<p class="ux-meta" style="margin-top:14px">Base ' + claves[0] + '</p>' : '')) +
@@ -178,7 +215,7 @@ function iniciar() {
 
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2>' +
           '<dl class="ux-hechos"><div><dt>Línea</dt><dd>' + item.lineaCorta + '</dd></div><div><dt>Tipo</dt><dd>' + item.tipo.nombre + '</dd></div><div><dt>Firmeza</dt><dd>' + Cat.palabraFirmeza(item.firmezaN).replace(/^./, c => c.toUpperCase()) + '</dd></div><div><dt>Adaptación</dt><dd>' + Cat.palabraAdapt(item.adaptacion).replace(/^./, c => c.toUpperCase()) + '</dd></div></dl>' +
-          (esNS6C ? '<p class="hy-pitch">Un descanso que se adapta a ti, no al revés. Cada resorte Pocket Advance responde de forma independiente a la forma y el peso de tu cuerpo, entregando el soporte justo donde lo necesitas.</p>' : '') +
+          lineaTxt + pitch +
         '</section>' +
 
         '<section class="ux-bloque" id="firmeza"><h2>Firmeza y adaptación</h2><div class="ux-vv-b">' + HY.escala('Firmeza', item.firmezaN) + HY.escala('Adaptación', item.adaptacion) + '</div></section>'; }
@@ -203,13 +240,13 @@ function iniciar() {
 
     main.innerHTML =
     '<div class="ux-ficha" id="resumen">' +
-      '<div class="ux-gal"><div class="ux-gal-p"><img id="principal" src="' + item.imagen + '" alt="' + Cat.esc(item.nombreCompleto) + '" width="900" height="900" fetchpriority="high"><div class="ux-gal-v" id="galVideo" hidden></div><span class="ux-dto" id="galDto" hidden></span></div><div class="ux-gal-m" id="mini"></div></div>' +
+      '<div class="ux-gal"><div class="ux-gal-p"><img id="principal" src="' + item.imagen + '" alt="' + Cat.esc(item.nombreCompleto) + '" width="900" height="900" fetchpriority="high"><div class="ux-gal-v" id="galVideo" hidden></div><span class="ux-dto" id="galDto" hidden></span><span class="ux-gal-cont" id="galCont" aria-hidden="true" hidden></span></div><div class="ux-gal-m" id="mini" aria-label="Fotos del producto"></div></div>' +
       '<div>' +
         '<div class="ux-cabeza"><span class="ux-linea">' + item.linea + '</span><h1>' + Cat.esc(item.nombreCompleto) + '</h1>' +
-        '<div class="ux-val">' + HY.estrellas(item.calificacion) + '<span>' + item.calificacion.toString().replace('.', ',') + ' · ' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></div>' +
+        '<a class="ux-val" href="#preguntas" id="verOpiniones">' + HY.estrellas(item.calificacion) + '<span>' + item.calificacion.toString().replace('.', ',') + ' · ' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></a>' +
         '<div class="ux-pdp-precio" id="precio" aria-live="polite"></div><p class="ux-cuotas" id="cuotas"></p>' +
         '<p class="hy-entrega">' + ICO_ENTREGA + '<span>Despacho a domicilio o retiro en tienda, según tu comuna</span></p></div>' +
-        seccionesFicha() +
+        seccionesFicha() + capasSec +
 
         '<section class="ux-bloque" id="preguntas"><h2>Más información</h2>' + masInfo() +
           '<h3 style="font-size:24px;margin:28px 0 8px">Preguntas frecuentes</h3><div class="ux-acordeon">' +
@@ -240,13 +277,25 @@ function iniciar() {
         if ($('segBaseC')) $('segBaseC').innerHTML = largoDe(medida) !== 200 ? '<p class="ux-meta">Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p>' :
             fila('button', 'type="button" data-basec="" aria-pressed="' + (!baseC) + '"', '', 'Solo colchón', 'Sin base', '+ $0') +
             basesTam.map(b => '<button type="button" class="ux-fila hy-fila-base" data-basec="' + Cat.esc(b.nombre) + '" aria-pressed="' + (b.nombre === baseC) + '"><span class="r"></span><span class="hy-bimg">' + (b.imagen ? '<img src="' + b.imagen + '" alt="" width="48" height="48" loading="lazy">' : '') + '<span><strong>' + b.nombre + '</strong><small>' + HY.dim(b.ancho + ' x 200cm') + '</small></span></span><span class="p">+ ' + Cat.fmt(b.precio) + '</span></button>').join('');
-        const im = imagenes(); if (imgIdx >= im.length) imgIdx = 0;
-        const esVideo = im[imgIdx] === 'video';
+        // la imagen elegida se mantiene aunque cambie la lista (al cambiar de largo aparece o desaparece la imagen con medidas)
+        // (o cambia la base de la cama: la misma vista con la otra base)
+        const im = imagenes();
+        if (imgActual && im.indexOf(imgActual) < 0) imgActual = /-cota\.webp$|-ft1\.webp$/.test(imgActual) ? cota() : imgActual.replace(/completa|dividida/, base === 'dividida' ? 'dividida' : 'completa');
+        imgIdx = Math.max(0, im.indexOf(imgActual)); imgActual = im[imgIdx];
+        const esVideo = im[imgIdx] === 'video', laCota = cota();
         $('principal').hidden = esVideo; if (!esVideo) $('principal').src = im[imgIdx];
         // el video (de un tercero) solo se carga cuando se elige; al cambiar de foto se detiene
-        $('galVideo').hidden = !esVideo; $('galVideo').innerHTML = esVideo ? '<iframe src="' + VIDEO_NS6 + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>' : '';
+        $('galVideo').hidden = !esVideo;
+        if (!esVideo) $('galVideo').innerHTML = '';
+        else if (!$('galVideo').firstChild) $('galVideo').innerHTML = '<iframe src="' + VIDEO_NS6 + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         $('galDto').hidden = !ahorro; $('galDto').textContent = ahorro ? Math.round((1 - p.precio / p.precioNormal) * 100) + '%' : '';
-        $('mini').innerHTML = im.length > 1 ? im.map((s, k) => '<button type="button" data-img="' + k + '"' + (k === imgIdx ? ' aria-current="true"' : '') + ' aria-label="' + (s === 'video' ? 'Ver el video' : 'Ver imagen ' + (k + 1)) + '">' + (s === 'video' ? '<span class="ux-gal-play">' + ICO_PLAY + '<small>Video</small></span>' : '<img src="' + s + '" alt="" loading="lazy">') + '</button>').join('') : '';
+        $('mini').innerHTML = im.length > 1 ? im.map((s, k) => '<button type="button" data-img="' + k + '"' + (k === imgIdx ? ' aria-current="true"' : '') + ' aria-label="' + (s === 'video' ? 'Ver el video' : s === laCota ? 'Ver la imagen con medidas' : 'Ver imagen ' + (k + 1)) + '">' +
+            (s === 'video' ? '<span class="ux-gal-play">' + ICO_PLAY + '<small>Video</small></span>' : '<img src="' + s + '" alt="" loading="lazy">' + (s === laCota ? '<span class="ux-gal-tag">Medidas</span>' : '')) + '</button>').join('') : '';
+        $('galCont').textContent = (imgIdx + 1) + ' / ' + im.length; $('galCont').hidden = im.length < 2;
+        $('verMedidas').hidden = !laCota;
+        if ($('fichaT')) $('fichaT').innerHTML = fichaTecnica();
+        if ($('capaTxt')) { $('capaTxt').innerHTML = '<h3>' + CAPAS[capa][1] + '</h3><p>' + CAPAS[capa][2] + '</p>' + (capa < CAPAS.length - 1 ? '<button type="button" class="ux-link" data-capa="' + (capa + 1) + '">Siguiente capa: ' + CAPAS[capa + 1][0] + '</button>' : '');
+            document.querySelectorAll('.hy-capas-pasos [data-capa]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.capa === capa)); }
         $('cant').textContent = qty;
         pintarFicha();
         const nq = new URLSearchParams(location.search); nq.set('medida', medida); if (base) nq.set('base', base); else if (baseActiva()) nq.set('base', baseActiva().nombre); else nq.delete('base'); history.replaceState(null, '', location.pathname + '?' + nq.toString());
@@ -258,7 +307,20 @@ function iniciar() {
         if (ev.target.closest('#medirBtn')) $('medirDlg').showModal();
         const fc = ev.target.closest('#fbComp'); if (fc) { const abre = !$('fbTabla').classList.contains('fb-todos'); $('fbTabla').classList.toggle('fb-todos', abre); fc.setAttribute('aria-expanded', abre); fc.textContent = abre ? 'Ocultar otros tipos' : 'Comparar precios con otros tipos'; }
         const fb = ev.target.closest('#fbBaseBtn'); if (fb) { const ab = $('fbBaseGrid').hidden; $('fbBaseGrid').hidden = !ab; fb.setAttribute('aria-expanded', ab); }
-        const t = ev.target.closest('[data-img]'); if (t) { imgIdx = parseInt(t.dataset.img, 10); pintar(); }
+        const t = ev.target.closest('[data-img]'); if (t) { imgActual = imagenes()[parseInt(t.dataset.img, 10)]; pintar(); }
+        // "Ver medidas": muestra la imagen con medidas en la galería y, si la galería no está a la vista (móvil), sube hasta ella
+        if (ev.target.closest('[data-ver-medidas]')) { imgActual = cota(); pintar();
+            const g = document.querySelector('.ux-gal').getBoundingClientRect();
+            if (g.top < 0 || g.top > innerHeight * .5) scrollTo({ top: scrollY + g.top - 70, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+        const c = ev.target.closest('[data-capa]'); if (c) { capa = parseInt(c.dataset.capa, 10); pintar(); }
+    });
+    // En móvil y tableta se desliza la foto principal para pasar a la siguiente
+    let x0 = null;
+    const galP = document.querySelector('.ux-gal-p');
+    galP.addEventListener('touchstart', ev => { x0 = ev.touches.length === 1 ? ev.touches[0].clientX : null; }, { passive: true });
+    galP.addEventListener('touchend', ev => {
+        if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) < 40) return;
+        const im = imagenes(); imgActual = im[(imgIdx + (dx < 0 ? 1 : -1) + im.length) % im.length]; pintar();
     });
     $('menos').addEventListener('click', () => { qty = Math.max(1, qty - 1); pintar(); });
     $('mas').addEventListener('click', () => { qty = Math.min(9, qty + 1); pintar(); });
@@ -270,11 +332,14 @@ function iniciar() {
     tabs.forEach((t, k) => { t.addEventListener('click', () => activar(t)); t.addEventListener('keydown', ev => {
         const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); activar(tabs[(k + d + tabs.length) % tabs.length]); }
         else if (ev.key === 'Home') { ev.preventDefault(); activar(tabs[0]); } else if (ev.key === 'End') { ev.preventDefault(); activar(tabs[tabs.length - 1]); } }); });
+    // Las estrellas del encabezado abren la pestaña de opiniones
+    $('verOpiniones').addEventListener('click', ev => { const t = document.querySelector('[data-tab="opiniones"]'); if (!t) return; ev.preventDefault(); activar(t);
+        t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 
     // La sección visible se marca en la navegación
     const enlaces = [...document.querySelectorAll('#secNav a')];
     const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) enlaces.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false')); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    ['resumen-d', 'medidas', 'firmeza', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
+    ['resumen-d', 'medidas', 'firmeza', 'capas', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
 }
 </script>
 <script src="variantes/hibrida/notas.js"></script>

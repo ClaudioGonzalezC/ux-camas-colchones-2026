@@ -1,6 +1,7 @@
 /* Capa "Por qué" de la v2 (opción híbrida): explica cada decisión de la página con datos del sitio actual.
    Se activa con la pestaña lateral "Por qué" o con ?notas=1 en la dirección (?notas=G3 abre esa nota).
-   Las cifras salen de ratificacion-bigquery.md y variantes/datos-y-decisiones.md (verificadas el 23 y 24-11-2026).
+   Las cifras salen de ratificacion-bigquery.md y variantes/datos-y-decisiones.md (verificadas el 23 y 24-11-2026); las de la galería,
+   las capas, la ficha técnica, las opiniones y "Si te gustó" (F6, F8–F11), de Clarity en BigQuery (clarity_clics y clarity_scroll, 30-11-2026).
    Describen el sitio actual: muestran el problema de hoy, no prueban que la propuesta sea mejor. */
 (() => {
     const TIPOS = {
@@ -190,19 +191,52 @@
               solidez: 'Baja',
               medir: 'Peso y tiempo de carga de la ficha integrada en el sitio, con la misma herramienta y dispositivo, contra 7,7–8,7 MB.',
               fuente: 'GTmetrix, mediciones del 18-06 al 12-07-2026.' },
-            { id: 'F6', sel: ['[aria-label="Alternativas (desliza para ver más)"]'], tipo: 'sindato', titulo: 'Alternativas y bases sugeridas',
-              propone: 'Modelos alternativos al final de la ficha y, en colchones, bases sugeridas para el tamaño.',
-              datos: 'Los módulos de recomendación de la ficha actual ("Complementa con", "Si te gustó" y similares) tienen 0 eventos: no se miden.',
-              porque: 'Es una decisión de diseño. Sin medición no se sabe si hoy ayudan o distraen.',
-              solidez: '—',
-              medir: 'Clics en las alternativas y bases agregadas al carro.',
-              fuente: 'GA4 (exportado a BigQuery), ' + VENTANA + '.' },
+            { id: 'F6', sel: ['[aria-label="Alternativas (desliza para ver más)"]'], tipo: 'contra', titulo: 'Alternativas al final',
+              propone: 'Un solo carrusel de modelos alternativos al final de la ficha, con la diferencia de precio y de firmeza de cada uno. El "Si te gustó el producto, estos te encantarán" de la ficha original no se trae.',
+              datos: 'En las fichas de Autonomy Sky, Bock y Pratta, "Si te gustó" recibe 20 de 22.975 clics y toques (0,1 %); está al 77–81 % de la página, adonde llega ≈1 de cada 10 visitas en móvil. En GA4, los módulos de recomendación ("Complementa con", "Si te gustó" y similares) no tienen ni un evento: no se miden.',
+              porque: 'Va contra el dato: los carruseles al final de la ficha casi no se usan. Se deja uno solo, que compara precio y firmeza en vez de solo mostrar productos, para medirlo; si no se usa, se quita.',
+              limite: 'Son camas europeas. Que casi no se use puede deberse a lo que muestra o a dónde está: con estos datos no se distingue.',
+              solidez: 'Alta (poco uso del carrusel actual)',
+              medir: 'Clics en las alternativas, contra el 0,1 % actual.',
+              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '; GA4 (exportado a BigQuery), ' + VENTANA + '.' },
             { id: 'F7', sel: ['#firmeza', '#preguntas'], tipo: 'sindato', titulo: 'Firmeza, más información y preguntas',
               propone: 'Escalas de firmeza y adaptación, pestañas con materiales y preguntas frecuentes.',
               datos: SIN_DATO,
               porque: 'Es una decisión de diseño para explicar el producto en la misma ficha.',
               solidez: '—',
-              medir: 'Apertura de pestañas y preguntas.' }
+              medir: 'Apertura de pestañas y preguntas.' },
+            { id: 'F8', sel: ['#mini'], tipo: 'parcial', titulo: 'Miniaturas al costado; medidas y video primero',
+              propone: 'En escritorio, las miniaturas van en una columna a la izquierda, como en rosen.cl; en móvil se desliza la foto. La imagen con medidas y el video pasan a ser la segunda y la tercera miniatura (antes iban al final).',
+              datos: 'En las fichas de Autonomy Sky, Bock y Pratta, la galería se lleva el 12,8 % de los clics y toques (2.940 de 22.975) y está en el primer pantallazo: la ve casi todo el que entra.',
+              porque: 'Es de lo más usado de la ficha. La columna lateral es la que ya conoce quien compra en rosen.cl y deja la foto más grande; medidas y video quedan a la vista en vez de al final.',
+              limite: 'No está medido que la columna lateral funcione mejor que una fila abajo: es por coherencia con el sitio. Del video no hay dato, porque Clarity no registra los clics dentro de él. Solo New style 6 tiene imagen con medidas, y la del colchón es de 150 × 190.',
+              solidez: 'Media (uso de la galería) · Sin dato (orden y formato)',
+              medir: 'Clics en cada miniatura, en particular en "Medidas" y "Video", y reproducciones del video.',
+              fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '.' },
+            { id: 'F9', sel: ['.hy-capas-sub'], tipo: 'datos', pos: 'texto', titulo: 'La innovación del descanso, a la vista',
+              propone: 'Las capas del colchón, paso a paso, en una sección propia después de la selección. Antes estaban en la pestaña "Por dentro"; también reúne los bloques Floating System, Topper y Jacquard de la ficha original, que son las mismas capas.',
+              datos: 'En las fichas de Autonomy Sky, Bock y Pratta, este paso a paso se lleva el 13,2 % de los clics y toques (3.026 de 22.975). Solo elegir la medida tiene más (23,9 %); la galería tiene casi lo mismo (12,8 %). En móvil está al 15 % de la página y lo alcanza ≈44 % de las visitas.',
+              porque: 'Es el contenido de la ficha que más se usa. Dentro de una pestaña quedaba fuera de la vista de quien lo busca.',
+              limite: 'Son interacciones, no personas: recorrer los pasos suma varios clics por visita. Son camas europeas; no hay datos de Clarity de New style 6. En el prototipo solo New style 6 tiene sus capas; en rosen.cl cada modelo tiene las suyas.',
+              solidez: 'Alta (uso) · Media (alcance)',
+              medir: 'Visitas que tocan al menos un paso y cuántos pasos recorren.',
+              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30-11-2026.' },
+            { id: 'F10', sel: ['[data-tab="ficha"]', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
+              propone: 'Una pestaña "Ficha técnica" con ancho, largo y alturas, y el enlace "Ver medidas" junto al título de la selección cuando hay imagen con medidas.',
+              datos: 'En las mismas fichas, la pestaña "Ficha técnica" (características y dimensiones) se lleva el 9,0 % de los clics y toques (2.072 de 22.975). Además, el 74 % de los saltos entre fichas son para ver otra medida del mismo modelo.',
+              porque: 'Las medidas son de lo que más se busca en la ficha, y la v2 no mostraba las alturas.',
+              limite: 'En el prototipo, las alturas solo están para New style 6 (leídas en sus imágenes con medidas); en el sitio vienen de la ficha técnica de cada producto.',
+              solidez: 'Alta (uso)',
+              medir: 'Aperturas de la pestaña y clics en "Ver medidas".',
+              fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '; GA4 (saltos entre fichas), ' + VENTANA + '.' },
+            { id: 'F11', sel: ['#verOpiniones'], tipo: 'parcial', pos: 'texto', titulo: 'Opiniones a un clic de las estrellas',
+              propone: 'Las estrellas del encabezado abren la pestaña "Opiniones", donde van el resumen y los comentarios verificados.',
+              datos: 'En el sitio, las opiniones están al 64 % de la página y las alcanza 1 de cada 8 visitas en móvil (11–14 %). Reciben el 2,0 % de los clics y toques (467 de 22.975), y las estrellas junto al título también reciben clics.',
+              porque: 'Quien quiere leer opiniones las busca desde las estrellas: así no tiene que bajar dos tercios de la página.',
+              limite: 'La ficha original del prototipo traía comentarios de otro producto (un sofá cama) y cifras inventadas: aquí no se muestran. Las estrellas del prototipo son de referencia.',
+              solidez: 'Media',
+              medir: 'Clics en las estrellas y aperturas de la pestaña.',
+              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '.' }
         ]
     };
 
