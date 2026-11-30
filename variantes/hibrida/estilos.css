@@ -635,11 +635,11 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .ux-gal-cont { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 99px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--pri); font-variant-numeric: tabular-nums; }
 /* Escritorio: miniaturas en columna a la izquierda, como en rosen.cl; la columna mide lo mismo que la foto y se desplaza si no caben */
 @media (min-width: 1101px) {
-    .ux-gal { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: stretch; } .ux-gal-p { grid-column: 2; grid-row: 1; }
+    .ux-gal { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: stretch; } .ux-gal-p { grid-column: 2; grid-row: 1; }
     .ux-gal-m { grid-column: 1; grid-row: 1; flex-direction: column; margin-top: 0; overflow-x: hidden; overflow-y: auto; contain: size; scrollbar-width: thin; }
-    .ux-gal-m button { width: 76px; height: 76px; } .ux-gal-cont { display: none; }
+    .ux-gal-m button { width: 104px; height: 104px; } .ux-gal-cont { display: none; }
 }
-@media (max-width: 760px) { .ux-gal-m button { width: 64px; height: 64px; } }
+@media (max-width: 760px) { .ux-gal-m button { width: 84px; height: 84px; } }
 
 /* Ficha: el tamaño va primero; el tipo queda como línea secundaria y la tabla de la opción B muestra solo el tipo actual hasta que se pide comparar */
 .hy-otros-tipos { margin: 18px 0 0; font-size: 14.5px; color: var(--t2); line-height: 1.6; } .hy-otros-tipos a { color: var(--acc-osc); font-weight: 600; text-underline-offset: 3px; }
@@ -689,3 +689,7 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 
 /* Hover de enlaces de texto: rojo 200 C del manual. */
 .ux-link:hover, a.ux-val:hover span { color: var(--oferta); }
+
+/* Imagen con medidas bajo "Medidas y precios" y video al final de la ficha */
+.hy-medimg { margin-top: 24px; } .hy-medimg img { display: block; width: 100%; max-width: 640px; height: auto; background: var(--acc-tenue); } .hy-medimg p { margin-top: 8px; }
+.hy-video { position: relative; aspect-ratio: 16 / 9; background: #000; } .hy-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
