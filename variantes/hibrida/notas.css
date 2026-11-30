@@ -1,6 +1,6 @@
-/* Capa "Por qué" (notas con datos) de la v2. Usa los colores del prototipo (estilos.css); grises y rojo del manual de marca. */
-.nt-datos { --nt-c: #166534; }
-.nt-parcial { --nt-c: #854D0E; }
+/* Capa "Por qué" (notas con datos) de la v2, solo con colores del manual de marca: con datos = 432 C lleno; respaldo parcial = 432 C en contorno; sin dato = gris con borde punteado; contra el dato = 200 C. */
+.nt-datos { --nt-c: #38484E; }
+.nt-parcial { --nt-c: #38484E; }
 .nt-sinrespaldo { --nt-c: #5A686A; }
 .nt-sindato { --nt-c: #5A686A; }
 .nt-contra { --nt-c: #C12637; }
@@ -9,7 +9,7 @@
 .nt-tab { position: fixed; right: 0; top: 50%; z-index: 390; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
     padding: 16px 9px; border: 0; border-radius: 0 8px 8px 0; background: var(--pri); color: #fff; font: 600 13px/1 var(--sans); letter-spacing: .02em;
     cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .6); }
-.nt-tab:hover { background: var(--acc-osc); }
+.nt-tab:hover { background: var(--sec); }
 .nt-tab:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 
 /* Marcas sobre la página */
@@ -17,6 +17,7 @@
 .nt-m { position: absolute; top: 0; left: 0; pointer-events: auto; min-width: 34px; height: 24px; padding: 0 7px; border: 2px solid #fff; border-radius: 12px;
     background: var(--nt-c); color: #fff; font: 700 11.5px/20px var(--sans); text-align: center; cursor: pointer;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .45); transition: box-shadow .15s; }
+.nt-m.nt-parcial { background: #fff; color: var(--nt-c); }
 .nt-m.nt-sindato { background: #fff; color: var(--pri); border: 2px dashed var(--nt-c); line-height: 20px; }
 .nt-m:hover, .nt-m.nt-activa { box-shadow: 0 0 0 3px var(--acc), 0 2px 6px rgba(0, 0, 0, .45); }
 .nt-m:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
@@ -27,7 +28,7 @@
     background: #fff; border-left: 1px solid var(--borde); box-shadow: -20px 0 50px -30px rgba(0, 0, 0, .6); font-family: var(--sans); color: var(--pri); }
 .nt-panel[hidden] { display: none; }
 .nt-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--borde); }
-.nt-pag { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--acc-osc); }
+.nt-pag { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sec); }
 .nt-cab h2 { margin: 0; font-size: 20px; line-height: 1.2; }
 .nt-x { flex: 0 0 auto; width: 36px; height: 36px; border: 1px solid var(--borde); border-radius: 50%; background: #fff; color: var(--pri); font: 400 22px/1 var(--sans); cursor: pointer; }
 .nt-x:hover { border-color: var(--pri); }
@@ -40,6 +41,7 @@
 .nt-leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; color: var(--sec); }
 .nt-leyenda li { display: inline-flex; align-items: center; gap: 6px; }
 .nt-punto { width: 12px; height: 12px; border-radius: 50%; background: var(--nt-c); }
+.nt-punto.nt-parcial { background: #fff; border: 2px solid var(--nt-c); }
 .nt-punto.nt-sindato { background: #fff; border: 2px dashed var(--nt-c); }
 .nt-n { font-weight: 700; color: var(--pri); }
 .nt-solidez { margin: 0 0 14px; font-size: 13px; color: var(--sec); }
@@ -54,14 +56,15 @@
 .nt-lista small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--t2); }
 .nt-chip { flex: 0 0 auto; display: inline-block; min-width: 34px; padding: 2px 6px; border: 2px solid var(--nt-c); border-radius: 12px; background: var(--nt-c); color: #fff;
     font: 700 11.5px/16px var(--sans); text-align: center; }
+.nt-chip.nt-parcial { background: #fff; color: var(--nt-c); }
 .nt-chip.nt-sindato { background: #fff; color: var(--pri); border-style: dashed; }
 
-.nt-volver { margin: 0 0 14px; padding: 0; border: 0; background: none; color: var(--acc-osc); font: 600 13.5px var(--sans); cursor: pointer; }
+.nt-volver { margin: 0 0 14px; padding: 0; border: 0; background: none; color: var(--sec); font: 600 13.5px var(--sans); cursor: pointer; }
 .nt-volver:hover { text-decoration: underline; }
 .nt-tipo { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--sec); }
 .nt-h { margin: 0 0 12px; font-size: 19px; line-height: 1.25; }
 .nt-dl { margin: 0; }
-.nt-dl dt { margin: 14px 0 3px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--acc-osc); }
+.nt-dl dt { margin: 14px 0 3px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--sec); }
 .nt-dl dt:first-child { margin-top: 0; }
 .nt-dl dd { margin: 0; }
 .nt-pasos { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--borde); }
