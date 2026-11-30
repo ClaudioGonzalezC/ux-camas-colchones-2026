@@ -101,11 +101,11 @@ function iniciar() {
         ['Floating System', 'Floating System con resortes Pocket Advance', 'La estructura de resortes Pocket Advance enfundados (cada uno dentro de una funda) permite una perfecta adaptación del colchón al contorno y peso del cuerpo. Además, evita que los movimientos producidos en un lado del colchón se transmitan y/o sientan al otro costado.'],
         ['Topper', 'Topper de espuma firme', 'Son capas de espumas unidas que van sobre los resortes cuya función es dar mayor comodidad, aportando más adaptabilidad al cuerpo. Sus espumas brindan el soporte y firmeza adecuado para tu descanso.'],
         ['Cubierta', 'Revestida en tela Jacquard', 'Su cubierta de tela Jacquard no solo aporta un acabado elegante, sino que también ofrece una mayor resistencia al desgaste.']] : [];
+    // Igual que la ficha v1: la imagen completa (con sus puntos), el nombre de la capa y su texto, centrados
     const capasSec = CAPAS.length ? '<section class="ux-bloque hy-capas" id="capas" aria-labelledby="capasT"><h2 id="capasT">La innovación del descanso</h2>' +
-        '<p class="ux-meta hy-capas-sub">Las capas de la tecnología interior de New Style 6.</p>' +
-        '<div class="hy-capas-img"><img src="images/slide-1-colchon.webp" alt="Corte del colchón New Style 6 con sus resortes Pocket enfundados" width="772" height="243" loading="lazy"></div>' +
-        '<ol class="hy-capas-pasos">' + CAPAS.map((c, k) => '<li><button type="button" data-capa="' + k + '" aria-pressed="' + (k === 0) + '"><span class="hy-capas-n" aria-hidden="true">' + (k + 1) + '</span><span>' + c[0] + '</span></button></li>').join('') + '</ol>' +
-        '<div class="hy-capas-txt" id="capaTxt" aria-live="polite"></div></section>' : '';
+        '<p class="ux-meta hy-capas-sub">Descubre las principales<br>capas de la tecnología interior de New Style 6.</p>' +
+        '<img class="hy-capas-img" src="images/slide-1-colchon.webp" alt="Corte del colchón New Style 6 con sus resortes Pocket enfundados" width="772" height="243" loading="lazy">' +
+        '<h3 class="hy-capas-nombre">' + CAPAS[0][1] + '</h3><p class="hy-capas-desc">' + CAPAS[0][2] + '</p></section>' : '';
     // Ficha técnica: lo que hoy es la pestaña "Ficha técnica" de rosen.cl (9 % de los clics de la ficha). Ancho y largo salen de la medida elegida.
     function fichaTecnica() {
         const [an, la] = String(medida).split('x').map(s => parseInt(s, 10));
@@ -299,8 +299,6 @@ function iniciar() {
         $('verMedidas').hidden = !laCota;
         const gc = $('galCota'); if (gc) { gc.hidden = !laCota; if (laCota) gc.src = laCota; }
         if ($('fichaT')) $('fichaT').innerHTML = fichaTecnica();
-        if ($('capaTxt')) { $('capaTxt').innerHTML = '<h3>' + CAPAS[capa][1] + '</h3><p>' + CAPAS[capa][2] + '</p>' + (capa < CAPAS.length - 1 ? '<button type="button" class="ux-link" data-capa="' + (capa + 1) + '">Siguiente capa: ' + CAPAS[capa + 1][0] + '</button>' : '');
-            document.querySelectorAll('.hy-capas-pasos [data-capa]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.capa === capa)); }
         $('cant').textContent = qty;
         pintarFicha();
         const nq = new URLSearchParams(location.search); nq.set('medida', medida); if (base) nq.set('base', base); else if (baseActiva()) nq.set('base', baseActiva().nombre); else nq.delete('base'); history.replaceState(null, '', location.pathname + '?' + nq.toString());
@@ -317,7 +315,6 @@ function iniciar() {
         if (ev.target.closest('[data-ver-medidas]')) { if (!esNS6C) { imgActual = cota(); pintar(); }
             const g = (esNS6C ? $('galCota') : document.querySelector('.ux-gal')).getBoundingClientRect();
             if (g.top < 0 || g.top > innerHeight * .5) scrollTo({ top: scrollY + g.top - 70, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-        const c = ev.target.closest('[data-capa]'); if (c) { capa = parseInt(c.dataset.capa, 10); pintar(); }
     });
     // En móvil y tableta se desliza la foto principal para pasar a la siguiente
     let x0 = null;

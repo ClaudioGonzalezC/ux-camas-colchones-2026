@@ -214,7 +214,7 @@
               medir: 'Clics en cada miniatura, en particular en "Medidas" y "Video", y reproducciones del video.',
               fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '.' },
             { id: 'F9', sel: ['.hy-capas-sub'], tipo: 'datos', pos: 'texto', titulo: 'La innovación del descanso, a la vista',
-              propone: 'Las capas del colchón, paso a paso, en una sección propia después de la selección. Antes estaban en la pestaña "Por dentro"; también reúne los bloques Floating System, Topper y Jacquard de la ficha original, que son las mismas capas.',
+              propone: 'La innovación del descanso como sección propia, fuera de la columna de información y sobre las alternativas, igual que en la ficha v1: la imagen de las capas del colchón y el texto de la capa de resortes. Antes estaba en la pestaña "Por dentro".',
               datos: 'En las fichas de Autonomy Sky, Bock y Pratta, este paso a paso se lleva el 13,2 % de los clics y toques (3.026 de 22.975). Solo elegir la medida tiene más (23,9 %); la galería tiene casi lo mismo (12,8 %). En móvil está al 15 % de la página y lo alcanza ≈44 % de las visitas.',
               porque: 'Es el contenido de la ficha que más se usa. Dentro de una pestaña quedaba fuera de la vista de quien lo busca.',
               limite: 'Son interacciones, no personas: recorrer los pasos suma varios clics por visita. Son camas europeas; no hay datos de Clarity de New style 6. En el prototipo solo New style 6 tiene sus capas; en rosen.cl cada modelo tiene las suyas.',
