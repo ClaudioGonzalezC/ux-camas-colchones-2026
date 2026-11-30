@@ -211,7 +211,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .ux-nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 4px; margin: 28px 0 0; padding: 0 8px; overflow-x: auto; }
 .ux-nav a { padding: 14px 16px; text-decoration: none; font-weight: 600; font-size: 13.5px; white-space: nowrap; border-bottom: 2px solid transparent; min-height: 48px; display: inline-flex; align-items: center; }
 .ux-nav a:hover { color: var(--oferta); } .ux-nav a[aria-current="true"] { border-bottom-color: var(--acc); }
-.ux-bloque { padding-top: 32px; } .ux-bloque > h2 { font-size: var(--t-h2); margin-bottom: 14px; }
+.ux-bloque { padding-top: 64px; scroll-margin-top: -32px; } .ux-bloque > h2 { font-size: var(--t-h2); margin-bottom: 14px; }
 .ux-hechos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--borde); border: 1px solid var(--borde); } .ux-hechos div { background: #fff; padding: 14px 16px; } .ux-hechos dt { font-size: 11.5px; font-weight: 600; color: var(--t2); letter-spacing: .05em; text-transform: uppercase; } .ux-hechos dd { font: 600 19px var(--serif); }
 .ux-filas { display: grid; gap: 8px; }
 .ux-fila { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 14px; padding: 14px 18px; min-height: 64px; background: #fff; border: 1px solid var(--borde); text-decoration: none; text-align: left; width: 100%; transition: border-color .2s, background-color .2s; }
@@ -702,3 +702,5 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 
 /* Ficha con el ancho y la proporción de la v1: contenido de hasta 1500 px, galería 1,5 : información 1 */
 .wrap-pdp { max-width: 1500px; padding: 0 40px; }
+
+@media (max-width: 760px) { .ux-bloque { padding-top: 48px; scroll-margin-top: -16px; } }
