@@ -186,7 +186,7 @@ function iniciar() {
             '<li><button type="button" data-estrellas="' + e + '" aria-pressed="false" aria-label="' + e + ' estrellas: ' + reparto[e - 1] + ' reseñas (' + pct(e) + ' %)">' + est(e) + '<i><b style="width:' + pct(e) + '%"></b></i><span>' + reparto[e - 1] + '</span></button></li>').join('') + '</ul>';
         const atributo = (a, d) => '<div class="hy-opv-at"><h3>' + a + '</h3><p><strong>' + (d ? d.pct + ' %' : '—') + '</strong><span>' + (d ? 'de los clientes dicen que este producto cumplió o superó sus expectativas en <b>' + a + '</b> (' + d.n + ' respuestas).' : 'Sin respuestas sobre ' + a.toLowerCase() + ' en este período.') + '</span></p></div>';
         const firmezaAt = '<div class="hy-opv-at"><h3>Firmeza percibida</h3>' + (FP ? '<p><strong>' + FP.pct + ' %</strong><span>la siente <b>' + FP.max + '</b> (' + FP.n + ' respuestas). ' +
-            FP.todos.filter(x => x[0] !== FP.max).map(x => x[1] + ' % ' + x[0]).join(' · ') + '.</span></p>' : '<p><strong>—</strong><span>Menos de 10 respuestas sobre la firmeza en este período.</span></p>') + '</div>';
+            FP.todos.filter(x => x[0] !== FP.max).map(x => x[1] + '&nbsp;% ' + x[0]).join(' · ') + '.</span></p>' : '<p><strong>—</strong><span>Menos de 10 respuestas sobre la firmeza en este período.</span></p>') + '</div>';
         const lineas = w => '<span class="hy-opv-sk" style="width:' + w + '%"></span>';
         const comentario = '<li class="hy-opv-c" aria-hidden="true"><div>' + lineas(40) + lineas(60) + '</div><div>' + HY.estrellas(5) + lineas(92) + lineas(70) + '</div></li>';
         return '<section class="ux-bloque hy-opv" id="opiniones" aria-labelledby="opiniones-t"><h2 id="opiniones-t">Opiniones</h2>' +

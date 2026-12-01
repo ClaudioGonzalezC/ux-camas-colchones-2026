@@ -807,3 +807,4 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-sin-op { font-size: 13px; color: var(--t2); }
 .hy-opv-vacio { padding: 20px; background: var(--acc-tenue); color: var(--sec); }
 .hy-pk-fp { margin: 10px 0 0; font-size: 13.5px; color: var(--sec); } .hy-pk-fp a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-pk-fp a:hover { color: var(--oferta); }
+.hy-opv-at strong { flex: none; white-space: nowrap; }
