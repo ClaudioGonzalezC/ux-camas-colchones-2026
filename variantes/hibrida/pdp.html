@@ -15,6 +15,7 @@
 
 <script src="data/modelos.js"></script>
 <script src="data/opiniones.js"></script>
+<script src="data/imagenes_extra.js"></script>
 <script src="data/bases.js"></script>
 <script src="data/galerias.js"></script>
 <script src="variantes/shared/catalogo.js"></script>
@@ -59,7 +60,8 @@ function iniciar() {
     const galeriaNS6 = item.nombre === 'New style 6' && item.tipoKey === 'camaEuropea' && item.tamano === '2-plazas';
     // Imagen con medidas (cota) de la ficha de rosen.cl. Solo existe para New style 6: la del colchón es de 150 × 190, así que solo aparece con ese largo.
     const cota = () => galeriaNS6 ? 'images/productos/cama-ns6-' + (base === 'dividida' ? 'dividida' : 'completa') + '-cota.webp'
-        : (esNS6C && item.tamano === '2-plazas' && largoDe(medida) === 190 ? 'images/productos/14017393-ft1.webp' : null);
+        : (esNS6C ? (item.tamano === '2-plazas' && largoDe(medida) === 190 ? 'images/productos/14017393-ft1.webp' : null)
+            : (HY.cotaDe(item) || '').replace('./', '') || null);   // el resto: la imagen con medidas de rosen.cl, si el producto la tiene (data/imagenes_extra.js)
     // Alturas leídas en esas mismas imágenes con medidas; el resto de los modelos no las tiene en el prototipo
     const ALTURAS = !esNS6 ? null : item.tipoKey === 'colchon' ? [['Alto', 29]]
         : item.tipoKey === 'camaEuropea' ? [['Alto total', 64], ['Altura del colchón', 29], ['Altura de la base', 16], ['Altura de las patas', 19]] : null;
@@ -153,7 +155,7 @@ function iniciar() {
                 '<figcaption class="ux-meta">Esquema visto desde arriba' + (ALTURAS ? '' : '. El alto no está en el prototipo') + '.</figcaption></figure>';
         })();
         return '<div class="hy-ft-w con-img"><div class="hy-ft-t">' + grupos.map(g => '<h3 class="hy-ft-g">' + g[0] + '</h3><dl class="hy-ft">' + g[1].map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>').join('') + '</div>' +
-            (c ? '<figure class="hy-ft-img" id="ftImg"><img src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">Medidas de lo elegido</figcaption></figure>' : esquema) + '</div>' +
+            (c ? '<figure class="hy-ft-img" id="ftImg"><img src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">' + (esNS6 ? 'Medidas de lo elegido' : 'Imagen con medidas de rosen.cl. Las de lo elegido están en la tabla.') + '</figcaption></figure>' : esquema) + '</div>' +
             '<p class="ux-meta hy-ft-nota">Las medidas son aproximadas y pueden variar +/- 1 cm por el proceso de fabricación.' + (sinDato ? ' "Sin dato": el prototipo no tiene ese valor; en rosen.cl viene de la ficha técnica de cada producto.' : '') + '</p>';
     }
     // Información del producto en secciones abiertas, con el índice fijo de arriba (Baymard: las pestañas horizontales son el peor de los cuatro diseños
