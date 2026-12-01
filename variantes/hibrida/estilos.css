@@ -810,3 +810,8 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-opv-at strong { flex: none; white-space: nowrap; }
 .hy-pk-op { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 13.5px; color: var(--sec); } .hy-pk-op strong { color: var(--pri); } .hy-pk-op a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-pk-op a:hover { color: var(--oferta); }
 .hy-pk-op + .hy-pk-fp { margin-top: 6px; }
+
+/* Ampliar la foto de ambiente y la imagen con medidas */
+.hy-zoomable { cursor: zoom-in; } .hy-zoomable:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.hy-zoom { width: min(1000px, calc(100% - 24px)); padding: 0; background: #fff; overflow: auto; } .hy-zoom img { display: block; width: 100%; height: auto; max-height: calc(100vh - 90px); object-fit: contain; background: var(--acc-tenue); }
+.hy-zoom #zoomX { position: sticky; top: 0; z-index: 2; float: right; margin: 10px; width: auto; min-height: 40px; }

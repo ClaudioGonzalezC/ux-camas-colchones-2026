@@ -77,7 +77,7 @@ function iniciar() {
         return [fotos[0]].concat(c ? [c] : [], fotos.slice(1));
     };
     // Bajo la galería del colchón New style 6, como en la ficha de rosen.cl: la foto de ambiente, la imagen con medidas y el video (en el sitio, la ficha técnica con dimensiones se lleva el 9 % de los clics; del video no hay dato)
-    const galBajo = () => '<div class="hy-gal-bajo" id="galBajo"><div class="hy-gal-2"><img src="images/productos/14017393-2.webp" alt="' + Cat.esc(item.nombreCompleto) + ' en un dormitorio" loading="lazy"><img id="galCota" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy" hidden></div>' +
+    const galBajo = () => '<div class="hy-gal-bajo" id="galBajo"><div class="hy-gal-2"><img class="hy-zoomable" tabindex="0" role="button" src="images/productos/14017393-2.webp" alt="' + Cat.esc(item.nombreCompleto) + ' en un dormitorio" loading="lazy"><img id="galCota" class="hy-zoomable" tabindex="0" role="button" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy" hidden></div>' +
         '<div class="hy-video"><iframe src="' + VIDEO_NS6 + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
     const VIDEO_NS6 = 'https://player.vimeo.com/video/1012402342?autoplay=1&loop=1&muted=1';
     const ICO_PLAY = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>';
@@ -155,7 +155,7 @@ function iniciar() {
                 '<figcaption class="ux-meta">Esquema visto desde arriba' + (ALTURAS ? '' : '. El alto no está en el prototipo') + '.</figcaption></figure>';
         })();
         return '<div class="hy-ft-w con-img"><div class="hy-ft-t">' + grupos.map(g => '<h3 class="hy-ft-g">' + g[0] + '</h3><dl class="hy-ft">' + g[1].map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>').join('') + '</div>' +
-            (c ? '<figure class="hy-ft-img" id="ftImg"><img src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">' + (esNS6 ? 'Medidas de lo elegido' : 'Imagen con medidas de rosen.cl. Las de lo elegido están en la tabla.') + '</figcaption></figure>' : esquema) + '</div>' +
+            (c ? '<figure class="hy-ft-img" id="ftImg"><img class="hy-zoomable" tabindex="0" role="button" src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">' + (esNS6 ? 'Medidas de lo elegido' : 'Imagen con medidas de rosen.cl. Las de lo elegido están en la tabla.') + '</figcaption></figure>' : esquema) + '</div>' +
             '<p class="ux-meta hy-ft-nota">Las medidas son aproximadas y pueden variar +/- 1 cm por el proceso de fabricación.' + (sinDato ? ' "Sin dato": el prototipo no tiene ese valor; en rosen.cl viene de la ficha técnica de cada producto.' : '') + '</p>';
     }
     // Información del producto en secciones abiertas, con el índice fijo de arriba (Baymard: las pestañas horizontales son el peor de los cuatro diseños
@@ -350,6 +350,7 @@ function iniciar() {
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
     '<div class="ux-carrusel" tabindex="0" role="region" aria-label="Alternativas (desliza para ver más)">' + alts.map(a => HY.tarjeta(a, { extra: dif(a) })).join('') + '</div></section>' +
 
+    '<dialog class="ux-dlg hy-zoom" id="zoomDlg" aria-label="Imagen ampliada"><button type="button" class="v-btn" id="zoomX">Cerrar</button><img id="zoomImg" alt=""></dialog>' +
     (item.tipoKey === 'colchon' ? '<dialog class="ux-dlg hy-medir" id="medirDlg" aria-labelledby="medirT"><div class="hy-medir-c"><h2 id="medirT">Cómo medir tu colchón</h2><p>Para medir tu colchón, ten en cuenta lo siguiente:</p>' +
       '<ul><li>Contar con una cinta métrica o una huincha de medir.</li><li>El colchón debe estar sin envoltorio ni ropa de cama.</li><li>El colchón debe estar apoyado en una superficie plana y horizontal.</li></ul>' +
       '<p class="ux-meta"><strong>Observación:</strong> al momento de medir tu colchón debes considerar al menos +/- 1 cm de tolerancia aproximadamente (rango de error entre las dimensiones máximas y mínimas).</p>' +
@@ -428,6 +429,10 @@ function iniciar() {
         document.querySelectorAll('[data-estrellas]').forEach(x => x.setAttribute('aria-pressed', on ? x.dataset.estrellas === e : x.dataset.estrellas === '0'));
         $('opSel').textContent = on ? 'Mostrando solo las opiniones de ' + e + ' estrellas (' + reparto[e - 1] + '). Elige «Todas» para ver todas.' : '';
     });
+    // Imagen con medidas y foto de ambiente: se ven en grande, como las de la galería (clic o Enter; Esc o "Cerrar" la cierra)
+    const abrirZoom = img => { const z = $('zoomImg'); z.src = img.getAttribute('src'); z.alt = img.getAttribute('alt') || ''; $('zoomDlg').showModal(); };
+    document.addEventListener('click', ev => { const z = ev.target.closest('.hy-zoomable'); if (z) abrirZoom(z); else if (ev.target === $('zoomDlg') || ev.target.closest('#zoomX')) $('zoomDlg').close(); });
+    document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('hy-zoomable')) { ev.preventDefault(); abrirZoom(ev.target); } });
     // "Ver condiciones" abre el plegable de devoluciones antes de que comun.js desplace la página hasta él (fase de captura: corre primero)
     document.addEventListener('click', ev => { const ab = ev.target.closest('[data-abrir]'); if (ab && $(ab.dataset.abrir)) $(ab.dataset.abrir).open = true; }, true);
     document.querySelectorAll('.js-agregar').forEach(btn => btn.addEventListener('click', () => { const p = total(), bc = baseActiva(); Cat.carro.agregar(item, { medida, base: base || (bc ? bc.nombre : null), qty, precio: p.precio, precioNormal: p.precioNormal, imagen: imagenes()[0] }); shell.abrirCarro(); }));
