@@ -49,7 +49,7 @@ function iniciar() {
     const claves = item.base ? Object.keys(item.base) : [];
     const baseElegible = claves.length > 1 && claves.every(k => item.base[k].precio);
     let base = claves.includes(q.get('base')) ? q.get('base') : (claves.includes('completa') ? 'completa' : (claves[0] || null));
-    let qty = 1, imgIdx = 0, imgActual = null, capa = 0;
+    let qty = 1, imgIdx = 0, imgActual = null, capa = 0, imgExtra = null;   // imgExtra: imagen con medidas o de ambiente que se ve en la galería
     const esNS6 = item.nombre === 'New style 6';                  // el único modelo con contenido propio (capas, materiales, cuidados)
     const esNS6C = esNS6 && item.tipoKey === 'colchon';
     // Bases (solo para colchones): las de 200 cm de largo del tamaño, con precios reales de rosen.cl
@@ -350,7 +350,6 @@ function iniciar() {
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
     '<div class="ux-carrusel" tabindex="0" role="region" aria-label="Alternativas (desliza para ver más)">' + alts.map(a => HY.tarjeta(a, { extra: dif(a) })).join('') + '</div></section>' +
 
-    '<dialog class="ux-dlg hy-zoom" id="zoomDlg" aria-label="Imagen ampliada"><button type="button" class="v-btn" id="zoomX">Cerrar</button><img id="zoomImg" alt=""></dialog>' +
     (item.tipoKey === 'colchon' ? '<dialog class="ux-dlg hy-medir" id="medirDlg" aria-labelledby="medirT"><div class="hy-medir-c"><h2 id="medirT">Cómo medir tu colchón</h2><p>Para medir tu colchón, ten en cuenta lo siguiente:</p>' +
       '<ul><li>Contar con una cinta métrica o una huincha de medir.</li><li>El colchón debe estar sin envoltorio ni ropa de cama.</li><li>El colchón debe estar apoyado en una superficie plana y horizontal.</li></ul>' +
       '<p class="ux-meta"><strong>Observación:</strong> al momento de medir tu colchón debes considerar al menos +/- 1 cm de tolerancia aproximadamente (rango de error entre las dimensiones máximas y mínimas).</p>' +
@@ -380,7 +379,7 @@ function iniciar() {
         if (imgActual && im.indexOf(imgActual) < 0) imgActual = /-cota\.webp$|-ft1\.webp$/.test(imgActual) ? cota() : imgActual.replace(/completa|dividida/, base === 'dividida' ? 'dividida' : 'completa');
         imgIdx = Math.max(0, im.indexOf(imgActual)); imgActual = im[imgIdx];
         const esVideo = im[imgIdx] === 'video', laCota = cota();
-        $('principal').hidden = esVideo; if (!esVideo) $('principal').src = im[imgIdx];
+        $('principal').hidden = esVideo; if (!esVideo) $('principal').src = imgExtra || im[imgIdx];
         // el video (de un tercero) solo se carga cuando se elige; al cambiar de foto se detiene
         $('galVideo').hidden = !esVideo;
         if (!esVideo) $('galVideo').innerHTML = '';
@@ -397,13 +396,13 @@ function iniciar() {
         const nq = new URLSearchParams(location.search); nq.set('medida', medida); if (base) nq.set('base', base); else if (baseActiva()) nq.set('base', baseActiva().nombre); else nq.delete('base'); history.replaceState(null, '', location.pathname + '?' + nq.toString());
     }
     main.addEventListener('click', ev => {
-        const m = ev.target.closest('[data-medida]'); if (m) { medida = m.dataset.medida; pintar(); }
-        const b = ev.target.closest('[data-base]'); if (b) { base = b.dataset.base; pintar(); }
+        const m = ev.target.closest('[data-medida]'); if (m) { medida = m.dataset.medida; imgExtra = null; pintar(); }
+        const b = ev.target.closest('[data-base]'); if (b) { base = b.dataset.base; imgExtra = null; pintar(); }
         const bc = ev.target.closest('[data-basec]'); if (bc) { baseC = bc.dataset.basec || null; pintar(); }
         if (ev.target.closest('#medirBtn')) $('medirDlg').showModal();
         const fc = ev.target.closest('#fbComp'); if (fc) { const abre = !$('fbTabla').classList.contains('fb-todos'); $('fbTabla').classList.toggle('fb-todos', abre); fc.setAttribute('aria-expanded', abre); fc.textContent = abre ? 'Ocultar otros tipos' : 'Comparar precios con otros tipos'; }
         const fb = ev.target.closest('#fbBaseBtn'); if (fb) { const ab = $('fbBaseGrid').hidden; $('fbBaseGrid').hidden = !ab; fb.setAttribute('aria-expanded', ab); }
-        const t = ev.target.closest('[data-img]'); if (t) { imgActual = imagenes()[parseInt(t.dataset.img, 10)]; pintar(); }
+        const t = ev.target.closest('[data-img]'); if (t) { imgExtra = null; imgActual = imagenes()[parseInt(t.dataset.img, 10)]; pintar(); }
         // "Ver medidas": muestra la imagen con medidas en la galería y, si la galería no está a la vista (móvil), sube hasta ella
         if (ev.target.closest('[data-ver-medidas]')) { if (!esNS6C && !$('ftImg')) { imgActual = cota(); pintar(); }
             const g = ($('ftImg') || (esNS6C ? $('galCota') : document.querySelector('.ux-gal'))).getBoundingClientRect();
@@ -429,10 +428,12 @@ function iniciar() {
         document.querySelectorAll('[data-estrellas]').forEach(x => x.setAttribute('aria-pressed', on ? x.dataset.estrellas === e : x.dataset.estrellas === '0'));
         $('opSel').textContent = on ? 'Mostrando solo las opiniones de ' + e + ' estrellas (' + reparto[e - 1] + '). Elige «Todas» para ver todas.' : '';
     });
-    // Imagen con medidas y foto de ambiente: se ven en grande, como las de la galería (clic o Enter; Esc o "Cerrar" la cierra)
-    const abrirZoom = img => { const z = $('zoomImg'); z.src = img.getAttribute('src'); z.alt = img.getAttribute('alt') || ''; $('zoomDlg').showModal(); };
-    document.addEventListener('click', ev => { const z = ev.target.closest('.hy-zoomable'); if (z) abrirZoom(z); else if (ev.target === $('zoomDlg') || ev.target.closest('#zoomX')) $('zoomDlg').close(); });
-    document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('hy-zoomable')) { ev.preventDefault(); abrirZoom(ev.target); } });
+    // Imagen con medidas y foto de ambiente: al elegirlas se ven en grande dentro de la galería (.ux-gal-p), como las miniaturas (clic o Enter)
+    const verEnGaleria = img => { imgExtra = img.getAttribute('src'); $('principal').hidden = false; $('galVideo').hidden = true; $('galVideo').innerHTML = ''; $('principal').src = imgExtra; $('principal').alt = img.getAttribute('alt') || '';
+        document.querySelectorAll('#mini [aria-current]').forEach(b => b.removeAttribute('aria-current'));
+        const g = document.querySelector('.ux-gal-p').getBoundingClientRect(); if (g.top < 0 || g.bottom > innerHeight) scrollTo({ top: scrollY + g.top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    document.addEventListener('click', ev => { const z = ev.target.closest('.hy-zoomable'); if (z) verEnGaleria(z); });
+    document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('hy-zoomable')) { ev.preventDefault(); verEnGaleria(ev.target); } });
     // "Ver condiciones" abre el plegable de devoluciones antes de que comun.js desplace la página hasta él (fase de captura: corre primero)
     document.addEventListener('click', ev => { const ab = ev.target.closest('[data-abrir]'); if (ab && $(ab.dataset.abrir)) $(ab.dataset.abrir).open = true; }, true);
     document.querySelectorAll('.js-agregar').forEach(btn => btn.addEventListener('click', () => { const p = total(), bc = baseActiva(); Cat.carro.agregar(item, { medida, base: base || (bc ? bc.nombre : null), qty, precio: p.precio, precioNormal: p.precioNormal, imagen: imagenes()[0] }); shell.abrirCarro(); }));
