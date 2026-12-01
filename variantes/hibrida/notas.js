@@ -405,6 +405,7 @@
             '<li><strong>Alta:</strong> tabla completa, unidad correcta y muestra amplia.</li>' +
             '<li><strong>Media:</strong> cifra correcta con una limitación conocida, como muestreo, datos agrupados o una definición incompleta.</li>' +
             '<li><strong>Baja:</strong> mediciones sueltas. Sirve como señal, no como medida.</li></ul></details>' +
+            '<p class="nt-vlink"><button type="button" data-visita>Hacer la visita guiada</button> <span>Un recorrido corto por lo más importante, con los datos en simple.</span></p>' +
             (decs.length ? '<div class="nt-decs" role="group" aria-label="Filtrar por decisión del usuario"><p class="nt-decs-t">Decisión del usuario que resuelve</p><div class="nt-decs-b">' +
                 '<button type="button" data-dec="" aria-pressed="' + !filtroDec + '">Todas</button>' + decs.map(d => '<button type="button" data-dec="' + d + '" aria-pressed="' + (filtroDec === d) + '" title="' + DECISIONES[d].p + '">' + d + '</button>').join('') + '</div>' +
                 (filtroDec ? '<p class="nt-decs-p"><strong>' + filtroDec + '</strong> ' + DECISIONES[filtroDec].p + '</p>' : '') + '</div>' : '') +
@@ -475,6 +476,7 @@
     panel.querySelector('.nt-x').addEventListener('click', cerrarPanel);
     panel.querySelector('.nt-apagar').addEventListener('click', apagar);
     cuerpo.addEventListener('click', ev => {
+        if (ev.target.closest('[data-visita]')) { iniciarVisita(0); return; }
         const fd = ev.target.closest('[data-dec]'); if (fd) { filtroDec = fd.dataset.dec; indice(); const b = cuerpo.querySelector('[data-dec="' + filtroDec + '"]'); if (b) b.focus(); return; }
         const ir = ev.target.closest('[data-ir]'); if (ir) { abrirNota(ir.dataset.ir, true); cuerpo.querySelector('.nt-volver').focus(); return; }
         if (ev.target.closest('[data-indice]')) verIndice();
@@ -487,6 +489,88 @@
     new MutationObserver(muts => { if (muts.some(m => !capa.contains(m.target) && !panel.contains(m.target))) pedir(); })
         .observe(document.body, { childList: true, subtree: true });
     setInterval(pedir, 800);   // cambios de clase o de estilo que no agregan elementos (por ejemplo, abrir los filtros)
+
+    // ---- Visita guiada: un recorrido corto por lo más importante de la página, con el dato principal de cada nota en lenguaje simple.
+    // Para saber más de un paso, "Ver el detalle en las notas" abre esa nota en el panel "Por qué". Solo con notas que tienen dato corroborado.
+    const VISITA = {
+        G1: ['13,5 %', 'de los clics en móvil de la Guía actual son en las categorías. Lo primero que hace la gente es elegir el tipo de producto, por eso el panel parte con "¿Qué buscas?".'],
+        G2: ['54 % · 46 %', 'es el reparto entre camas y colchones en los clics de la Guía actual. Casi iguales: por eso abre en "Todos los tipos" y cada quien elige.'],
+        G3: ['24 %', 'de los clics de la Guía actual va a otros tipos de cama (con muebles, guarda objetos, nido y divanes…). Por eso hay una fila con acceso directo a cada uno.'],
+        G4: ['1.558', 'clics tiene "Camas 2 Plazas", el filtro más usado de la Guía actual. Por eso el tamaño abre en 2 Plazas.'],
+        G5: ['3,67 %', 'de los clics en escritorio de la Guía actual es en el buscador: la gente quiere buscar directo. Este panel arma esa búsqueda con cuatro datos.'],
+        G6: ['2,5 %', 'de las sesiones usa hoy el recomendador. Por eso queda como ayuda secundaria, junto a "Ver los modelos".'],
+        G8: ['1.150 contra 58', 'clics recibe la guía de compra frente a la venta telefónica. La guía va primero.'],
+        G9: ['5,6 %', 'como mínimo, de las sesiones de la Guía pasa a ver modelos. Las pestañas Guía y Modelos hacen visible ese paso.'],
+        G10: ['3,1 % y 9,5 %', 'compran de quienes visitan la Guía en móvil y en escritorio. El tráfico es parecido, así que ninguna de las dos versiones puede ser secundaria.'],
+        G13: ['desde $29.990', 'cuesta el despacho en la Región Metropolitana, con la fecha a elegir al comprar. Los cambios y devoluciones son hasta 30 días. Se ven antes de elegir un modelo.'],
+        M1: ['16 %', 'de las sesiones de Líneas llega directo, sin pasar por la Guía. Por eso Modelos funciona sola, con sus filtros y precios.'],
+        M2: ['Precio por modelo', 'es lo que no muestra la página de Líneas actual. Aquí cada tarjeta trae su precio, valoración real y filtros por tamaño, firmeza, adaptación, presupuesto, línea y valoración.'],
+        M3: ['70,7 %', 'de quienes visitan Líneas usa el móvil. Por eso la tarjeta se arma pensando en el teléfono.'],
+        M4: ['19 %', 'de las sesiones en escritorio salta de ficha en ficha para comparar. El comparador permite hacerlo sin ir y volver.'],
+        M5: ['25,7 %', 'de quienes ven Líneas ve la Guía poco después. El enlace "Guía" vuelve con lo que ya elegiste.'],
+        M7: ['desde $29.990', 'cuesta el despacho en la Región Metropolitana, y los cambios y devoluciones son hasta 30 días. Se ven sobre los resultados.'],
+        F1: ['74 %', 'de los saltos entre fichas es el mismo modelo en otra medida. Por eso la medida va primero, dentro de la misma ficha.'],
+        F2: ['≈1 %', 'de los saltos entre fichas es el mismo modelo en otro tipo. Por eso el tipo es solo un enlace al final de la selección.'],
+        F3: ['≈72 %', 'de las grabaciones de la ficha es en móvil. La compra queda junto a lo que acabas de elegir y una barra fija mantiene el botón a mano.'],
+        F5: ['14 a 16 s', 'tarda en cargar la ficha actual, la página más lenta del recorrido. Por eso el video no se carga hasta que se elige.'],
+        F6: ['0,1 %', 'de los clics de la ficha actual es en "Si te gustó…", y casi nadie llega hasta ahí. Por eso queda un solo carrusel de alternativas al final.'],
+        F8: ['12,8 %', 'de los clics de la ficha actual es en la galería. Por eso la foto es grande, con miniaturas al costado.'],
+        F9: ['13,2 %', 'de los clics de la ficha actual es en "La innovación del descanso", lo segundo más usado después de elegir la medida.'],
+        F10: ['9 %', 'de los clics de la ficha actual es en la ficha técnica. Por eso es una sección abierta, con la imagen de medidas al lado.'],
+        F11: ['11 a 14 %', 'de las visitas en móvil llega hasta las opiniones en el sitio actual. Por eso las estrellas del título llevan directo a ellas.'],
+        F12: ['desde $29.990', 'cuesta el despacho en la Región Metropolitana. El costo y las condiciones de cambio van junto al botón de compra.'],
+        F13: ['739 reseñas', 'reales de Verificado (feb a sep 2026) alimentan esta sección: reparto por estrellas, comodidad, diseño y firmeza percibida de cada modelo.'],
+        F14: ['76 %', 'de quienes compraron New style 6 la sienten firme, aunque el catálogo la clasifica como intermedia. Lo mismo pasa con otros modelos.'],
+        F15: ['1 de cada 8', 'visitas en móvil llega a las opiniones. Por eso un resumen con las cifras reales va junto a la compra.']
+    };
+    let vis = { paso: 0, pasos: [], el: null };
+    const visitaBoton = document.createElement('button');
+    visitaBoton.type = 'button'; visitaBoton.className = 'nt-vbtn' + (pagina === 'pdp' ? ' nt-vbtn-pdp' : ''); visitaBoton.textContent = 'Visita guiada';
+    const visitaCard = document.createElement('div');
+    visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
+    visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
+        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p>' +
+        '<div class="nt-v-nav"><button type="button" class="v-btn" id="ntVa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntVs">Siguiente</button></div>' +
+        '<button type="button" class="nt-v-mas" id="ntVm">Ver el detalle en las notas</button>';
+    function pasosVisita() {
+        return notas.filter(n => VISITA[n.id]).map(n => ({ n, el: destino(n) })).filter(x => x.el && getComputedStyle(x.el).position !== 'fixed')
+            .sort((a, b) => a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    }
+    function pintarPaso() {
+        const x = vis.pasos[vis.paso]; if (!x) return;
+        document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco'));
+        vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
+        const [cifra, texto] = VISITA[x.n.id];
+        visitaCard.querySelector('#ntVn').textContent = 'Visita guiada · ' + (vis.paso + 1) + ' de ' + vis.pasos.length;
+        visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
+        visitaCard.querySelector('#ntVc').textContent = cifra; visitaCard.querySelector('#ntVx').textContent = texto;
+        visitaCard.querySelector('#ntVa').disabled = vis.paso === 0;
+        visitaCard.querySelector('#ntVs').textContent = vis.paso === vis.pasos.length - 1 ? 'Terminar' : 'Siguiente';
+        const r = vis.el.getBoundingClientRect();
+        // en escritorio la tarjeta se pone al lado contrario del elemento, para no taparlo
+        visitaCard.classList.toggle('nt-v-izq', innerWidth > 900 && r.left + r.width / 2 > innerWidth / 2);
+        visitaCard.classList.toggle('nt-v-der', innerWidth > 900 && r.left + r.width / 2 <= innerWidth / 2);
+        scrollTo({ top: Math.max(0, r.top + scrollY - innerHeight * (movil() ? .18 : .22)), behavior: suave() });
+    }
+    function iniciarVisita(desde) {
+        vis.pasos = pasosVisita(); if (!vis.pasos.length) return;
+        vis.paso = Math.max(0, desde || 0);
+        if (abierta) cerrarPanel();
+        visitaCard.hidden = false; visitaBoton.hidden = true; document.body.classList.add('nt-en-visita');
+        pintarPaso(); visitaCard.querySelector('#ntVs').focus();
+    }
+    function terminarVisita() {
+        visitaCard.hidden = true; visitaBoton.hidden = false; document.body.classList.remove('nt-en-visita');
+        document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco')); vis.el = null; visitaBoton.focus();
+    }
+    visitaBoton.addEventListener('click', () => iniciarVisita(0));
+    visitaCard.querySelector('.nt-v-x').addEventListener('click', terminarVisita);
+    visitaCard.querySelector('#ntVa').addEventListener('click', () => { if (vis.paso > 0) { vis.paso--; pintarPaso(); } });
+    visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else terminarVisita(); });
+    visitaCard.querySelector('#ntVm').addEventListener('click', () => { const id = vis.pasos[vis.paso].n.id; terminarVisita(); encender(false); abrirNota(id, true); });
+    document.addEventListener('keydown', ev => { if (visitaCard.hidden) return; if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
+    document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
+    if (new URLSearchParams(location.search).get('visita') === '1') setTimeout(() => iniciarVisita(0), 600);
 
     // ---- Inicio: ?notas=1 abre la lista, ?notas=G3 abre esa nota; si no, se recuerda si estaban activas ----
     const p = new URLSearchParams(location.search).get('notas');
