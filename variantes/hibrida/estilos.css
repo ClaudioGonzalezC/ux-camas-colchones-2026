@@ -808,3 +808,5 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-opv-vacio { padding: 20px; background: var(--acc-tenue); color: var(--sec); }
 .hy-pk-fp { margin: 10px 0 0; font-size: 13.5px; color: var(--sec); } .hy-pk-fp a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-pk-fp a:hover { color: var(--oferta); }
 .hy-opv-at strong { flex: none; white-space: nowrap; }
+.hy-pk-op { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 13.5px; color: var(--sec); } .hy-pk-op strong { color: var(--pri); } .hy-pk-op a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-pk-op a:hover { color: var(--oferta); }
+.hy-pk-op + .hy-pk-fp { margin-top: 6px; }

@@ -293,7 +293,10 @@ function iniciar() {
         '<div><dt>Línea</dt><dd>' + item.lineaCorta + '</dd></div>' + (ALTURAS ? '<div><dt>' + ALTURAS[0][0] + '</dt><dd>' + ALTURAS[0][1] + ' cm</dd></div>' : '') +
         (TECNO ? '<div class="hy-pk-w"><dt>Tecnología</dt><dd>' + TECNO + '</dd></div>' : '') + '</dl>' +
         '<div class="hy-pk-e">' + HY.escala('Firmeza · ' + mayus(Cat.palabraFirmeza(item.firmezaN)), item.firmezaN) + HY.escala('Adaptación · ' + mayus(Cat.palabraAdapt(item.adaptacion)), item.adaptacion) + '</div>' +
-        (FP ? '<p class="hy-pk-fp">Quienes lo compraron: el <strong>' + FP.pct + ' %</strong> lo siente <strong>' + FP.max + '</strong> (' + FP.n + ' opiniones). <a href="#opiniones">Ver opiniones</a></p>' : '') + '</section>';
+        // Resumen de opiniones junto a la compra (la sección completa queda al 67 % de la página; Baymard: el resumen es lo más usado). Solo con más de 5 opiniones.
+        (OP && OP.n > 5 ? '<p class="hy-pk-op">' + HY.estrellas(OP.prom) + '<span><strong>' + OP.prom.toFixed(1).replace('.', ',') + '</strong> · ' + Math.round((OP.rep[3] + OP.rep[4]) / OP.n * 100) + '&nbsp;% con 4 o 5 estrellas' +
+            (OP.comodidad ? ' · comodidad ' + OP.comodidad.pct + '&nbsp;%' : '') + ' · ' + OP.n + ' opiniones. <a href="#opiniones">Ver opiniones</a></span></p>' : '') +
+        (FP ? '<p class="hy-pk-fp">Quienes lo compraron: el <strong>' + FP.pct + '&nbsp;%</strong> lo siente <strong>' + FP.max + '</strong> (' + FP.n + ' opiniones).' + (OP && OP.n > 5 ? '' : ' <a href="#opiniones">Ver opiniones</a>') + '</p>' : '') + '</section>';
     // Zona de compra dentro de la página, después de elegir medida y base (Baymard: precio, disponibilidad y botón principal juntos y sin competencia).
     // La barra fija de abajo queda como acceso rápido y solo aparece cuando esta zona no está a la vista.
     const ICO_GARANTIA = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></svg>';
