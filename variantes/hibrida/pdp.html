@@ -173,6 +173,31 @@ function iniciar() {
         const n = w.map(x => Math.round(x / t * item.resenas)); n[4] += item.resenas - n.reduce((a, x) => a + x, 0);
         return n;   // índice 0 = 1 estrella … 4 = 5 estrellas
     })();
+    // Opiniones a todo el ancho, bajo "La innovación del descanso", con la estructura de la ficha v1 (widget de Verificado): valoración, reparto por estrellas,
+    // porcentaje que recomienda, tres atributos y comentarios con filtros. La v1 mostraba una captura de otro producto (un sofá cama), así que aquí no se copian
+    // sus cifras ni sus comentarios: valoración y reparto son de referencia (ver "reparto"), y lo que solo puede venir de Verificado queda marcado como tal.
+    function opinionesSec() {
+        const pct = e => Math.round(reparto[e - 1] / item.resenas * 100);
+        const recomiendan = Math.round((reparto[3] + reparto[4]) / item.resenas * 100);
+        const est = e => '<span aria-hidden="true">' + e + ' ★</span>';
+        const barras = '<ul class="hy-op-rep" aria-label="Reparto de las reseñas por estrellas (elige una para ver solo esas)">' + [5, 4, 3, 2, 1].map(e =>
+            '<li><button type="button" data-estrellas="' + e + '" aria-pressed="false" aria-label="' + e + ' estrellas: ' + reparto[e - 1] + ' reseñas (' + pct(e) + ' %)">' + est(e) + '<i><b style="width:' + pct(e) + '%"></b></i><span>' + reparto[e - 1] + '</span></button></li>').join('') + '</ul>';
+        const atributo = a => '<div class="hy-opv-at"><h3>' + a + '</h3><p><strong>—</strong><span>de los clientes dicen que este producto cumplió o superó sus expectativas en <b>' + a + '</b>. Dato de Verificado.</span></p></div>';
+        const lineas = n => '<span class="hy-opv-sk" style="width:' + n + '%"></span>';
+        const comentario = '<li class="hy-opv-c" aria-hidden="true"><div>' + lineas(40) + lineas(60) + '</div><div>' + HY.estrellas(5) + lineas(92) + lineas(70) + '</div></li>';
+        return '<section class="ux-bloque hy-opv" id="opiniones" aria-labelledby="opiniones-t"><h2 id="opiniones-t">Opiniones</h2>' +
+            '<div class="hy-opv-top"><div class="hy-opv-n"><p><strong>' + item.calificacion.toString().replace('.', ',') + '</strong>' + HY.estrellas(item.calificacion) + '</p><span>Basado en ' + item.resenas.toLocaleString('es-CL') + ' opiniones</span></div>' +
+            barras + '<div class="hy-opv-rec"><span class="hy-opv-aro" style="--p:' + recomiendan + '"><b>' + recomiendan + ' %</b></span><span>De los clientes recomiendan este producto</span></div></div>' +
+            '<div class="hy-opv-ats">' + ['Comodidad', 'Diseño', 'Materialidad'].map(atributo).join('') + '</div>' +
+            '<div class="hy-opv-cab"><h3>Comentarios</h3><div class="hy-opv-fil" role="group" aria-label="Filtrar y ordenar comentarios">' +
+                [5, 4, 3, 2, 1].map(e => '<button type="button" data-estrellas="' + e + '" aria-pressed="false" aria-label="Solo ' + e + ' estrellas">' + est(e) + '</button>').join('') +
+                '<button type="button" data-estrellas="0" aria-pressed="true">Todas</button><button type="button" data-orden-op="reciente" aria-pressed="false">Más reciente</button><button type="button" data-orden-op="antiguo" aria-pressed="false">Más antiguo</button></div></div>' +
+            '<p class="ux-meta hy-op-sel" id="opSel" aria-live="polite"></p>' +
+            '<div class="hy-opv-ia"><h4>Resumen generado con inteligencia artificial</h4><p>Aquí va el resumen que Verificado arma con lo que opinan quienes compraron este modelo.</p></div>' +
+            '<ul class="hy-opv-lista">' + comentario + comentario + comentario + '</ul>' +
+            '<p class="ux-meta">Aquí van los comentarios verificados de quienes compraron ' + Cat.esc(item.nombreCompleto) + ' (Verificado, como hoy en rosen.cl). En el prototipo no se muestran: la valoración, el reparto y el porcentaje que recomienda son de ejemplo.</p>' +
+            '<div class="hy-opv-pie"><button type="button" class="v-btn" disabled>Ver más</button><span class="ux-meta">Feedback gestionado por Verificado</span></div></section>';
+    }
     function infoSecs() {
         const sec = (id, t, html) => '<section class="ux-bloque" id="' + id + '" aria-labelledby="' + id + '-t"><h2 id="' + id + '-t">' + t + '</h2>' + html + '</section>';
         const pleg = (id, t, html) => '<details' + (id ? ' id="' + id + '"' : '') + '><summary>' + t + '</summary><div>' + html + '</div></details>';
@@ -183,15 +208,8 @@ function iniciar() {
                 ['Colchón One Side', 'girar el colchón cada 15 días los primeros 4 meses y, posteriormente, es recomendable hacerlo 1 vez por mes, a fin de garantizar funcionalidad y calidad a largo plazo.'], ['Garantía', '1 año.']].map(li).join('') + '</ul>') : '') +
             pleg('devoluciones', 'Cambios y devoluciones', DEVOL);
         // Opiniones: en el sitio están a 2/3 de la página y las alcanza 1 de cada 8 visitas en móvil. Las cifras del prototipo son de referencia: los comentarios reales vienen de Verificado.
-        const opin = '<div class="hy-op"><div class="hy-op-res"><p class="hy-op-n"><strong>' + item.calificacion.toString().replace('.', ',') + '</strong>' + HY.estrellas(item.calificacion) +
-            '<span>' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></p>' +
-            '<ul class="hy-op-rep" aria-label="Reparto de las reseñas por estrellas (elige una para ver solo esas)">' + [5, 4, 3, 2, 1].map(e => { const n = reparto[e - 1], pc = Math.round(n / item.resenas * 100);
-                return '<li><button type="button" data-estrellas="' + e + '" aria-pressed="false" aria-label="' + e + ' estrellas: ' + n + ' reseñas (' + pc + ' %)"><span>' + e + ' ★</span><i><b style="width:' + pc + '%"></b></i><span>' + n + '</span></button></li>'; }).join('') + '</ul></div>' +
-            '<p class="ux-meta hy-op-sel" id="opSel" aria-live="polite"></p>' +
-            '<p>Aquí van las opiniones verificadas de quienes compraron este modelo (Verificado, como hoy en rosen.cl). En el prototipo no se muestran: la valoración y el reparto son de ejemplo.</p></div>';
         return sec('descripcion', 'Descripción', '<p>' + Cat.esc(Cat.descripcion(item)) + '</p>' + (FICHA ? '' : lineaTxt + pitch)) +
             sec('ficha', 'Ficha técnica', '<div id="fichaT"></div>') +
-            sec('opiniones', 'Opiniones', opin) +
             sec('masInfo', 'Más sobre el producto', '<div class="ux-acordeon">' + masP + '</div>') +
             sec('preguntas', 'Preguntas frecuentes', '<div class="ux-acordeon">' + FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div>');
     }
@@ -317,7 +335,7 @@ function iniciar() {
         '<div class="ux-pdp-precio" id="precio" aria-live="polite"></div><p class="ux-cuotas" id="cuotas"></p>' +
         (FICHA ? entregaBloque() : '') + '</div>' +
         seccionesFicha() + infoSecs() +
-      '</div></div>' + capasSec +
+      '</div></div>' + capasSec + opinionesSec() +
 
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
     '<div class="ux-carrusel" tabindex="0" role="region" aria-label="Alternativas (desliza para ver más)">' + alts.map(a => HY.tarjeta(a, { extra: dif(a) })).join('') + '</div></section>' +
@@ -391,10 +409,15 @@ function iniciar() {
     document.addEventListener('click', ev => {
         const qb = ev.target.closest('[data-qty]'); if (qb) { qty = Math.min(9, Math.max(1, qty + parseInt(qb.dataset.qty, 10))); pintar(); }
     });
-    // Reparto de opiniones: cada barra filtra por esa cantidad de estrellas (otra vez, quita el filtro)
-    document.addEventListener('click', ev => { const b = ev.target.closest('[data-estrellas]'); if (!b) return;
-        const on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('[data-estrellas]').forEach(x => x.setAttribute('aria-pressed', x === b && on));
-        $('opSel').textContent = on ? 'Mostrando solo las opiniones de ' + b.dataset.estrellas + ' estrellas (' + reparto[b.dataset.estrellas - 1] + '). Vuelve a elegirla para ver todas.' : ''; });
+    // Opiniones: las barras y los botones de estrellas filtran (otra vez, o "Todas", quitan el filtro); el orden solo se marca: no hay comentarios en el prototipo
+    document.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-estrellas]'), o = ev.target.closest('[data-orden-op]');
+        if (o) { document.querySelectorAll('[data-orden-op]').forEach(x => x.setAttribute('aria-pressed', x === o)); return; }
+        if (!b) return;
+        const e = b.dataset.estrellas, on = e !== '0' && b.getAttribute('aria-pressed') !== 'true';
+        document.querySelectorAll('[data-estrellas]').forEach(x => x.setAttribute('aria-pressed', on ? x.dataset.estrellas === e : x.dataset.estrellas === '0'));
+        $('opSel').textContent = on ? 'Mostrando solo las opiniones de ' + e + ' estrellas (' + reparto[e - 1] + '). Elige «Todas» para ver todas.' : '';
+    });
     // "Ver condiciones" abre el plegable de devoluciones antes de que comun.js desplace la página hasta él (fase de captura: corre primero)
     document.addEventListener('click', ev => { const ab = ev.target.closest('[data-abrir]'); if (ab && $(ab.dataset.abrir)) $(ab.dataset.abrir).open = true; }, true);
     document.querySelectorAll('.js-agregar').forEach(btn => btn.addEventListener('click', () => { const p = total(), bc = baseActiva(); Cat.carro.agregar(item, { medida, base: base || (bc ? bc.nombre : null), qty, precio: p.precio, precioNormal: p.precioNormal, imagen: imagenes()[0] }); shell.abrirCarro(); }));
