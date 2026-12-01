@@ -128,12 +128,32 @@ function iniciar() {
     function fichaTecnica() {
         const [an, la] = String(medida).split('x').map(s => parseInt(s, 10));
         const incluye = item.tipoKey === 'colchon' ? 'Colchón' : 'Colchón y base' + (base ? ' ' + base : '');
-        const filas = [['Tamaño', item.tamanoLabel + ' · ' + HY.dim(medida)], ['Tipo', item.tipo.nombre], ['Incluye', incluye], ['Firmeza', mayus(Cat.palabraFirmeza(item.firmezaN))],
-            ['Ancho', an + ' cm'], ['Largo', la + ' cm']].concat((ALTURAS || []).map(a => [a[0], a[1] + ' cm']));
+        // Mismos nombres, unidades y orden en todos los modelos del mismo tipo (Baymard: el 30 % de los sitios es inconsistente entre productos del mismo tipo).
+        // Lo que el prototipo no tiene se muestra como "Sin dato" en vez de esconder la fila.
+        const SIN = '<span class="hy-ft-sd">Sin dato</span>';
+        const altos = item.tipoKey === 'colchon' ? ['Alto'] : ['Alto total', 'Altura del colchón', 'Altura de la base'].concat(item.tipoKey === 'camaEuropea' ? ['Altura de las patas'] : []);
+        const alto = n => { const a = (ALTURAS || []).find(x => x[0] === n); return a ? a[1] + ' cm' : SIN; };
+        const grupos = [['Medidas', [['Ancho', an + ' cm'], ['Largo', la + ' cm']].concat(altos.map(n => [n, alto(n)]))],
+            ['Producto', [['Tamaño', item.tamanoLabel], ['Tipo', item.tipo.nombre], ['Incluye', incluye], ['Línea', item.lineaCorta]]],
+            ['Sensación', [['Firmeza', mayus(Cat.palabraFirmeza(item.firmezaN)) + ' (' + item.firmezaN + ' de 5)'], ['Adaptación', mayus(Cat.palabraAdapt(item.adaptacion)) + ' (' + item.adaptacion + ' de 5)']]]];
+        const sinDato = grupos.some(g => g[1].some(f => f[1] === SIN));
         const c = cota();
-        return '<div class="hy-ft-w' + (c ? ' con-img' : '') + '"><dl class="hy-ft">' + filas.map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>' +
-            (c ? '<figure class="hy-ft-img" id="ftImg"><img src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">Medidas de lo elegido</figcaption></figure>' : '') + '</div>' +
-            '<p class="ux-meta hy-ft-nota">Las medidas son aproximadas y pueden variar +/- 1 cm por el proceso de fabricación.' + (ALTURAS ? '' : ' En el sitio, la ficha técnica también trae las alturas del modelo.') + '</p>';
+        // Sin imagen con medidas de rosen.cl: un esquema dibujado con el ancho y el largo de lo elegido (Baymard: la imagen debe ligar cada medida a su lugar).
+        // El alto solo se dibuja si se conoce; en el prototipo, solo New style 6 lo tiene.
+        const esquema = c ? '' : (() => {
+            const k = 150 / Math.max(an, la), w = Math.round(an * k), h = Math.round(la * k), x0 = 70, y0 = 18;
+            return '<figure class="hy-ft-img hy-ft-esq" id="ftImg"><svg viewBox="0 0 ' + (x0 + w + 30) + ' ' + (y0 + h + 52) + '" role="img" aria-label="Esquema visto desde arriba: ' + an + ' cm de ancho por ' + la + ' cm de largo">' +
+                '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" rx="6" fill="#F2F4F4" stroke="#38484E" stroke-width="2"/>' +
+                '<line x1="' + x0 + '" y1="' + (y0 + h + 18) + '" x2="' + (x0 + w) + '" y2="' + (y0 + h + 18) + '" stroke="#5A686A" marker-start="url(#fl)" marker-end="url(#fl)"/>' +
+                '<text x="' + (x0 + w / 2) + '" y="' + (y0 + h + 40) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#000">Ancho ' + an + ' cm</text>' +
+                '<line x1="' + (x0 - 18) + '" y1="' + y0 + '" x2="' + (x0 - 18) + '" y2="' + (y0 + h) + '" stroke="#5A686A" marker-start="url(#fl)" marker-end="url(#fl)"/>' +
+                '<text x="' + (x0 - 26) + '" y="' + (y0 + h / 2) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#000" transform="rotate(-90 ' + (x0 - 26) + ' ' + (y0 + h / 2) + ')">Largo ' + la + ' cm</text>' +
+                '<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5A686A"/></marker></defs></svg>' +
+                '<figcaption class="ux-meta">Esquema visto desde arriba' + (ALTURAS ? '' : '. El alto no está en el prototipo') + '.</figcaption></figure>';
+        })();
+        return '<div class="hy-ft-w con-img"><div class="hy-ft-t">' + grupos.map(g => '<h3 class="hy-ft-g">' + g[0] + '</h3><dl class="hy-ft">' + g[1].map(f => '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>').join('') + '</dl>').join('') + '</div>' +
+            (c ? '<figure class="hy-ft-img" id="ftImg"><img src="' + c + '" alt="' + Cat.esc(item.nombreCompleto) + ': medidas de ancho, largo y alto" loading="lazy"><figcaption class="ux-meta">Medidas de lo elegido</figcaption></figure>' : esquema) + '</div>' +
+            '<p class="ux-meta hy-ft-nota">Las medidas son aproximadas y pueden variar +/- 1 cm por el proceso de fabricación.' + (sinDato ? ' "Sin dato": el prototipo no tiene ese valor; en rosen.cl viene de la ficha técnica de cada producto.' : '') + '</p>';
     }
     // Información del producto en secciones abiertas, con el índice fijo de arriba (Baymard: las pestañas horizontales son el peor de los cuatro diseños
     // de ficha que evaluaron; la gente no las ve y desaparecen al bajar). Lo secundario (materiales, cuidados, devoluciones) queda en plegables.
@@ -144,6 +164,15 @@ function iniciar() {
         ['No aplica a', 'productos de segunda selección ni productos hechos a la medida.'],
         ['Garantía', '6 meses de garantía legal desde la recepción; en colchones y bases, 6 meses adicionales de garantía Rosen.']].map(li).join('') + '</ul>' +
         '<p><a href="https://www.rosen.cl/cambios-y-devoluciones" target="_blank" rel="noopener">Ver la política completa en rosen.cl<span class="sr-only"> (se abre en otra pestaña)</span></a></p>';
+    // Resumen con reparto por estrellas (Baymard: es lo más usado de la sección de opiniones; barras horizontales, a la vista y que filtren por estrella).
+    // El reparto es de ejemplo: se calcula para que su promedio dé la valoración de referencia del prototipo; el real viene de Verificado.
+    const reparto = (() => {
+        const prom = b => { const w = [1, 2, 3, 4, 5].map(k => Math.exp(b * k)), t = w.reduce((a, x) => a + x, 0); return w.reduce((a, x, k) => a + x * (k + 1), 0) / t; };
+        let lo = -5, hi = 8; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (prom(m) < item.calificacion) lo = m; else hi = m; }
+        const w = [1, 2, 3, 4, 5].map(k => Math.exp(lo * k)), t = w.reduce((a, x) => a + x, 0);
+        const n = w.map(x => Math.round(x / t * item.resenas)); n[4] += item.resenas - n.reduce((a, x) => a + x, 0);
+        return n;   // índice 0 = 1 estrella … 4 = 5 estrellas
+    })();
     function infoSecs() {
         const sec = (id, t, html) => '<section class="ux-bloque" id="' + id + '" aria-labelledby="' + id + '-t"><h2 id="' + id + '-t">' + t + '</h2>' + html + '</section>';
         const pleg = (id, t, html) => '<details' + (id ? ' id="' + id + '"' : '') + '><summary>' + t + '</summary><div>' + html + '</div></details>';
@@ -154,9 +183,12 @@ function iniciar() {
                 ['Colchón One Side', 'girar el colchón cada 15 días los primeros 4 meses y, posteriormente, es recomendable hacerlo 1 vez por mes, a fin de garantizar funcionalidad y calidad a largo plazo.'], ['Garantía', '1 año.']].map(li).join('') + '</ul>') : '') +
             pleg('devoluciones', 'Cambios y devoluciones', DEVOL);
         // Opiniones: en el sitio están a 2/3 de la página y las alcanza 1 de cada 8 visitas en móvil. Las cifras del prototipo son de referencia: los comentarios reales vienen de Verificado.
-        const opin = '<div class="hy-op"><p class="hy-op-n"><strong>' + item.calificacion.toString().replace('.', ',') + '</strong>' + HY.estrellas(item.calificacion) +
-            '<span>' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></p><p>Aquí van las opiniones verificadas de quienes compraron este modelo (Verificado, como hoy en rosen.cl): el resumen, el reparto por estrellas y los comentarios. ' +
-            'En el prototipo no se muestran: la valoración es de referencia.</p></div>';
+        const opin = '<div class="hy-op"><div class="hy-op-res"><p class="hy-op-n"><strong>' + item.calificacion.toString().replace('.', ',') + '</strong>' + HY.estrellas(item.calificacion) +
+            '<span>' + item.resenas.toLocaleString('es-CL') + ' reseñas</span></p>' +
+            '<ul class="hy-op-rep" aria-label="Reparto de las reseñas por estrellas (elige una para ver solo esas)">' + [5, 4, 3, 2, 1].map(e => { const n = reparto[e - 1], pc = Math.round(n / item.resenas * 100);
+                return '<li><button type="button" data-estrellas="' + e + '" aria-pressed="false" aria-label="' + e + ' estrellas: ' + n + ' reseñas (' + pc + ' %)"><span>' + e + ' ★</span><i><b style="width:' + pc + '%"></b></i><span>' + n + '</span></button></li>'; }).join('') + '</ul></div>' +
+            '<p class="ux-meta hy-op-sel" id="opSel" aria-live="polite"></p>' +
+            '<p>Aquí van las opiniones verificadas de quienes compraron este modelo (Verificado, como hoy en rosen.cl). En el prototipo no se muestran: la valoración y el reparto son de ejemplo.</p></div>';
         return sec('descripcion', 'Descripción', '<p>' + Cat.esc(Cat.descripcion(item)) + '</p>' + (FICHA ? '' : lineaTxt + pitch)) +
             sec('ficha', 'Ficha técnica', '<div id="fichaT"></div>') +
             sec('opiniones', 'Opiniones', opin) +
@@ -325,12 +357,12 @@ function iniciar() {
         if (!esVideo) $('galVideo').innerHTML = '';
         else if (!$('galVideo').firstChild) $('galVideo').innerHTML = '<iframe src="' + VIDEO_NS6 + '" title="Video de ' + Cat.esc(item.nombreCompleto) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
         $('galDto').hidden = !ahorro; $('galDto').textContent = ahorro ? Math.round((1 - p.precio / p.precioNormal) * 100) + '%' : '';
-        $('mini').innerHTML = im.length > 1 ? im.map((s, k) => '<button type="button" data-img="' + k + '"' + (k === imgIdx ? ' aria-current="true"' : '') + ' aria-label="' + (s === 'video' ? 'Ver el video' : s === laCota ? 'Ver la imagen con medidas' : 'Ver imagen ' + (k + 1)) + '">' +
-            (s === 'video' ? '<span class="ux-gal-play">' + ICO_PLAY + '<small>Video</small></span>' : '<img src="' + s + '" alt="" loading="lazy">' + (s === laCota ? '<span class="ux-gal-tag">Medidas</span>' : '')) + '</button>').join('') : '';
+        $('mini').innerHTML = im.length > 1 ? im.map((s, k) => '<button type="button" data-img="' + k + '"' + (k === imgIdx ? ' aria-current="true"' : '') + ' aria-label="' + (s === 'video' ? 'Ver el video' : s === laCota ? 'Ver la imagen con medidas' : HY.esAmbiente(s) ? 'Ver la foto en un dormitorio' : 'Ver imagen ' + (k + 1)) + '">' +
+            (s === 'video' ? '<span class="ux-gal-play">' + ICO_PLAY + '<small>Video</small></span>' : '<img src="' + s + '" alt="" loading="lazy">' + (s === laCota ? '<span class="ux-gal-tag">Medidas</span>' : HY.esAmbiente(s) ? '<span class="ux-gal-tag">En un dormitorio</span>' : '')) + '</button>').join('') : '';
         $('galCont').textContent = (imgIdx + 1) + ' / ' + im.length; $('galCont').hidden = im.length < 2;
-        $('verMedidas').hidden = !laCota;
         const gc = $('galCota'); if (gc) { gc.hidden = !laCota; if (laCota) gc.src = laCota; }
         if ($('fichaT')) $('fichaT').innerHTML = fichaTecnica();
+        $('verMedidas').hidden = !laCota && !$('ftImg');
         document.querySelectorAll('.js-cant').forEach(e => { e.textContent = qty; });
         pintarFicha();
         const nq = new URLSearchParams(location.search); nq.set('medida', medida); if (base) nq.set('base', base); else if (baseActiva()) nq.set('base', baseActiva().nombre); else nq.delete('base'); history.replaceState(null, '', location.pathname + '?' + nq.toString());
@@ -359,6 +391,10 @@ function iniciar() {
     document.addEventListener('click', ev => {
         const qb = ev.target.closest('[data-qty]'); if (qb) { qty = Math.min(9, Math.max(1, qty + parseInt(qb.dataset.qty, 10))); pintar(); }
     });
+    // Reparto de opiniones: cada barra filtra por esa cantidad de estrellas (otra vez, quita el filtro)
+    document.addEventListener('click', ev => { const b = ev.target.closest('[data-estrellas]'); if (!b) return;
+        const on = b.getAttribute('aria-pressed') !== 'true'; document.querySelectorAll('[data-estrellas]').forEach(x => x.setAttribute('aria-pressed', x === b && on));
+        $('opSel').textContent = on ? 'Mostrando solo las opiniones de ' + b.dataset.estrellas + ' estrellas (' + reparto[b.dataset.estrellas - 1] + '). Vuelve a elegirla para ver todas.' : ''; });
     // "Ver condiciones" abre el plegable de devoluciones antes de que comun.js desplace la página hasta él (fase de captura: corre primero)
     document.addEventListener('click', ev => { const ab = ev.target.closest('[data-abrir]'); if (ab && $(ab.dataset.abrir)) $(ab.dataset.abrir).open = true; }, true);
     document.querySelectorAll('.js-agregar').forEach(btn => btn.addEventListener('click', () => { const p = total(), bc = baseActiva(); Cat.carro.agregar(item, { medida, base: base || (bc ? bc.nombre : null), qty, precio: p.precio, precioNormal: p.precioNormal, imagen: imagenes()[0] }); shell.abrirCarro(); }));

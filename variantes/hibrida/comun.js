@@ -90,12 +90,17 @@ const HY = (() => {
         const q = new URL(card.dataset.href, document.baseURI); q.searchParams.set('base', b.dataset.base);
         const nuevo = Cat.relativa(q.href); card.dataset.href = nuevo; card.querySelectorAll('h3 a, .hy-cta').forEach(a => a.setAttribute('href', nuevo));
     });
-    // Fotos de un producto: la principal del catálogo y las 2 adicionales de data/galerias.js (si existen)
+    // Fotos de ambiente: el producto en un dormitorio, junto a muebles y objetos de tamaño conocido, para juzgar su tamaño real
+    // (Baymard: el 42 % intenta juzgar el tamaño por las fotos). Clasificadas a mano el 30-11-2026 entre las fotos de rosen.cl de data/galerias.js;
+    // se excluyen las piezas publicitarias con texto.
+    const AMBIENTE = new Set(["14016616-g2", "14016617-g2", "14017390-g1", "14017391-g1", "14017392-g1", "14017394-g1", "14017396-g1", "14017517-g1", "14017519-g1", "14017520-g1", "14017522-g1", "16013759-g1", "16014282-g1", "16014285-g1", "16015887-g2", "16015894-g2", "16020720-g2", "16020722-g2", "16020723-g2", "16020804-g2", "16020806-g2", "16020807-g2", "16020808-g1", "16020809-g2", "16020810-g2", "16020811-g2", "16020812-g1", "16023144-g1", "16023146-g1", "16023147-g1", "16023151-g2", "16023849-g1", "16023870-g1", "16023871-g1", "16023872-g1", "16024095-g1", "16024150-g1", "16024151-g1", "16024153-g1", "16024154-g1", "16024402-g2", "16024403-g2", "16024404-g2", "16024406-g2", "14017393-2"]);
+    const esAmbiente = s => AMBIENTE.has(String(s || '').split('/').pop().replace(/\.\w+$/, ''));
+    // Fotos de un producto: la principal del catálogo y las 2 adicionales de data/galerias.js (si existen); la de ambiente, si hay, va segunda
     function fotos(i) {
         // clave: código de 8 dígitos de la foto o, si no lo tiene, el nombre del archivo sin extensión
         const m = /images\/productos\/(\d{8})-/.exec(i.imagen || '') || /images\/productos\/([^/]+)\.webp$/.exec(i.imagen || '');
-        const extra = (typeof GALERIAS !== 'undefined' && m && GALERIAS[m[1]]) || [];
-        return [i.imagen].concat(extra.filter(x => x !== i.imagen));
+        const extra = ((typeof GALERIAS !== 'undefined' && m && GALERIAS[m[1]]) || []).filter(x => x !== i.imagen);
+        return [i.imagen].concat(extra.filter(esAmbiente), extra.filter(x => !esAmbiente(x)));
     }
     // Ícono de tarjeta de crédito (decorativo) para el texto de las cuotas
     const iconoTarjeta = '<svg class="hy-ico-cuotas" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>';
@@ -106,7 +111,7 @@ const HY = (() => {
     const DESPACHO = 'Despacho desde $29.990 en la Región Metropolitana; eliges la fecha al comprar';
     const DEVOLUCION = 'Cambios y devoluciones: 30 días corridos desde la entrega';
     const confianza = () => '<p class="hy-devol">' + ICO_CAMION + '<span>' + DESPACHO + '.</span></p><p class="hy-devol">' + ICO_VUELTA + '<span>' + DEVOLUCION + '. <a href="https://www.rosen.cl/cambios-y-devoluciones" target="_blank" rel="noopener">Ver condiciones<span class="sr-only"> (se abre en rosen.cl)</span></a></span></p>';
-    return { RUTA, dim, escala, estrellas, tarjeta, fotos, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
+    return { RUTA, dim, escala, estrellas, tarjeta, fotos, esAmbiente, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
 })();
 
 // Los enlaces internos (#seccion) se resuelven aquí: las páginas usan <base href="../../"> y, sin esto,

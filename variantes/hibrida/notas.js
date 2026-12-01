@@ -35,6 +35,8 @@
         nngFicha: ['NN/g: fichas de producto', 'https://www.nngroup.com/articles/ecommerce-product-pages/'],
         bFiltros: ['Baymard: filtros para cada dato de la tarjeta', 'https://baymard.com/blog/have-filters-for-list-item-info'], bOrden: ['Baymard: 4 orden esenciales', 'https://baymard.com/research-articles/essential-sort-types'],
         bComparador: ['Baymard: comparadores fáciles de leer', 'https://baymard.com/blog/user-friendly-comparison-tools'],
+        bEscala: ['Baymard: al menos una foto a escala', 'https://baymard.com/blog/in-scale-product-images'],
+        bFichaT: ['Baymard: ficha técnica', 'https://baymard.com/blog/product-spec-sheet-ux-design'], bOpiniones: ['Baymard: resumen con reparto por estrellas', 'https://baymard.com/research-articles/user-ratings-distribution-summary'],
         bDespacho: ['Baymard: costo de despacho en la ficha', 'https://baymard.com/blog/show-shipping-costs-on-product-pages'], bFecha: ['Baymard: fecha de entrega, no plazo', 'https://baymard.com/blog/shipping-speed-vs-delivery-date'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
     };
     const SIN_DATO = 'No hay una medición del sitio actual que respalde o descarte esto.';
@@ -262,10 +264,11 @@
               solidez: '—',
               medir: 'Clics en el índice, alcance de cada sección (Clarity) y apertura de los plegables, contra el uso actual de las pestañas.' },
             { id: 'F8', sel: ['#mini'], tipo: 'parcial', titulo: 'Miniaturas al costado; medidas y video primero',
-              propone: 'En escritorio, las miniaturas van en una columna a la izquierda, como en rosen.cl; en móvil se desliza la foto. La imagen con medidas y el video pasan a ser la segunda y la tercera miniatura (antes iban al final).',
+              refs: { n: 'Baymard: el 42 % intenta juzgar el tamaño por las fotos; recomienda al menos una foto a escala (con personas u objetos de tamaño conocido) y rotular las imágenes que lo necesitan.', l: ['bEscala'] },
+              propone: 'En escritorio, las miniaturas van en una columna a la izquierda, como en rosen.cl; en móvil se desliza la foto. Si el modelo tiene una foto en un dormitorio (a escala, con veladores y lámparas), va segunda y rotulada "En un dormitorio". En New style 6, la foto de ambiente, la imagen con medidas y el video van bajo la galería.',
               datos: 'En las fichas de Autonomy Sky, Bock y Pratta, la galería se lleva el 12,8 % de los clics y toques (2.940 de 22.975) y está en el primer pantallazo: la ve casi todo el que entra.',
               porque: 'Es de lo más usado de la ficha. La columna lateral es la que ya conoce quien compra en rosen.cl y deja la foto más grande; medidas y video quedan a la vista en vez de al final.',
-              limite: 'No está medido que la columna lateral funcione mejor que una fila abajo: es por coherencia con el sitio. Del video no hay dato, porque Clarity no registra los clics dentro de él. Solo New style 6 tiene imagen con medidas, y la del colchón es de 150 × 190.',
+              limite: 'No está medido que la columna lateral funcione mejor que una fila abajo: es por coherencia con el sitio. Del video no hay dato, porque Clarity no registra los clics dentro de él. Solo 52 de los 248 productos del prototipo tienen una foto en un dormitorio entre las fotos de rosen.cl (11 de 106 colchones, 31 de 93 camas europeas, 10 de 49 box spring), clasificadas a mano: falta esa foto en la mayoría, sobre todo en colchones.',
               solidez: 'Media (uso de la galería) · Sin dato (orden y formato)',
               medir: 'Clics en cada miniatura, en particular en "Medidas" y "Video", y reproducciones del video.',
               fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '.' },
@@ -278,16 +281,16 @@
               medir: 'Visitas que tocan al menos un paso y cuántos pasos recorren.',
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30-11-2026.' },
             { id: 'F10', decision: 'C4', sel: ['#fichaT', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
-              refs: { n: 'Baymard: medidas escritas (49 %) e imagen con medidas (42 %) son lo que más se usa en muebles para saber si algo cabe; la imagen debe ir junto a las medidas escritas.', l: ['bMedidas'] },
-              propone: 'Una sección "Ficha técnica" abierta, en tabla de una columna, con ancho, largo y alturas, y la imagen con medidas al lado cuando existe. "Ver medidas", junto al título de la selección, lleva a esa imagen.',
+              refs: { n: 'Baymard: medidas escritas (49 %) e imagen con medidas (42 %) son lo que más se usa en muebles para saber si algo cabe; la imagen debe ir junto a las medidas escritas. La ficha técnica debe ser una tabla de una columna, agrupada, con unidades, y con nombres iguales entre productos del mismo tipo: el 30 % de los sitios es inconsistente.', l: ['bMedidas', 'bFichaT'] },
+              propone: 'Una sección "Ficha técnica" abierta, en tabla de una columna agrupada en medidas, producto y sensación, con los mismos nombres, unidades y orden en todos los modelos del mismo tipo (lo que falta dice "Sin dato" en vez de esconderse), y la imagen con medidas al lado. Si rosen.cl no tiene imagen con medidas para ese producto (todos menos New style 6), se dibuja un esquema visto desde arriba con el ancho y el largo de lo elegido. "Ver medidas", junto al título de la selección, lleva a esa imagen.',
               datos: 'En las mismas fichas, la pestaña "Ficha técnica" (características y dimensiones) se lleva el 9,0 % de los clics y toques (2.072 de 22.975). Además, el 74 % de los saltos entre fichas son para ver otra medida del mismo modelo.',
               porque: 'Las medidas son de lo que más se busca en la ficha, y la v2 no mostraba las alturas.',
-              limite: 'En el prototipo, las alturas solo están para New style 6 (leídas en sus imágenes con medidas); en el sitio vienen de la ficha técnica de cada producto.',
+              limite: 'En el prototipo, las alturas solo están para New style 6 (leídas en sus imágenes con medidas); en el sitio vienen de la ficha técnica de cada producto. El esquema no muestra el alto porque no está en los datos: la imagen con medidas real de cada producto sería mejor.',
               solidez: 'Alta (uso)',
               medir: 'Alcance de la sección y clics en "Ver medidas".',
               fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '; GA4 (saltos entre fichas), ' + VENTANA + '.' },
             { id: 'F11', sel: ['#verOpiniones'], tipo: 'parcial', pos: 'texto', titulo: 'Opiniones a un clic de las estrellas',
-              propone: 'Las estrellas del encabezado llevan a la sección "Opiniones", donde van el resumen y los comentarios verificados.',
+              propone: 'Las estrellas del encabezado llevan a la sección "Opiniones", con el resumen y los comentarios verificados.',
               datos: 'En el sitio, las opiniones están al 64 % de la página y las alcanza 1 de cada 8 visitas en móvil (11–14 %). Reciben el 2,0 % de los clics y toques (467 de 22.975), y las estrellas junto al título también reciben clics.',
               porque: 'Quien quiere leer opiniones las busca desde las estrellas: así no tiene que bajar dos tercios de la página.',
               limite: 'La ficha original del prototipo traía comentarios de otro producto (un sofá cama) y cifras inventadas: aquí no se muestran. Las estrellas del prototipo son de referencia.',
@@ -302,7 +305,15 @@
               refs: { n: 'Baymard: el 64 % busca el costo de despacho en la ficha y el 43 % de los sitios no lo muestra; recomienda dar una fecha de entrega y no solo un plazo. El 60 % busca la política de devolución en la ficha.', l: ['bDespacho', 'bFecha', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Aperturas de "Horarios y costos de despacho" y de "Ver condiciones", y abandono del carro en el paso de despacho.',
-              fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30-11-2026).' }
+              fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30-11-2026).' },
+            { id: 'F13', decision: 'C3', sel: ['.hy-op-rep'], tipo: 'sindato', titulo: 'Resumen de opiniones con reparto por estrellas',
+              propone: 'Arriba de las opiniones: la valoración, el total de reseñas y el reparto de 5 a 1 estrellas en barras horizontales. Cada barra filtra los comentarios por esas estrellas; al elegirla otra vez se quita el filtro.',
+              datos: SIN_DATO,
+              porque: 'No hay datos del sitio sobre esto: la razón es investigación externa. Baymard encontró que el reparto por estrellas es lo más usado de la sección de opiniones, más que las reseñas una a una: sin él, una racha de reseñas muy buenas parece falsa y una de malas exagera el problema.',
+              limite: 'El reparto del prototipo es de ejemplo: se calcula para que su promedio dé la valoración de referencia; el real viene de Verificado. Baymard recomienda ocultarlo cuando hay 5 reseñas o menos.',
+              refs: { n: 'Baymard: el resumen con reparto por estrellas debe ser un gráfico de barras horizontales, a la vista y que filtre por estrella. El 43 % de los sitios no lo tiene.', l: ['bOpiniones'] },
+              solidez: '—',
+              medir: 'Clics en cada barra y lectura de comentarios filtrados.' }
         ]
     };
 

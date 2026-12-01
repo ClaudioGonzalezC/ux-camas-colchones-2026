@@ -769,3 +769,16 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 /* La tabla del comparador se desplaza dentro de su caja, así el encabezado del diálogo y los nombres de las columnas quedan fijos */
 .ux-cmp[open] { display: flex; flex-direction: column; overflow: hidden; } .ux-cmp .ux-cmp-c { flex: 1 1 auto; min-height: 0; }
 .ux-tabla-cmp .ux-cmp-g th span { position: sticky; left: -14px; display: inline-block; }
+.hy-ft-esq svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; } .hy-ft-esq { padding: 10px; border: 1px solid var(--borde); background: #fff; } .hy-ft-esq figcaption { text-align: center; }
+
+/* Ficha técnica agrupada y resumen de opiniones con reparto por estrellas */
+.hy-ft-g { margin: 14px 0 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--t2); } .hy-ft-t > .hy-ft-g:first-child { margin-top: 0; }
+.hy-ft-sd { font-weight: 400; color: var(--t2); }
+.hy-op-res { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; margin-bottom: 10px; }
+.hy-op-rep { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hy-op-rep button { display: grid; grid-template-columns: 34px minmax(0, 1fr) 40px; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 2px 6px; border: 1px solid transparent; border-radius: 4px; background: none; font: 500 13.5px var(--sans); color: var(--pri); cursor: pointer; text-align: left; }
+.hy-op-rep button:hover { border-color: var(--borde); } .hy-op-rep button[aria-pressed="true"] { border-color: var(--pri); background: var(--acc-tenue); }
+.hy-op-rep button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.hy-op-rep i { display: block; height: 8px; background: var(--suave); border-radius: 4px; overflow: hidden; } .hy-op-rep b { display: block; height: 100%; background: var(--sec); }
+.hy-op-rep button span:last-child { text-align: right; color: var(--t2); }
+@media (max-width: 640px) { .hy-op-res { grid-template-columns: 1fr; } .hy-op-rep button { min-height: 40px; } }
