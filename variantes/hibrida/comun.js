@@ -8,6 +8,9 @@ const HY = (() => {
     })();
     const dim = x => x.replace(' x ', ' × ').replace('cm', ' cm');
     const escala = (txt, n) => '<div class="ux-escala"><span>' + txt + '</span><i>' + [1, 2, 3, 4, 5].map(k => '<b' + (k <= n ? ' class="on"' : '') + '></b>').join('') + '</i></div>';
+    // Valoración en tarjetas y encabezados: estrellas y reseñas reales; si el modelo no tiene reseñas, lo dice en vez de mostrar estrellas vacías
+    const valCard = i => '<div class="hy-val">' + (i.resenas ? estrellas(i.calificacion) + '<span>' + i.resenas.toLocaleString('es-CL') + (i.resenas === 1 ? ' reseña' : ' reseñas') + '</span>' : '<span class="hy-sin-op">Sin opiniones aún</span>') + '</div>';
+    const valTexto = i => i.resenas ? estrellas(i.calificacion) + '<span>' + i.calificacion.toFixed(1).replace('.', ',') + ' · ' + i.resenas.toLocaleString('es-CL') + (i.resenas === 1 ? ' reseña' : ' reseñas') + '</span>' : '<span class="hy-sin-op">Sin opiniones aún</span>';
     const estrellas = n => '<span class="ux-est" role="img" aria-label="Valoración ' + n.toString().replace('.', ',') + ' de 5"><i style="width:' + (n / 5 * 100) + '%"></i></span>';
     // "También como": el mismo modelo, en este mismo tamaño, en otros tipos (colchón / cama europea / box spring), con su precio.
     function tambien(i) {
@@ -40,7 +43,7 @@ const HY = (() => {
             (o.comparar ? '<label class="ux-comparar"><input type="checkbox" data-comparar="' + i.id + '"' + (on ? ' checked' : '') + '> Comparar</label>' : '') +
             (o.vista ? '<button type="button" class="ux-vista" data-vista="' + i.id + '">Vista rápida</button>' : '') + '</div>' +
             '<div class="ux-card-c">' +
-            '<div class="hy-val">' + estrellas(i.calificacion) + '<span>' + i.resenas.toLocaleString('es-CL') + ' reseñas</span></div>' +
+            valCard(i) +
             '<span class="ux-linea">' + i.linea + '</span>' +
             '<h3><a href="' + Cat.esc(href) + '">' + Cat.esc(i.nombreCompleto) + '</a></h3>' +
             (bases.length ? '<div class="hy-fila"><span class="hy-fila-t">Base</span><div class="hy-chips" role="group" aria-label="Base">' + bases.map(k => '<button type="button" class="hy-chip hy-chip-op' + (k === baseDef ? ' sel' : '') + '" data-base="' + k + '" data-precio="' + (i.base[k].precio || i.precio) + '" data-normal="' + (i.base[k].precioNormal || i.base[k].precio || i.precioNormal) + '"' + (i.base[k].imagen ? ' data-img="' + Cat.esc(i.base[k].imagen) + '"' : '') + ' aria-pressed="' + (k === baseDef) + '">' + palabraBase(k) + '</button>').join('') + '</div></div>' : '') +
@@ -72,7 +75,7 @@ const HY = (() => {
             (o.comparar ? '<label class="ux-comparar hy-comp"><input type="checkbox" data-comparar="' + i.id + '"' + (on ? ' checked' : '') + '> <span>Comparar</span></label>' : '') +
             (o.vista ? '<button type="button" class="ux-vista" data-vista="' + i.id + '">Vista rápida</button>' : '') + '</div>' +
             '<div class="ux-card-c">' +
-            '<div class="hy-val">' + estrellas(i.calificacion) + '<span>' + i.resenas.toLocaleString('es-CL') + ' reseñas</span></div>' +
+            valCard(i) +
             '<span class="ux-linea">' + i.linea + '</span>' +
             '<h3><a href="' + Cat.esc(href) + '">' + Cat.esc(i.nombreCompleto) + '</a></h3>' +
             '<p class="ux-precio">' + (variable ? '<small>Desde</small> ' : '') + Cat.fmt(precio) + (dto ? '<s>' + Cat.fmt(normal) + '</s>' : '') + '</p>' + accionesAbajo(i, o, on) +
@@ -111,7 +114,7 @@ const HY = (() => {
     const DESPACHO = 'Despacho desde $29.990 en la Región Metropolitana; eliges la fecha al comprar';
     const DEVOLUCION = 'Cambios y devoluciones: 30 días corridos desde la entrega';
     const confianza = () => '<p class="hy-devol">' + ICO_CAMION + '<span>' + DESPACHO + '.</span></p><p class="hy-devol">' + ICO_VUELTA + '<span>' + DEVOLUCION + '. <a href="https://www.rosen.cl/cambios-y-devoluciones" target="_blank" rel="noopener">Ver condiciones<span class="sr-only"> (se abre en rosen.cl)</span></a></span></p>';
-    return { RUTA, dim, escala, estrellas, tarjeta, fotos, esAmbiente, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
+    return { RUTA, dim, escala, estrellas, valTexto, tarjeta, fotos, esAmbiente, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
 })();
 
 // Los enlaces internos (#seccion) se resuelven aquí: las páginas usan <base href="../../"> y, sin esto,

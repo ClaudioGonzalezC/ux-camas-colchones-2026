@@ -37,6 +37,7 @@
         bComparador: ['Baymard: comparadores fáciles de leer', 'https://baymard.com/blog/user-friendly-comparison-tools'],
         bEscala: ['Baymard: al menos una foto a escala', 'https://baymard.com/blog/in-scale-product-images'],
         bFichaT: ['Baymard: ficha técnica', 'https://baymard.com/blog/product-spec-sheet-ux-design'], bOpiniones: ['Baymard: resumen con reparto por estrellas', 'https://baymard.com/research-articles/user-ratings-distribution-summary'],
+        bOrdenVal: ['Baymard: ordenar por promedio y cantidad de reseñas', 'https://baymard.com/blog/sort-by-customer-ratings'],
         bDespacho: ['Baymard: costo de despacho en la ficha', 'https://baymard.com/blog/show-shipping-costs-on-product-pages'], bFecha: ['Baymard: fecha de entrega, no plazo', 'https://baymard.com/blog/shipping-speed-vs-delivery-date'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
     };
     const SIN_DATO = 'No hay una medición del sitio actual que respalde o descarte esto.';
@@ -161,7 +162,7 @@
               propone: 'Cada tarjeta muestra el precio del modelo en el tamaño elegido. Hay filtros de tamaño, firmeza, adaptación, presupuesto, línea y valoración (4 o 4,5 o más), y orden por valoración, precio, descuento o nombre. Sobre los resultados, el costo de despacho y el plazo de cambios y devoluciones.',
               datos: 'La página de Líneas actual no muestra el precio de cada modelo.',
               porque: 'Sin precio no se puede comparar ni filtrar por presupuesto, que es uno de los cuatro datos de la búsqueda.',
-              limite: 'Es una observación del sitio, no una medición de GA4, BigQuery ni Clarity. Faltan los orden "más vendidos" y "más nuevos" que recomienda Baymard: el prototipo no tiene ventas ni fechas de lanzamiento por modelo (y no se consultan ventas por privacidad), así que no se inventan. No hay filtro "con descuento" porque 243 de los 248 productos lo tienen. Las valoraciones del prototipo son de referencia.',
+              limite: 'Es una observación del sitio, no una medición de GA4, BigQuery ni Clarity. Faltan los orden "más vendidos" y "más nuevos" que recomienda Baymard: el prototipo no tiene ventas ni fechas de lanzamiento por modelo (y no se consultan ventas por privacidad), así que no se inventan. No hay filtro "con descuento" porque 243 de los 248 productos lo tienen. Las valoraciones son reales (Verificado, feb a sep 2026, agregadas por modelo); "Más valorados" pondera el promedio con la cantidad de reseñas, y los modelos sin reseñas dicen "Sin opiniones aún".',
               solidez: '—',
               medir: 'Uso de cada filtro y orden, y paso de Modelos a una ficha.' },
             { id: 'M3', decision: 'C3', anota: 'Jerarquía de la tarjeta, según el análisis v1: la línea va como título porque es lo que realmente diferencia las opciones; el tipo y las dimensiones pasan a texto secundario porque solo confirman lo ya elegido; la firmeza responde a la comodidad, el precio al presupuesto y el botón cierra la acción. La valoración es el indicador de confianza: una recomendación cercana de quienes ya compraron. La tarjeta actual adapta este criterio.', refs: { n: 'Ejemplo de jerarquía de la tarjeta de producto.', l: ['nectar'] }, sel: ['.ux-card'], tipo: 'datos', pos: 'izq', titulo: 'Tarjetas pensadas para móvil',
@@ -293,7 +294,7 @@
               propone: 'Las estrellas del encabezado llevan a la sección "Opiniones", con el resumen y los comentarios verificados.',
               datos: 'En el sitio, las opiniones están al 64 % de la página y las alcanza 1 de cada 8 visitas en móvil (11–14 %). Reciben el 2,0 % de los clics y toques (467 de 22.975), y las estrellas junto al título también reciben clics.',
               porque: 'Quien quiere leer opiniones las busca desde las estrellas: así no tiene que bajar dos tercios de la página.',
-              limite: 'La ficha original del prototipo traía comentarios de otro producto (un sofá cama) y cifras inventadas: aquí no se muestran. Las estrellas del prototipo son de referencia.',
+              limite: 'La ficha original del prototipo traía comentarios de otro producto (un sofá cama) y cifras inventadas: aquí no se muestran. Las estrellas son las reales de Verificado (feb a sep 2026), por modelo y no por tamaño.',
               solidez: 'Media',
               medir: 'Clics en las estrellas y alcance de la sección de opiniones.',
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '.' },
@@ -306,14 +307,23 @@
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Aperturas de "Horarios y costos de despacho" y de "Ver condiciones", y abandono del carro en el paso de despacho.',
               fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30-11-2026).' },
-            { id: 'F13', decision: 'C3', sel: ['#opiniones-t'], tipo: 'sindato', pos: 'texto', titulo: 'Opiniones a todo el ancho, con reparto por estrellas',
-              propone: 'Las opiniones salen de la columna lateral y van a todo el ancho, bajo "La innovación del descanso", con la estructura de la ficha v1 (widget de Verificado): valoración, reparto de 5 a 1 estrellas en barras, porcentaje que recomienda, comodidad, diseño y materialidad, y los comentarios con filtros por estrellas y orden. Cada barra y cada botón de estrellas filtra; "Todas" quita el filtro.',
-              datos: SIN_DATO,
-              porque: 'No hay datos del sitio sobre esto: la razón es investigación externa. Baymard encontró que el reparto por estrellas es lo más usado de la sección de opiniones, más que las reseñas una a una: sin él, una racha de reseñas muy buenas parece falsa y una de malas exagera el problema.',
-              limite: 'La v1 mostraba una captura de otro producto (un sofá cama: 4,8 con 75 opiniones y comentarios sobre cojines), así que no se copian sus cifras ni comentarios. El reparto y el porcentaje que recomienda (4 y 5 estrellas sobre el total) son de ejemplo, calculados desde la valoración de referencia; comodidad, diseño, materialidad, el resumen con IA y los comentarios solo pueden venir de Verificado y quedan marcados así. Baymard recomienda ocultar el reparto cuando hay 5 reseñas o menos.',
-              refs: { n: 'Baymard: el resumen con reparto por estrellas debe ser un gráfico de barras horizontales, a la vista y que filtre por estrella. El 43 % de los sitios no lo tiene.', l: ['bOpiniones'] },
-              solidez: '—',
-              medir: 'Clics en cada barra y lectura de comentarios filtrados.' }
+            { id: 'F13', decision: 'C3', sel: ['#opiniones-t'], tipo: 'datos', pos: 'texto', titulo: 'Opiniones a todo el ancho, con cifras reales',
+              propone: 'Las opiniones van a todo el ancho, bajo "La innovación del descanso", con la estructura de la ficha v1 (widget de Verificado): valoración, reparto de 5 a 1 estrellas en barras que filtran, porcentaje con 4 o 5 estrellas, comodidad, diseño y firmeza percibida. Los comentarios quedan como espacio reservado.',
+              datos: 'Cifras reales de Verificado, agregadas por modelo: 739 reseñas publicables de camas y colchones entre el 01-02 y el 30-09-2026, sin duplicados; 21 de los 32 modelos del prototipo tienen reseñas. New style 6: 4,9 con 54 opiniones (50 de 5 estrellas); el 100 % dice que comodidad y diseño cumplieron o superaron sus expectativas.',
+              porque: 'Baymard encontró que el reparto por estrellas es lo más usado de la sección de opiniones, más que las reseñas una a una. Con cifras reales, además, la ficha deja de mostrar valores inventados.',
+              limite: 'Se agrupan por modelo, no por tamaño ni tipo, porque muchas reseñas no traen el tamaño. Con 5 reseñas o menos el reparto se oculta (Baymard). "Materialidad" no se pregunta en camas y colchones, así que se reemplaza por la firmeza percibida. "Con 4 o 5 estrellas" reemplaza al "recomiendan" de la v1, que no está en los datos. Los comentarios no se publican: el repositorio es público y traen datos personales. Las reseñas son de compradores invitados por correo: hay pocas de 1 y 2 estrellas.',
+              refs: { n: 'Baymard: el resumen con reparto por estrellas debe ser un gráfico de barras horizontales, a la vista y que filtre por estrella; el 43 % de los sitios no lo tiene. Ordenar por valoración debe considerar también la cantidad de reseñas.', l: ['bOpiniones', 'bOrdenVal'] },
+              solidez: 'Alta (cifras agregadas) · Media (modelos con pocas reseñas)',
+              medir: 'Clics en cada barra y en "Ver opiniones", y lectura de comentarios cuando se publiquen.',
+              fuente: 'Verificado, planillas de reseñas de febrero a septiembre de 2026 (agregadas en data/opiniones.js, sin datos personales).' },
+            { id: 'F14', decision: 'C4', sel: ['.hy-pk-fp'], tipo: 'datos', pos: 'texto', titulo: 'Firmeza percibida por quienes lo compraron',
+              propone: 'Bajo la escala de firmeza de los puntos clave, cómo la sienten quienes lo compraron: "el 76 % lo siente firme (46 opiniones)", con enlace a las opiniones. Se muestra si al menos 10 personas evaluaron la firmeza.',
+              datos: 'En Verificado (feb a sep 2026), quienes compraron New style 6 la sienten firme en un 76 % (35 de 46), aunque el catálogo la clasifica como intermedia. Lo mismo pasa con Indie (69 % firme, 11 de 16) y Tempo Plus (83 %, 99 de 119).',
+              porque: 'La firmeza es uno de los cuatro datos de la búsqueda y la escala del catálogo no siempre coincide con lo que siente quien la usa. Mostrar las dos evita sorpresas y devoluciones.',
+              limite: 'La pregunta de firmeza no siempre se responde, y "intermedio" e "intermedia" y "suave" y "blanda" se unieron. Que la clasificación del catálogo esté desalineada es una lectura que conviene revisar con Rosen: puede afectar los filtros de firmeza de la Guía y de Modelos.',
+              solidez: 'Media',
+              medir: 'Devoluciones por firmeza y uso del filtro de firmeza, antes y después.',
+              fuente: 'Verificado, planillas de reseñas de febrero a septiembre de 2026 (agregadas en data/opiniones.js).' }
         ]
     };
 

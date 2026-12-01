@@ -76,6 +76,7 @@
 </dialog>
 
 <script src="data/modelos.js"></script>
+<script src="data/opiniones.js"></script>
 <script src="variantes/shared/catalogo.js"></script>
 <script src="variantes/shared/shell.js"></script>
 <script src="data/galerias.js"></script>
@@ -275,7 +276,7 @@ function pintarVista() {
         (fotosV.length > 1 ? '<div class="ux-vv-mini" role="group" aria-label="Fotos del producto">' + fotosV.map((f, k) => '<button type="button" data-foto="' + Cat.esc(f) + '" aria-label="Ver foto ' + (k + 1) + ' de ' + fotosV.length + '" aria-current="' + (k === 0) + '"><img src="' + Cat.esc(f) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') + '</div>' +
         '<div class="ux-vv-c"><button type="button" class="ux-vv-x" id="vvX" aria-label="Cerrar la vista rápida">×</button>' +
         '<span class="ux-linea">' + i.linea + '</span><h2 id="vvT">' + Cat.esc(i.nombreCompleto) + '</h2>' +
-        '<div class="ux-val">' + HY.estrellas(i.calificacion) + '<span>' + i.calificacion.toString().replace('.', ',') + ' · ' + i.resenas.toLocaleString('es-CL') + ' reseñas</span></div>' +
+        '<div class="ux-val">' + HY.valTexto(i) + '</div>' +
         '<p class="ux-precio">' + Cat.fmt(i.precio) + (i.descuento ? '<s>' + Cat.fmt(i.precioNormal) + '</s>' : '') + '</p>' +
         '<p class="ux-meta">' + i.tipo.nombre + ' · ' + i.tamanoLabel + ' (' + HY.dim(i.dimensiones) + ')</p>' +
         '<div class="ux-vv-b">' + HY.escala('Firmeza', i.firmezaN) + HY.escala('Adaptación', i.adaptacion) + '</div>' +

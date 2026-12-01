@@ -36,6 +36,8 @@ const Cat = (() => {
     const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
     // Un "ítem" es un producto concreto: modelo + tipo + tamaño + línea.
+    const claveOp = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const opinionesDe = nombre => (typeof OPINIONES !== 'undefined' && OPINIONES.modelos[claveOp(nombre)]) || null;
     let _items = null;
     function items() {
         if (_items) return _items;
@@ -62,8 +64,11 @@ const Cat = (() => {
                             descuento: p.precioNormal && p.precioNormal > p.precio ? Math.round((1 - p.precio / p.precioNormal) * 100) : 0,
                             imagen: v.imagen,
                             base: base && !Array.isArray(base) && Object.keys(base).length ? base : null,
-                            calificacion: calificacionFija(semilla),
-                            resenas: resenasFijas(semilla)
+                            // Valoración: la real de Verificado (data/opiniones.js, agregada por modelo) si la página la carga; si el modelo no tiene
+                            // reseñas, 0 ("Sin opiniones aún"). Sin ese archivo, los valores de referencia de antes.
+                            ...(() => { const op = opinionesDe(m.nombre);
+                                return typeof OPINIONES === 'undefined' ? { calificacion: calificacionFija(semilla), resenas: resenasFijas(semilla), op: null }
+                                    : { calificacion: op ? op.prom : 0, resenas: op ? op.n : 0, op }; })()
                         });
                     });
                 });
@@ -88,6 +93,7 @@ const Cat = (() => {
     function maximo(lista) { return lista.length ? Math.max(...lista.map(i => i.precio)) : null; }
 
     // Ordenar: relevancia (modelos con más adaptación y mejor valoración primero), menor, mayor, descuento, az
+    const puntaje = i => i.resenas ? (i.calificacion * i.resenas + 4.8 * 10) / (i.resenas + 10) : 0;
     function ordenar(lista, orden) {
         const l = lista.slice();
         const cmp = {
@@ -95,7 +101,9 @@ const Cat = (() => {
             mayor: (a, b) => b.precio - a.precio,
             descuento: (a, b) => b.descuento - a.descuento,
             az: (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
-            relevancia: (a, b) => (b.calificacion - a.calificacion) || (a.precio - b.precio)
+            // "Más valorados" pondera el promedio con la cantidad de reseñas (Baymard: ordenar solo por promedio sube a los que tienen 2 o 3 reseñas perfectas):
+            // promedio bayesiano con 10 reseñas "previas" de 4,8 (el promedio de las reseñas de camas y colchones). Sin reseñas, al final.
+            relevancia: (a, b) => (puntaje(b) - puntaje(a)) || (a.precio - b.precio)
         }[orden] || null;
         return cmp ? l.sort(cmp) : l;
     }

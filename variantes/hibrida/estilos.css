@@ -803,3 +803,7 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .hy-opv-sk { display: block; height: 10px; border-radius: 5px; background: var(--suave); }
 .hy-opv-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 @media (max-width: 900px) { .hy-opv-pie { flex-direction: column; align-items: stretch; text-align: center; } .hy-opv-top { grid-template-columns: 1fr; } .hy-opv-ats { grid-template-columns: 1fr; } .hy-opv-c { grid-template-columns: 1fr; gap: 10px; } }
+/* Opiniones reales: sin reseñas, firmeza percibida en los puntos clave */
+.hy-sin-op { font-size: 13px; color: var(--t2); }
+.hy-opv-vacio { padding: 20px; background: var(--acc-tenue); color: var(--sec); }
+.hy-pk-fp { margin: 10px 0 0; font-size: 13.5px; color: var(--sec); } .hy-pk-fp a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .hy-pk-fp a:hover { color: var(--oferta); }
