@@ -58,10 +58,10 @@ function iniciar() {
     let baseC = (basesTam.find(b => b.nombre === q.get('base')) || {}).nombre || null;
     const baseActiva = () => (basesTam.length && largoDe(medida) === 200 && baseC) ? basesTam.find(b => b.nombre === baseC) : null;
     const galeriaNS6 = item.nombre === 'New style 6' && item.tipoKey === 'camaEuropea' && item.tamano === '2-plazas';
-    // Imagen con medidas (cota) de la ficha de rosen.cl. Solo existe para New style 6: la del colchón es de 150 × 190, así que solo aparece con ese largo.
+    // Imagen con medidas (cota) de la ficha de rosen.cl. Solo existe para New style 6: la del colchón es de 150 × 190 (ft1) o de 150 × 200 (cota de rosen.cl), así que solo aparece con esos dos largos.
     const cota = () => galeriaNS6 ? 'images/productos/cama-ns6-' + (base === 'dividida' ? 'dividida' : 'completa') + '-cota.webp'
-        : (esNS6C ? (item.tamano === '2-plazas' && largoDe(medida) === 190 ? 'images/productos/14017393-ft1.webp' : null)
-            : (HY.cotaDe(item) || '').replace('./', '') || null);   // el resto: la imagen con medidas de rosen.cl, si el producto la tiene (data/imagenes_extra.js)
+        : (esNS6C ? (item.tamano === '2-plazas' ? (largoDe(medida) === 190 ? 'images/productos/14017393-ft1.webp' : largoDe(medida) === 200 ? 'images/productos/cotas/14017392-cota.webp' : null) : (HY.cotaDe(item) && largoDe(medida) === 200 ? HY.cotaDe(item).replace('./', '') : null))
+            : (HY.cotaDe(item) && (largoDe(medida) === 200 || item.tipoKey !== 'colchon') ? HY.cotaDe(item).replace('./', '') : null));   // el resto: la imagen con medidas de rosen.cl, si el producto la tiene (data/imagenes_extra.js)
     // Alturas leídas en esas mismas imágenes con medidas; el resto de los modelos no las tiene en el prototipo
     const ALTURAS = !esNS6 ? null : item.tipoKey === 'colchon' ? [['Alto', 29]]
         : item.tipoKey === 'camaEuropea' ? [['Alto total', 64], ['Altura del colchón', 29], ['Altura de la base', 16], ['Altura de las patas', 19]] : null;

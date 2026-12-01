@@ -119,7 +119,8 @@ const HY = (() => {
     const DESPACHO = 'Despacho desde $29.990 en la Región Metropolitana; eliges la fecha al comprar';
     const DEVOLUCION = 'Cambios y devoluciones: 30 días corridos desde la entrega';
     const confianza = () => '<p class="hy-devol">' + ICO_CAMION + '<span>' + DESPACHO + '.</span></p><p class="hy-devol">' + ICO_VUELTA + '<span>' + DEVOLUCION + '. <a href="https://www.rosen.cl/cambios-y-devoluciones" target="_blank" rel="noopener">Ver condiciones<span class="sr-only"> (se abre en rosen.cl)</span></a></span></p>';
-    return { RUTA, dim, escala, estrellas, valTexto, tarjeta, fotos, esAmbiente, cotaDe: i => { const x = extraDe(i, 'cotas'); return x ? './' + x : null; }, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
+    return { RUTA, dim, escala, estrellas, valTexto, tarjeta, fotos, esAmbiente, // La imagen con medidas solo si es del mismo tipo y tamaño (ancho y largo) que el producto: un código de foto se repite entre tamaños
+        cotaDe: i => { const x = extraDe(i, 'cotas'); if (!x) return null; const m = /(\d+)\s*x\s*(\d+)/.exec(i.dimensiones || ''); return x.t === i.tipoKey && m && +m[1] === x.w && +m[2] === x.l ? './' + x.f : null; }, iconoTarjeta, confianza, DESPACHO, DEVOLUCION };
 })();
 
 // Los enlaces internos (#seccion) se resuelven aquí: las páginas usan <base href="../../"> y, sin esto,

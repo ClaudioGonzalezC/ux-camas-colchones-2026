@@ -1,75 +1,399 @@
 /* Imágenes de rosen.cl que se suman a la galería y la ficha técnica, por código del producto del catálogo (8 dígitos de la foto principal).
-   cotas: imagen con medidas (ancho, largo y alto). ambiente: foto del producto en un dormitorio, para juzgar su tamaño.
+   cotas: imagen con medidas (ancho, largo y alto) con el tipo y el tamaño de la página de rosen.cl de la que sale: solo se muestra si coincide con lo que se ve (revisadas a ojo el 01-12-2026; se descartaron 2 cuyo dibujo no corresponde al tamaño de su página).
+   ambiente: foto del producto en un dormitorio, para juzgar su tamaño.
    Descargadas el 01-12-2026 de las páginas de producto de rosen.cl; solo existen donde el sitio las tiene. */
 const IMAGENES_EXTRA = {
  "cotas": {
-  "14007177": "images/productos/cotas/14007177-cota.webp",
-  "14011068": "images/productos/cotas/14011068-cota.jpg",
-  "14011751": "images/productos/cotas/14011751-cota.jpg",
-  "14012067": "images/productos/cotas/14012067-cota.jpg",
-  "14012070": "images/productos/cotas/14012070-cota.jpg",
-  "14012075": "images/productos/cotas/14012075-cota.jpg",
-  "14012225": "images/productos/cotas/14012225-cota.jpg",
-  "14012227": "images/productos/cotas/14012227-cota.jpg",
-  "14014381": "images/productos/cotas/14014381-cota.jpg",
-  "14014383": "images/productos/cotas/14014383-cota.jpg",
-  "14014385": "images/productos/cotas/14014385-cota.jpg",
-  "14014386": "images/productos/cotas/14014386-cota.jpg",
-  "14014432": "images/productos/cotas/14014432-cota.webp",
-  "14014489": "images/productos/cotas/14014489-cota.jpg",
-  "14014495": "images/productos/cotas/14014495-cota.jpg",
-  "14014498": "images/productos/cotas/14014498-cota.jpg",
-  "14014499": "images/productos/cotas/14014499-cota.jpg",
-  "14014518": "images/productos/cotas/14014518-cota.jpg",
-  "14014519": "images/productos/cotas/14014519-cota.jpg",
-  "14014528": "images/productos/cotas/14014528-cota.jpg",
-  "14015668": "images/productos/cotas/14015668-cota.webp",
-  "14015670": "images/productos/cotas/14015670-cota.webp",
-  "14015671": "images/productos/cotas/14015671-cota.webp",
-  "14015673": "images/productos/cotas/14015673-cota.webp",
-  "14015674": "images/productos/cotas/14015674-cota.webp",
-  "14015675": "images/productos/cotas/14015675-cota.webp",
-  "14015676": "images/productos/cotas/14015676-cota.webp",
-  "14015843": "images/productos/cotas/14015843-cota.webp",
-  "14015844": "images/productos/cotas/14015847-cota.webp",
-  "14016338": "images/productos/cotas/14016338-cota.webp",
-  "14016339": "images/productos/cotas/14016339-cota.webp",
-  "14016676": "images/productos/cotas/14016676-cota.webp",
-  "14016677": "images/productos/cotas/14016677-cota.webp",
-  "14016678": "images/productos/cotas/14016678-cota.webp",
-  "14016680": "images/productos/cotas/14016680-cota.webp",
-  "14016843": "images/productos/cotas/14016843-cota.webp",
-  "14017244": "images/productos/cotas/14017244-cota.webp",
-  "14017245": "images/productos/cotas/14017245-cota.webp",
-  "14017390": "images/productos/cotas/14017390-cota.webp",
-  "14017391": "images/productos/cotas/14017391-cota.webp",
-  "14017392": "images/productos/cotas/14017392-cota.webp",
-  "14017394": "images/productos/cotas/14017394-cota.webp",
-  "14017396": "images/productos/cotas/14017396-cota.webp",
-  "14017517": "images/productos/cotas/14017517-cota.webp",
-  "14017519": "images/productos/cotas/14017519-cota.webp",
-  "14017520": "images/productos/cotas/14017520-cota.webp",
-  "14017522": "images/productos/cotas/14017522-cota.webp",
-  "14017546": "images/productos/cotas/14017546-cota.webp",
-  "16014282": "images/productos/cotas/16014282-cota.jpg",
-  "16014285": "images/productos/cotas/16014285-cota.jpg",
-  "16016360": "images/productos/cotas/16016360-cota.jpg",
-  "16016361": "images/productos/cotas/16016361-cota.jpg",
-  "16016362": "images/productos/cotas/16016362-cota.jpg",
-  "16017940": "images/productos/cotas/16016735-cota.webp",
-  "16017984": "images/productos/cotas/16016918-cota.webp",
-  "16018707": "images/productos/cotas/16017186-cota.jpg",
-  "16018708": "images/productos/cotas/16017187-cota.jpg",
-  "16018710": "images/productos/cotas/16017189-cota.jpg",
-  "16023849": "images/productos/cotas/16023849-cota.webp",
-  "16023870": "images/productos/cotas/16023870-cota.webp",
-  "16023871": "images/productos/cotas/16023871-cota.webp",
-  "16023872": "images/productos/cotas/16023872-cota.webp",
-  "16024095": "images/productos/cotas/16024095-cota.webp",
-  "16024150": "images/productos/cotas/16024150-cota.webp",
-  "16024151": "images/productos/cotas/16024151-cota.webp",
-  "16024153": "images/productos/cotas/16024153-cota.webp",
-  "16025221": "images/productos/cotas/16017187-cota.jpg"
+  "14007177": {
+   "f": "images/productos/cotas/14007177-cota.webp",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14011068": {
+   "f": "images/productos/cotas/14011068-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14011751": {
+   "f": "images/productos/cotas/14011751-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14012067": {
+   "f": "images/productos/cotas/14012067-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14012070": {
+   "f": "images/productos/cotas/14012070-cota.jpg",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14012075": {
+   "f": "images/productos/cotas/14012075-cota.jpg",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14012225": {
+   "f": "images/productos/cotas/14012225-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14012227": {
+   "f": "images/productos/cotas/14012227-cota.jpg",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14014381": {
+   "f": "images/productos/cotas/14014381-cota.jpg",
+   "t": "colchon",
+   "w": 90,
+   "l": 200
+  },
+  "14014383": {
+   "f": "images/productos/cotas/14014383-cota.jpg",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14014385": {
+   "f": "images/productos/cotas/14014385-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14014386": {
+   "f": "images/productos/cotas/14014386-cota.jpg",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14014432": {
+   "f": "images/productos/cotas/14014432-cota.webp",
+   "t": "colchon",
+   "w": 135,
+   "l": 200
+  },
+  "14014489": {
+   "f": "images/productos/cotas/14014489-cota.jpg",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14014495": {
+   "f": "images/productos/cotas/14014495-cota.jpg",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14014498": {
+   "f": "images/productos/cotas/14014498-cota.jpg",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14014499": {
+   "f": "images/productos/cotas/14014499-cota.jpg",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14014518": {
+   "f": "images/productos/cotas/14014518-cota.jpg",
+   "t": "colchon",
+   "w": 105,
+   "l": 190
+  },
+  "14014519": {
+   "f": "images/productos/cotas/14014519-cota.jpg",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14014528": {
+   "f": "images/productos/cotas/14014528-cota.jpg",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14015668": {
+   "f": "images/productos/cotas/14015668-cota.webp",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14015670": {
+   "f": "images/productos/cotas/14015670-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14015671": {
+   "f": "images/productos/cotas/14015671-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14015674": {
+   "f": "images/productos/cotas/14015674-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14015675": {
+   "f": "images/productos/cotas/14015675-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14015676": {
+   "f": "images/productos/cotas/14015676-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14015843": {
+   "f": "images/productos/cotas/14015843-cota.webp",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14015844": {
+   "f": "images/productos/cotas/14015847-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14016338": {
+   "f": "images/productos/cotas/14016338-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14016339": {
+   "f": "images/productos/cotas/14016339-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14016676": {
+   "f": "images/productos/cotas/14016676-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14016677": {
+   "f": "images/productos/cotas/14016677-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14016680": {
+   "f": "images/productos/cotas/14016680-cota.webp",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14016843": {
+   "f": "images/productos/cotas/14016843-cota.webp",
+   "t": "colchon",
+   "w": 90,
+   "l": 190
+  },
+  "14017244": {
+   "f": "images/productos/cotas/14017244-cota.webp",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14017245": {
+   "f": "images/productos/cotas/14017245-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14017390": {
+   "f": "images/productos/cotas/14017390-cota.webp",
+   "t": "colchon",
+   "w": 200,
+   "l": 200
+  },
+  "14017391": {
+   "f": "images/productos/cotas/14017391-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14017392": {
+   "f": "images/productos/cotas/14017392-cota.webp",
+   "t": "colchon",
+   "w": 150,
+   "l": 200
+  },
+  "14017394": {
+   "f": "images/productos/cotas/14017394-cota.webp",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14017396": {
+   "f": "images/productos/cotas/14017396-cota.webp",
+   "t": "colchon",
+   "w": 90,
+   "l": 200
+  },
+  "14017517": {
+   "f": "images/productos/cotas/14017517-cota.webp",
+   "t": "colchon",
+   "w": 90,
+   "l": 200
+  },
+  "14017519": {
+   "f": "images/productos/cotas/14017519-cota.webp",
+   "t": "colchon",
+   "w": 105,
+   "l": 200
+  },
+  "14017520": {
+   "f": "images/productos/cotas/14017520-cota.webp",
+   "t": "colchon",
+   "w": 150,
+   "l": 190
+  },
+  "14017522": {
+   "f": "images/productos/cotas/14017522-cota.webp",
+   "t": "colchon",
+   "w": 180,
+   "l": 200
+  },
+  "14017546": {
+   "f": "images/productos/cotas/14017546-cota.webp",
+   "t": "colchon",
+   "w": 90,
+   "l": 200
+  },
+  "16014282": {
+   "f": "images/productos/cotas/16014282-cota.jpg",
+   "t": "camaEuropea",
+   "w": 150,
+   "l": 200
+  },
+  "16014285": {
+   "f": "images/productos/cotas/16014285-cota.jpg",
+   "t": "camaEuropea",
+   "w": 200,
+   "l": 200
+  },
+  "16016360": {
+   "f": "images/productos/cotas/16016360-cota.jpg",
+   "t": "camaEuropea",
+   "w": 150,
+   "l": 200
+  },
+  "16016361": {
+   "f": "images/productos/cotas/16016361-cota.jpg",
+   "t": "camaEuropea",
+   "w": 180,
+   "l": 200
+  },
+  "16016362": {
+   "f": "images/productos/cotas/16016362-cota.jpg",
+   "t": "camaEuropea",
+   "w": 200,
+   "l": 200
+  },
+  "16017940": {
+   "f": "images/productos/cotas/16016735-cota.webp",
+   "t": "camaEuropea",
+   "w": 105,
+   "l": 200
+  },
+  "16017984": {
+   "f": "images/productos/cotas/16016918-cota.webp",
+   "t": "camaEuropea",
+   "w": 135,
+   "l": 200
+  },
+  "16018707": {
+   "f": "images/productos/cotas/16017186-cota.jpg",
+   "t": "camaEuropea",
+   "w": 105,
+   "l": 200
+  },
+  "16018708": {
+   "f": "images/productos/cotas/16017187-cota.jpg",
+   "t": "camaEuropea",
+   "w": 150,
+   "l": 200
+  },
+  "16018710": {
+   "f": "images/productos/cotas/16017189-cota.jpg",
+   "t": "camaEuropea",
+   "w": 180,
+   "l": 200
+  },
+  "16023849": {
+   "f": "images/productos/cotas/16023849-cota.webp",
+   "t": "camaEuropea",
+   "w": 105,
+   "l": 200
+  },
+  "16023870": {
+   "f": "images/productos/cotas/16023870-cota.webp",
+   "t": "camaEuropea",
+   "w": 90,
+   "l": 200
+  },
+  "16023871": {
+   "f": "images/productos/cotas/16023871-cota.webp",
+   "t": "camaEuropea",
+   "w": 200,
+   "l": 200
+  },
+  "16023872": {
+   "f": "images/productos/cotas/16023872-cota.webp",
+   "t": "camaEuropea",
+   "w": 180,
+   "l": 200
+  },
+  "16024095": {
+   "f": "images/productos/cotas/16024095-cota.webp",
+   "t": "camaEuropea",
+   "w": 135,
+   "l": 200
+  },
+  "16024150": {
+   "f": "images/productos/cotas/16024150-cota.webp",
+   "t": "camaEuropea",
+   "w": 180,
+   "l": 200
+  },
+  "16024151": {
+   "f": "images/productos/cotas/16024151-cota.webp",
+   "t": "camaEuropea",
+   "w": 150,
+   "l": 200
+  },
+  "16024153": {
+   "f": "images/productos/cotas/16024153-cota.webp",
+   "t": "camaEuropea",
+   "w": 105,
+   "l": 200
+  },
+  "16025221": {
+   "f": "images/productos/cotas/16017187-cota.jpg",
+   "t": "camaEuropea",
+   "w": 150,
+   "l": 200
+  }
  },
  "ambiente": {
   "14016336": [
