@@ -252,7 +252,7 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fa-grupo" id="fBaseG"><div class="fa-gh"><h3>Base <small>(opcional)</small></h3></div><details class="hy-porque"><summary>¿Por qué agregar una base?</summary><p>' + PORQUE_BASE + '</p></details>' +
             '<div class="fa-tira" id="fBaseC" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fa-card') + basesTam.map(b => tarjetaBase(b, 'fa-card')).join('') + '</div>' +
             '<p class="ux-meta" id="fBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat([['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['opiniones', 'Opiniones'], ['preguntas', 'Preguntas']])) +
+        return nav([['medidas', 'Arma tu compra'], ['resumen-d', 'Resumen'], ['firmeza', 'Firmeza']].concat([['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['preguntas', 'Preguntas']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Arma tu compra</h2>' + medirLink + '</div>' + tamL + grupoLargo('Largo') + grupoBaseCama + baseL + otrosTipos(hrefF) +
           '<div class="fa-nota" id="fNota" role="group" aria-label="Resumen de tu compra" aria-live="polite"></div></section>' +
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><dl class="fa-hechos">' + hechos.map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' + lineaTxt + pitch + '</section>' + firmezaSec;
@@ -275,7 +275,7 @@ function iniciar() {
         const baseL = basesTam.length ? '<div class="fb-base" id="fbBase"><button type="button" class="fb-base-btn" id="fbBaseBtn" aria-expanded="false" aria-controls="fbBaseGrid"><span><strong>Agregar una base</strong><small>Opcional</small></span><span class="fb-base-sel" id="fbBaseSel">Sin base</span>' + ICO_FLECHA + '</button>' +
             '<div id="fbBaseGrid" hidden><p class="fb-why">' + PORQUE_BASE + '</p><div class="fb-grid" id="fbBaseG" role="radiogroup" aria-label="Base para el colchón">' + tarjetaBase(null, 'fb-tile') + basesTam.map(b => tarjetaBase(b, 'fb-tile')).join('') + '</div></div>' +
             '<p class="ux-meta" id="fbBaseNota" hidden>Las bases disponibles son para colchones de 200 cm de largo. Elige ese largo para verlas.</p></div>' : '';
-        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen']].concat([['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['opiniones', 'Opiniones'], ['preguntas', 'Preguntas']])) +
+        return nav([['medidas', 'Elige tu tamaño'], ['resumen-d', 'Resumen']].concat([['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['preguntas', 'Preguntas']])) +
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Elige tu tamaño</h2>' + medirLink + '</div>' + tabla + grupoLargo('Largo') + grupoBaseCama + baseL +
           '<p class="fb-sel" id="fbSel" aria-live="polite"></p></section>' +
         '<section class="ux-bloque" id="resumen-d"><h2>Resumen</h2><div class="fb-res"><dl class="fa-hechos fb-h2">' + hechos.slice(0, 2).map(h => '<div><dt>' + h[0] + '</dt><dd>' + h[1] + '</dd></div>').join('') + '</dl>' +
@@ -298,7 +298,7 @@ function iniciar() {
         '<button type="button" class="v-btn v-btn-primario js-agregar">Agregar al carro</button></div>' + entregaBloque() +
         '<p class="hy-devol">' + ICO_DEVOL + '<span><strong>Cambios y devoluciones:</strong> 30 días corridos desde la entrega, sin uso y con su embalaje original. <a href="#devoluciones" data-abrir="devoluciones">Ver condiciones</a></span></p>' +
         '<p class="hy-devol">' + ICO_GARANTIA + '<span><strong>Garantía:</strong> ' + (item.tipoKey === 'colchon' || /base/i.test(item.tipo.nombre) || item.tipoKey === 'camaEuropea' || item.tipoKey === 'boxSpring' ? '6 meses de garantía legal y 6 meses adicionales de garantía Rosen.' : '6 meses de garantía legal.') + '</span></p></div>';
-    function seccionActual() { return puntosSec() + nav([['medidas', 'Medidas y precios'], ['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['opiniones', 'Opiniones'], ['preguntas', 'Preguntas']]) +
+    function seccionActual() { return puntosSec() + nav([['medidas', 'Medidas y precios'], ['descripcion', 'Descripción'], ['ficha', 'Ficha técnica'], ['preguntas', 'Preguntas']]) +
 
         '<section class="ux-bloque" id="medidas"><div class="hy-h2"><h2>Medidas y precios</h2>' + medirLink + '</div><div class="ux-filas">' +
           tamanos.map(t => t.id === item.id ? fila('a', 'aria-current="true" href="' + Cat.hrefPdp(HY.RUTA, t) + '" onclick="return false"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio)) : fila('a', 'href="' + Cat.hrefPdp(HY.RUTA, t) + '"', '', t.tamanoLabel, HY.dim(t.dimensiones), Cat.fmt(t.precio))).join('') + '</div>' +
@@ -431,7 +431,7 @@ function iniciar() {
     // La sección visible se marca en la navegación
     const enlaces = [...document.querySelectorAll('#secNav a')];
     const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) enlaces.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false')); }); }, { rootMargin: '-30% 0px -60% 0px' });
-    ['resumen-d', 'medidas', 'firmeza', 'descripcion', 'ficha', 'opiniones', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
+    ['resumen-d', 'medidas', 'firmeza', 'descripcion', 'ficha', 'preguntas'].map($).filter(Boolean).forEach(el => io.observe(el));
 }
 </script>
 <script src="variantes/hibrida/notas.js"></script>
