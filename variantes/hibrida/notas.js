@@ -328,6 +328,7 @@
     const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
     let activa = false, abierta = false, actual = null, foco = null, pendiente = false;
+    let cerrarDevFn = null;   // cierra el panel de Desarrollo si está abierto (se define más abajo)
 
     // ---- Estructura ----
     const tab = document.createElement('button');
@@ -453,6 +454,7 @@
     }
     function verIndice() { actual = null; indice(); marcarFoco(null); cuerpo.scrollTop = 0; }
     function abrirPanel() {
+        if (cerrarDevFn) cerrarDevFn();
         abierta = true; panel.hidden = false; tab.hidden = true; tab.setAttribute('aria-expanded', 'true');
         document.body.classList.add('nt-panel-abierto');
     }
@@ -571,6 +573,81 @@
     document.addEventListener('keydown', ev => { if (visitaCard.hidden) return; if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
     document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
     if (new URLSearchParams(location.search).get('visita') === '1') setTimeout(() => iniciarVisita(0), 600);
+
+    // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
+    // Basada en la revisión de las páginas públicas de rosen.cl (06-12-2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
+    const QUIEN = {
+        back: ['Infracommerce · backend', 'back'],
+        front: ['Desarrollo del tema Rosen · frontend', 'front'],
+        pb: ['Contenido de Rosen · Page Builder', 'pb'],
+        adm: ['Contenido de Rosen · administrador', 'adm']
+    };
+    const CORTO = { back: 'Infracommerce (backend)', front: 'Tema (frontend)', pb: 'Page Builder', adm: 'Administrador' };
+    const DESARROLLO = {
+        pdp: [
+            ['back', 'Costo y fecha de despacho por comuna', 'Hoy la ficha solo ofrece "Ver fechas disponibles". Hay que exponer a la ficha el costo y la fecha estimada desde el módulo de entrega (Rosen_Delivery) y los datos de los transportistas. El prototipo usa "desde $29.990" de rosen.cl.'],
+            ['back', 'Atributos que faltan y su carga masiva', 'Adaptación, Alto y alturas de la cama, Tecnología; todos con unidad y nombre iguales entre modelos. En el prototipo muchos dicen "Sin dato". Alimentan los puntos clave y la ficha técnica.'],
+            ['back', 'Valoración real en Magento', 'Promedio, reparto por estrellas, comodidad, diseño y firmeza percibida de Verificado, disponibles por modelo en el catálogo (hoy el widget es externo). El prototipo usa cifras agregadas de feb a sep 2026. Por confirmar: qué permite el plan de Verificado.'],
+            ['back', 'Alternativas con diferencia de precio y firmeza', 'Regla de recomendación propia o configuración de Product Recommendations; hoy "Si te gustó…" recibe el 0,1 % de los clics.'],
+            ['back', 'Varios tamaños en una sola ficha (por decidir)', 'Hoy cada tamaño es un producto distinto y las "otras medidas" son enlaces. Elegirlas dentro de la misma ficha exige productos configurables o un desarrollo a medida. El prototipo funciona con enlaces, sin este cambio.'],
+            ['front', 'Puntos clave junto al precio', 'Bloque nuevo en la ficha, con los datos que entregue el backend.'],
+            ['front', 'Zona de compra con botón en la página y barra fija de apoyo', 'Plantilla y JavaScript del tema; la barra fija se oculta cuando el botón está a la vista.'],
+            ['front', 'Galería con miniaturas laterales, fotos y video bajo la galería', 'El módulo de galería es del tema Rosen.'],
+            ['front', 'Secciones abiertas con índice fijo en lugar de pestañas', 'Hoy las pestañas son las nativas de Magento (Descripción y Ficha técnica).'],
+            ['front', 'Ficha técnica en tabla con imagen de medidas al lado', 'Presentación; los datos son del backend y del administrador.'],
+            ['front', 'Opiniones a todo el ancho y resumen junto a los puntos clave', 'Posición y diseño del widget de Verificado; el contenido depende de su configuración.'],
+            ['pb', 'La innovación del descanso, capas, "¿Por qué elegirlo?" y video', 'Ya se arman en Page Builder; solo cambia su orden y su texto. Moverlos fuera de la columna lateral es trabajo del tema.'],
+            ['pb', 'Cambios, devoluciones y garantía', 'Texto en un bloque CMS con las condiciones de rosen.cl. Insertarlo junto al botón de compra, en la ficha, es del tema (o un widget con actualización de diseño).'],
+            ['adm', 'Imágenes con medidas y fotos de ambiente', 'Se cargan por producto en "Imágenes y video". Rosen ya tiene cotas para unos 65 códigos; faltan para la mayoría de las camas y todos los box spring.']
+        ],
+        lineas: [
+            ['back', 'Filtro por adaptación y por valoración', 'Atributo de adaptación y valoración indexada en Elasticsuite, como filtros del listado.'],
+            ['back', 'Orden "Más valorados" ponderado por cantidad de reseñas', 'Regla de orden en Elasticsuite; "Más vendidos" ya existe en el sitio.'],
+            ['back', 'Valoración real en las tarjetas y en el comparador', 'Mismo dato de Verificado en el catálogo; los modelos sin reseñas muestran "Sin opiniones aún".'],
+            ['back', 'Persistir la búsqueda entre Guía, Modelos y ficha', 'Tipo, tamaño, firmeza y presupuesto viajan en la URL o la sesión; hoy no están todos como filtros equivalentes.'],
+            ['front', 'Tarjeta con precio por tamaño, vista rápida y selector de medida', 'Plantilla del listado del tema.'],
+            ['front', 'Comparador agrupado, con lo igual resumido y encabezados fijos', 'Magento ya trae comparación de productos; el cambio es de presentación.'],
+            ['pb', 'Franja de despacho y devoluciones sobre los resultados', 'Texto editable en un bloque CMS; su posición sobre la grilla es del tema.'],
+            ['adm', 'Orden y nombre de los filtros', 'Atributos del catálogo y su configuración en Elasticsuite.']
+        ],
+        guia: [
+            ['back', 'Consulta de modelos para la vista previa y las líneas', 'Resultados filtrados por tipo, tamaño, firmeza y presupuesto, con cantidad de modelos y precio "desde" por línea, sin recargar la página.'],
+            ['back', 'Recomendador "Ayúdame a elegir"', 'Hoy deriva a un dominio externo y no se puede medir qué ocurre después. Las reglas del prototipo (seis preguntas, tres modelos) habría que construirlas dentro del sitio.'],
+            ['back', 'Valoración y atributos de las tarjetas', 'Los mismos datos de Verificado y de catálogo que usan Modelos y la ficha.'],
+            ['front', 'Panel de búsqueda de cuatro datos', 'Componente nuevo que arma la búsqueda y lleva a Modelos.'],
+            ['front', 'Fila de otros tipos de cama y accesos a categorías', 'Enlaces a las categorías existentes.'],
+            ['pb', 'Servicios, despacho y cambios y devoluciones', 'Bloques de contenido editables.'],
+            ['pb', 'Ayudas (guía de compra, comparar, venta telefónica) y textos de apoyo', 'Contenido editable; su orden en la página es del tema.']
+        ]
+    };
+    const devTab = document.createElement('button');
+    devTab.type = 'button'; devTab.className = 'nt-tab nt-tab-dev'; devTab.textContent = 'Desarrollo'; devTab.setAttribute('aria-controls', 'ntDev'); devTab.setAttribute('aria-expanded', 'false');
+    const devPanel = document.createElement('aside');
+    devPanel.className = 'nt-panel nt-dev'; devPanel.id = 'ntDev'; devPanel.hidden = true; devPanel.setAttribute('aria-labelledby', 'ntDevT');
+    let devFiltro = '';
+    function pintarDev() {
+        const l = DESARROLLO[pagina], cuenta = k => l.filter(x => x[0] === k).length;
+        devPanel.innerHTML = '<div class="nt-cab"><div><p class="nt-pag">' + NOMBRE + ' · ' + l.length + ' elementos</p><h2 id="ntDevT">Qué hay que desarrollar</h2></div><button type="button" class="nt-x" aria-label="Cerrar el panel de desarrollo">×</button></div>' +
+            '<div class="nt-cuerpo">' +
+            '<p class="nt-intro">Cada elemento de esta pantalla se hace en un lugar distinto. Basado en la revisión de rosen.cl del 06-12-2026, sin acceso al administrador: lo que dice "por confirmar" hay que validarlo con el equipo técnico.</p>' +
+            '<div class="nt-decs-b nt-dev-f" role="group" aria-label="Filtrar por quién lo construye"><button type="button" data-dev="" aria-pressed="' + !devFiltro + '">Todos ' + l.length + '</button>' +
+                Object.keys(QUIEN).filter(cuenta).map(k => '<button type="button" data-dev="' + k + '" aria-pressed="' + (devFiltro === k) + '">' + CORTO[k] + ' ' + cuenta(k) + '</button>').join('') + '</div>' +
+            (cuenta('back') ? '<p class="nt-dev-resumen"><strong>' + cuenta('back') + ' elementos son backend de Infracommerce.</strong> El resto lo resuelve el tema, el contenido o el administrador.</p>' : '') +
+            '<ul class="nt-dev-lista">' + l.filter(x => !devFiltro || x[0] === devFiltro).map(x => '<li class="nt-dev-' + QUIEN[x[0]][1] + '"><span class="nt-dev-q">' + QUIEN[x[0]][0] + '</span><strong>' + x[1] + '</strong><p>' + x[2] + '</p></li>').join('') + '</ul></div>' +
+            '<div class="nt-pie"><span class="nt-dev-pie">Visita guiada y capa de notas son solo del prototipo: no se desarrollan.</span></div>';
+    }
+    function abrirDev() { if (abierta) cerrarPanel(); pintarDev(); devPanel.hidden = false; devTab.hidden = true; devTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('nt-panel-abierto'); devPanel.querySelector('.nt-x').focus(); }
+    cerrarDevFn = () => { if (!devPanel.hidden) { devPanel.hidden = true; devTab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); } };
+    function cerrarDev() { devPanel.hidden = true; devTab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nt-panel-abierto'); devTab.focus(); }
+    devTab.addEventListener('click', abrirDev);
+    devPanel.addEventListener('click', ev => {
+        if (ev.target.closest('.nt-x')) { cerrarDev(); return; }
+        const f = ev.target.closest('[data-dev]'); if (f) { devFiltro = f.dataset.dev; pintarDev(); const b = devPanel.querySelector('[data-dev="' + devFiltro + '"]'); if (b) b.focus(); }
+    });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !devPanel.hidden) cerrarDev(); });
+    tab.addEventListener('click', () => { if (!devPanel.hidden) cerrarDev(); });
+    document.body.appendChild(devTab); document.body.appendChild(devPanel);
+    if (new URLSearchParams(location.search).get('desarrollo') === '1') setTimeout(abrirDev, 400);
 
     // ---- Inicio: ?notas=1 abre la lista, ?notas=G3 abre esa nota; si no, se recuerda si estaban activas ----
     const p = new URLSearchParams(location.search).get('notas');
