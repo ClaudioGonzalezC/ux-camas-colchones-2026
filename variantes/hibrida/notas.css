@@ -108,7 +108,7 @@
 @media (min-width: 901px) { .nt-visita.nt-v-izq { left: 24px; transform: none; width: 440px; } .nt-visita.nt-v-der { left: auto; right: 24px; transform: none; width: 440px; } }
 
 /* Pestaña "Desarrollo" */
-.nt-tab-dev { top: calc(50% + 78px); } .nt-tab-dev[hidden] { display: none; }
+.nt-tab-dev { top: calc(50% + 130px); } .nt-tab-dev[hidden] { display: none; }
 .nt-dev-f { margin: 0 0 10px; } .nt-dev-f button { white-space: nowrap; }
 .nt-dev-resumen { margin: 0 0 12px; padding: 10px 12px; background: var(--acc-tenue); font-size: 13.5px; color: var(--sec); } .nt-dev-resumen strong { color: var(--pri); }
 .nt-dev-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borde); }
@@ -117,4 +117,4 @@
 .nt-dev-back { border-left-color: var(--oferta) !important; } .nt-dev-back .nt-dev-q { color: var(--oferta); }
 .nt-dev-front { border-left-color: var(--sec) !important; } .nt-dev-pb { border-left-color: var(--gris-marca) !important; } .nt-dev-adm { border-left-color: var(--borde) !important; }
 .nt-dev-pie { font-size: 12.5px; color: var(--t2); }
-@media (max-width: 640px) { .nt-tab-dev { top: calc(50% + 70px); } }
+@media (max-width: 640px) { .nt-tab-dev { top: calc(50% + 122px); } }

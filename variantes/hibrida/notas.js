@@ -455,11 +455,11 @@
     function verIndice() { actual = null; indice(); marcarFoco(null); cuerpo.scrollTop = 0; }
     function abrirPanel() {
         if (cerrarDevFn) cerrarDevFn();
-        abierta = true; panel.hidden = false; tab.hidden = true; tab.setAttribute('aria-expanded', 'true');
+        abierta = true; panel.hidden = false; tab.hidden = true; if (window.__devTab) window.__devTab.hidden = true; tab.setAttribute('aria-expanded', 'true');
         document.body.classList.add('nt-panel-abierto');
     }
     function cerrarPanel() {
-        abierta = false; panel.hidden = true; tab.hidden = false; tab.setAttribute('aria-expanded', 'false');
+        abierta = false; panel.hidden = true; tab.hidden = false; if (window.__devTab) window.__devTab.hidden = false; tab.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('nt-panel-abierto');
         actual = null; marcarFoco(null); pintarTab(); tab.focus();
     }
@@ -621,7 +621,7 @@
         ]
     };
     const devTab = document.createElement('button');
-    devTab.type = 'button'; devTab.className = 'nt-tab nt-tab-dev'; devTab.textContent = 'Desarrollo'; devTab.setAttribute('aria-controls', 'ntDev'); devTab.setAttribute('aria-expanded', 'false');
+    devTab.type = 'button'; devTab.className = 'nt-tab nt-tab-dev'; devTab.textContent = 'Desarrollo · ' + DESARROLLO[pagina].length; devTab.setAttribute('aria-controls', 'ntDev'); devTab.setAttribute('aria-expanded', 'false');
     const devPanel = document.createElement('aside');
     devPanel.className = 'nt-panel nt-dev'; devPanel.id = 'ntDev'; devPanel.hidden = true; devPanel.setAttribute('aria-labelledby', 'ntDevT');
     let devFiltro = '';
@@ -636,9 +636,10 @@
             '<ul class="nt-dev-lista">' + l.filter(x => !devFiltro || x[0] === devFiltro).map(x => '<li class="nt-dev-' + QUIEN[x[0]][1] + '"><span class="nt-dev-q">' + QUIEN[x[0]][0] + '</span><strong>' + x[1] + '</strong><p>' + x[2] + '</p></li>').join('') + '</ul></div>' +
             '<div class="nt-pie"><span class="nt-dev-pie">Visita guiada y capa de notas son solo del prototipo: no se desarrollan.</span></div>';
     }
-    function abrirDev() { if (abierta) cerrarPanel(); pintarDev(); devPanel.hidden = false; devTab.hidden = true; devTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('nt-panel-abierto'); devPanel.querySelector('.nt-x').focus(); }
-    cerrarDevFn = () => { if (!devPanel.hidden) { devPanel.hidden = true; devTab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); } };
-    function cerrarDev() { devPanel.hidden = true; devTab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nt-panel-abierto'); devTab.focus(); }
+    function abrirDev() { if (abierta) cerrarPanel(); pintarDev(); devPanel.hidden = false; devTab.hidden = true; tab.hidden = true; devTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('nt-panel-abierto'); devPanel.querySelector('.nt-x').focus(); }
+    cerrarDevFn = () => { if (!devPanel.hidden) { devPanel.hidden = true; devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); } };
+    function cerrarDev() { devPanel.hidden = true; devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nt-panel-abierto'); devTab.focus(); }
+    window.__devTab = devTab;
     devTab.addEventListener('click', abrirDev);
     devPanel.addEventListener('click', ev => {
         if (ev.target.closest('.nt-x')) { cerrarDev(); return; }
