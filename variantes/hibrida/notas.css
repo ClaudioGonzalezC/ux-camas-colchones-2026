@@ -118,3 +118,11 @@
 .nt-dev-front { border-left-color: var(--sec) !important; } .nt-dev-pb { border-left-color: var(--gris-marca) !important; } .nt-dev-adm { border-left-color: var(--borde) !important; }
 .nt-dev-pie { font-size: 12.5px; color: var(--t2); }
 @media (max-width: 640px) { .nt-tab-dev { top: calc(50% + 122px); } }
+
+/* Marcas DV: color según quién lo construye */
+.nt-m.nt-d-back { background: var(--oferta); color: #fff; } .nt-m.nt-d-front { background: var(--sec); color: #fff; } .nt-m.nt-d-pb { background: var(--gris-marca); color: #fff; }
+.nt-m.nt-d-adm { background: #fff; color: var(--pri); border-color: var(--gris-marca); }
+.nt-chip.nt-d-back { --nt-c: var(--oferta); } .nt-chip.nt-d-front { --nt-c: var(--sec); } .nt-chip.nt-d-pb { --nt-c: var(--gris-marca); }
+.nt-chip.nt-d-adm { --nt-c: var(--gris-marca); background: #fff; color: var(--pri); }
+.nt-dev-q .nt-chip { margin-right: 8px; vertical-align: 1px; }
+.nt-dev-lista li { cursor: pointer; } .nt-dev-lista li:hover, .nt-dev-lista li.nt-dev-sel { background: var(--acc-tenue); }

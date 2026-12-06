@@ -620,6 +620,13 @@
             ['pb', 'Ayudas (guía de compra, comparar, venta telefónica) y textos de apoyo', 'Contenido editable; su orden en la página es del tema.']
         ]
     };
+    // Dónde está en la página cada elemento de DESARROLLO (mismo orden que las listas de arriba)
+    const DEV_SEL = {
+        pdp: [['.hy-ent'], ['.hy-pk-fp'], ['#verOpiniones'], ['[aria-label="Alternativas (desliza para ver más)"]', '#altT'], ['#medidas'],
+              ['#puntos'], ['#comprar', '.ux-compra'], ['.ux-gal'], ['#secNav'], ['#fichaT'], ['#opiniones-t'], ['.hy-capas-sub', '#capasT'], ['.hy-devol', '#devoluciones'], ['#mini', '#galBajo']],
+        lineas: [['#gAdapt', '#gVal'], ['#orden'], ['.ux-card .ux-est', '.ux-card'], ['.v-nav'], ['.ux-card .ux-precio', '.ux-card'], ['.ux-card .hy-acc-comp', '.ux-card .hy-comp', '.ux-card .ux-comparar'], ['#confianza'], ['#gLinea', '#rail']],
+        guia: [['#fResumen'], ['#fAyuda'], ['#prevRoot'], ['#fBusqueda'], ['#fOtros'], ['#servT', '#servDespacho'], ['#ayudaT']]
+    };
     const devTab = document.createElement('button');
     devTab.type = 'button'; devTab.className = 'nt-tab nt-tab-dev'; devTab.textContent = 'Desarrollo · ' + DESARROLLO[pagina].length; devTab.setAttribute('aria-controls', 'ntDev'); devTab.setAttribute('aria-expanded', 'false');
     const devPanel = document.createElement('aside');
@@ -633,16 +640,62 @@
             '<div class="nt-decs-b nt-dev-f" role="group" aria-label="Filtrar por quién lo construye"><button type="button" data-dev="" aria-pressed="' + !devFiltro + '">Todos ' + l.length + '</button>' +
                 Object.keys(QUIEN).filter(cuenta).map(k => '<button type="button" data-dev="' + k + '" aria-pressed="' + (devFiltro === k) + '">' + CORTO[k] + ' ' + cuenta(k) + '</button>').join('') + '</div>' +
             (cuenta('back') ? '<p class="nt-dev-resumen"><strong>' + cuenta('back') + ' elementos son backend de Infracommerce.</strong> El resto lo resuelve el tema, el contenido o el administrador.</p>' : '') +
-            '<ul class="nt-dev-lista">' + l.filter(x => !devFiltro || x[0] === devFiltro).map(x => '<li class="nt-dev-' + QUIEN[x[0]][1] + '"><span class="nt-dev-q">' + QUIEN[x[0]][0] + '</span><strong>' + x[1] + '</strong><p>' + x[2] + '</p></li>').join('') + '</ul></div>' +
+            '<ul class="nt-dev-lista">' + l.filter(x => !devFiltro || x[0] === devFiltro).map(x => '<li class="nt-dev-' + QUIEN[x[0]][1] + '" data-dv="DV' + (l.indexOf(x) + 1) + '"><span class="nt-dev-q"><span class="nt-chip nt-d nt-d-' + x[0] + '">DV' + (l.indexOf(x) + 1) + '</span>' + QUIEN[x[0]][0] + '</span><strong>' + x[1] + '</strong><p>' + x[2] + '</p></li>').join('') + '</ul></div>' +
             '<div class="nt-pie"><span class="nt-dev-pie">Visita guiada y capa de notas son solo del prototipo: no se desarrollan.</span></div>';
     }
-    function abrirDev() { if (abierta) cerrarPanel(); pintarDev(); devPanel.hidden = false; devTab.hidden = true; tab.hidden = true; devTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('nt-panel-abierto'); devPanel.querySelector('.nt-x').focus(); }
-    cerrarDevFn = () => { if (!devPanel.hidden) { devPanel.hidden = true; devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); } };
-    function cerrarDev() { devPanel.hidden = true; devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nt-panel-abierto'); devTab.focus(); }
+    // Marcas DV1, DV2…: solo se ven mientras el panel de Desarrollo está abierto
+    const capaDev = document.createElement('div'); capaDev.className = 'nt-capa'; capaDev.hidden = true; document.body.appendChild(capaDev);
+    const marcasDev = DESARROLLO[pagina].map((x, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'nt-m nt-d nt-d-' + x[0]; b.textContent = 'DV' + (i + 1); b.dataset.dv = 'DV' + (i + 1); b.hidden = true;
+        b.setAttribute('aria-label', 'Desarrollo DV' + (i + 1) + ': ' + x[1] + ' (' + QUIEN[x[0]][0] + ')');
+        capaDev.appendChild(b); return b;
+    });
+    const destinoDev = i => { for (const q of DEV_SEL[pagina][i] || []) { const el = [...document.querySelectorAll(q)].find(visible); if (el) return el; } return null; };
+    let devPend = false;
+    function colocarDev() {
+        devPend = false;
+        if (devPanel.hidden) return;
+        marcasDev.forEach((m, i) => {
+            const el = destinoDev(i); if (!el) { m.hidden = true; return; }
+            const r = el.getBoundingClientRect(), y = r.top - 11;
+            const movil = innerWidth <= 640, libre = movil ? innerWidth : innerWidth - Math.min(400, innerWidth) - 8;   // el panel tapa la derecha (escritorio) o la parte baja (móvil)
+            if (y < -30 || y > (movil ? innerHeight * 0.24 - 30 : innerHeight - 10)) { m.hidden = true; return; }
+            m.hidden = false;
+            // varias marcas sobre la misma zona: se escalonan hacia la izquierda
+            const x = Math.min(Math.max(r.right - 30, 4), libre - m.offsetWidth - 6);
+            m.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+        });
+        // evita que dos marcas queden una sobre otra
+        const usadas = [];
+        marcasDev.forEach(m => { if (m.hidden) return; const t = m.style.transform.match(/(-?\d+)px,(-?\d+)px/); if (!t) return; let x = +t[1], y = +t[2];
+            while (usadas.some(u => Math.abs(u[0] - x) < m.offsetWidth + 4 && Math.abs(u[1] - y) < 28)) x -= m.offsetWidth + 6;
+            x = Math.max(x, 4); usadas.push([x, y]); m.style.transform = 'translate(' + x + 'px,' + y + 'px)'; });
+    }
+    const pedirDev = () => { if (devPend || devPanel.hidden) return; devPend = true; requestAnimationFrame(colocarDev); setTimeout(() => { if (devPend) colocarDev(); }, 120); };
+    addEventListener('scroll', pedirDev, { passive: true }); addEventListener('resize', pedirDev);
+    new MutationObserver(pedirDev).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    function resaltarDev(id) {
+        marcasDev.forEach(m => m.classList.toggle('nt-activa', m.dataset.dv === id));
+        devPanel.querySelectorAll('[data-dv]').forEach(li => li.classList.toggle('nt-dev-sel', li.dataset.dv === id));
+    }
+    function irADev(id, desdeMarca) {
+        const i = +id.slice(2) - 1, el = destinoDev(i); resaltarDev(id);
+        if (desdeMarca) { devFiltro = ''; pintarDev(); resaltarDev(id); const li = devPanel.querySelector('[data-dv="' + id + '"]'); if (li) li.scrollIntoView({ block: 'center', behavior: suave() }); }
+        else if (el && getComputedStyle(el).position !== 'fixed') {
+            const r = el.getBoundingClientRect(), tope = innerWidth <= 640 ? 70 : 110;
+            if (r.top < tope - 20 || r.top > innerHeight * (innerWidth <= 640 ? 0.2 : 0.6)) scrollBy({ top: r.top - tope, behavior: suave() });
+        }
+        pedirDev();
+    }
+    capaDev.addEventListener('click', ev => { const m = ev.target.closest('.nt-m'); if (m) irADev(m.dataset.dv, true); });
+    function abrirDev() { if (abierta) cerrarPanel(); pintarDev(); devPanel.hidden = false; capa.hidden = true; capaDev.hidden = false; devTab.hidden = true; tab.hidden = true; pedirDev(); devTab.setAttribute('aria-expanded', 'true'); document.body.classList.add('nt-panel-abierto'); devPanel.querySelector('.nt-x').focus(); }
+    cerrarDevFn = () => { if (!devPanel.hidden) { devPanel.hidden = true; capaDev.hidden = true; capa.hidden = !activa; if (activa) pedir(); devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); } };
+    function cerrarDev() { devPanel.hidden = true; capaDev.hidden = true; capa.hidden = !activa; if (activa) pedir(); devTab.hidden = false; tab.hidden = false; devTab.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nt-panel-abierto'); devTab.focus(); }
     window.__devTab = devTab;
     devTab.addEventListener('click', abrirDev);
     devPanel.addEventListener('click', ev => {
         if (ev.target.closest('.nt-x')) { cerrarDev(); return; }
+        const li = ev.target.closest('[data-dv]'); if (li && !ev.target.closest('button')) { irADev(li.dataset.dv, false); return; }
         const f = ev.target.closest('[data-dev]'); if (f) { devFiltro = f.dataset.dev; pintarDev(); const b = devPanel.querySelector('[data-dev="' + devFiltro + '"]'); if (b) b.focus(); }
     });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !devPanel.hidden) cerrarDev(); });
