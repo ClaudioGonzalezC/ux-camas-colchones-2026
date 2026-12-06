@@ -655,25 +655,25 @@
     function colocarDev() {
         devPend = false;
         if (devPanel.hidden) return;
-        marcasDev.forEach((m, i) => {
-            const el = destinoDev(i); if (!el) { m.hidden = true; return; }
-            const r = el.getBoundingClientRect(), y = r.top - 11;
-            const movil = innerWidth <= 640, libre = movil ? innerWidth : innerWidth - Math.min(400, innerWidth) - 8;   // el panel tapa la derecha (escritorio) o la parte baja (móvil)
-            if (y < -30 || y > (movil ? innerHeight * 0.24 - 30 : innerHeight - 10)) { m.hidden = true; return; }
-            m.hidden = false;
-            // varias marcas sobre la misma zona: se escalonan hacia la izquierda
-            const x = Math.min(Math.max(r.right - 30, 4), libre - m.offsetWidth - 6);
-            m.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
-        });
-        // evita que dos marcas queden una sobre otra
+        const movil = innerWidth <= 640, libre = movil ? innerWidth : innerWidth - Math.min(400, innerWidth) - 8;   // el panel tapa la derecha (escritorio) o la parte baja (móvil)
         const usadas = [];
-        marcasDev.forEach(m => { if (m.hidden) return; const t = m.style.transform.match(/(-?\d+)px,(-?\d+)px/); if (!t) return; let x = +t[1], y = +t[2];
-            while (usadas.some(u => Math.abs(u[0] - x) < m.offsetWidth + 4 && Math.abs(u[1] - y) < 28)) x -= m.offsetWidth + 6;
-            x = Math.max(x, 4); usadas.push([x, y]); m.style.transform = 'translate(' + x + 'px,' + y + 'px)'; });
+        // se calcula para todas, vean o no, para que el escalonado no cambie al desplazarse
+        const pos = marcasDev.map((m, i) => {
+            const el = destinoDev(i); if (!el) return null;
+            const r = el.getBoundingClientRect(), w = m.offsetWidth || 40;
+            let x = Math.min(Math.max(r.right - 30, 4), libre - w - 6); const y = r.top - 11;
+            while (usadas.some(u => Math.abs(u[0] - x) < w + 4 && Math.abs(u[1] - y) < 28) && x > 4) x -= w + 6;
+            x = Math.max(x, 4); usadas.push([x, y]); return [x, y];
+        });
+        marcasDev.forEach((m, i) => {
+            const p = pos[i];
+            if (!p || p[1] < -30 || p[1] > (movil ? innerHeight * 0.24 - 30 : innerHeight - 10)) { m.hidden = true; return; }
+            m.hidden = false; m.style.transform = 'translate(' + Math.round(p[0]) + 'px,' + Math.round(p[1]) + 'px)';
+        });
     }
     const pedirDev = () => { if (devPend || devPanel.hidden) return; devPend = true; requestAnimationFrame(colocarDev); setTimeout(() => { if (devPend) colocarDev(); }, 120); };
     addEventListener('scroll', pedirDev, { passive: true }); addEventListener('resize', pedirDev);
-    new MutationObserver(pedirDev).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    new MutationObserver(muts => { if (muts.some(m => !capaDev.contains(m.target) && !devPanel.contains(m.target))) pedirDev(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
     function resaltarDev(id) {
         marcasDev.forEach(m => m.classList.toggle('nt-activa', m.dataset.dv === id));
         devPanel.querySelectorAll('[data-dv]').forEach(li => li.classList.toggle('nt-dev-sel', li.dataset.dv === id));
