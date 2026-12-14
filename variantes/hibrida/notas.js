@@ -102,7 +102,7 @@
               solidez: 'Alta',
               medir: 'Clics en cada ayuda.',
               fuente: 'GA4, clics de la Guía (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G8', decision: 'D1', refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
+            { id: 'G8', decision: 'D1', sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
               propone: 'Dos pestañas fijas, Guía y Modelos, en las tres páginas. Las dos llevan la búsqueda actual.',
               datos: 'Como mínimo, el 5,6 % de las sesiones de la Guía pasa a Líneas (6,8 % en móvil y 4,3 % en escritorio). Como página de entrada, la Guía convierte más que Líneas: entre 1,6 % y 2,1 %, contra entre 0,07 % y 0,94 %.',
               porque: 'La Guía es la mejor puerta de entrada, pero hoy pocas personas pasan de ella a ver los modelos. Un acceso visible y permanente a Modelos hace explícito ese paso.',
@@ -134,7 +134,16 @@
               refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Clics en "Despacho a domicilio" y "Cambios y devoluciones" de los servicios y en "Ver condiciones" de la vista rápida.',
-              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' }
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' },
+            { id: 'G12', decision: 'D3', ejemplo: ['referencia-menu.webp', 'Saatva (saatva.com)', 'En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses".'],
+              refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] },
+              sel: ['.v-top-img'], pos: 'menu', tipo: 'sindato', titulo: 'Menú desplegable con recomendador y comparador',
+              propone: 'Al pasar el cursor por "Camas y Colchones", un desplegable ofrece el recomendador, el comparador y accesos por tipo y tamaño. Hoy ese menú lleva directo a la Guía y no despliega opciones.',
+              datos: SIN_DATO,
+              porque: 'No hay una medición del menú actual: el dataset de GA4 no tiene los clics del home. La razón viene de investigación externa: la mayoría de los sitios de referencia pone accesos directos al comparador o al recomendador en el menú, y Baymard recomienda repetir el contenido de los recomendadores en la navegación principal, no solo en la portada.',
+              limite: 'Son prácticas de otros sitios, no un dato de Rosen. Que quien entra por el menú prefiera el recomendador o el comparador antes que ir al listado no está medido.',
+              solidez: '—',
+              medir: 'Clics en "Recomendador" y "Comparador" desde el menú, y sesiones que llegan a la Guía desde el menú.' }
         ],
         lineas: [
             { id: 'M1', sel: ['#hyRes'], tipo: 'datos', pos: 'texto', titulo: 'Modelos también es página de entrada',
@@ -375,6 +384,9 @@
                 const rg = document.createRange(); rg.selectNodeContents(el); const t = rg.getBoundingClientRect();
                 if (t.width) r = t;
                 x = r.right + 8; y = r.top + Math.min(r.height, 28) / 2 - 12;
+            } else if (n.pos === 'menu') {
+                // la cabecera es una imagen: la marca va justo encima de "Camas y Colchones" en la barra del menú (30 % del ancho, 84 % del alto)
+                x = r.left + r.width * 0.3; y = r.top + r.height * 0.84 - 38;
             } else {
                 x = n.pos === 'izq' ? r.left - 8 : r.right - 30;
                 if (n.pos === 'arriba') y = r.top - 26;   // enlaces cortos (miga, pestaña): la marca no tapa el texto
