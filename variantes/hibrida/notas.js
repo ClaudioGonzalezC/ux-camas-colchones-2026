@@ -580,6 +580,35 @@
               '<b>Atajo desde la Guía</b>Cada modelo de la vista previa abre una vista rápida con "Agregar al carro" y "Ver la ficha completa": Guía → Carrito.',
               '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] }
     ];
+    // Cierre: lámina final de la visita, solo en la última página (la ficha), después de todas las notas
+    const CIERRE = [
+        { t: 'Cómo se construye', c: 'Quién hace cada parte, en 29 elementos',
+          x: 'La propuesta se reparte entre cuatro equipos. Lo que más depende de otros es el backend: 12 de los 29 elementos son de Infracommerce.',
+          cifras: [
+              ['Infracommerce · backend', '12 de 29', 'Costo y fecha de despacho por comuna, atributos que faltan, valoración real, orden por más valorados y mantener la búsqueda entre pantallas.'],
+              ['Tema Rosen · frontend', '10 de 29', 'Panel de búsqueda, tarjetas con precio por tamaño, comparador, zona de compra con barra fija, galería e índice de secciones.'],
+              ['Page Builder', '5 de 29', 'Servicios, despacho y devoluciones, ayudas, "La innovación del descanso" y garantía: bloques de contenido editables.'],
+              ['Administrador', '2 de 29', 'Orden y nombre de los filtros, e imágenes con medidas y fotos de ambiente por producto.']],
+          pie: 'Basado en la revisión de rosen.cl del 06-12-2026, sin acceso al administrador. Lo que dice "por confirmar" en la pestaña Desarrollo hay que validarlo con el equipo técnico.' },
+        { t: 'Cómo sabremos si funciona', c: 'Seis medidas y su punto de partida',
+          x: 'No prometemos un porcentaje de mejora: comparamos el antes y el después con las mismas herramientas.',
+          cifras: [
+              ['Problema 1 · Menos pasos', '5,6 %', 'de las sesiones de la Guía pasa hoy a Líneas, como mínimo. Veremos si sube el paso de la Guía a Modelos.'],
+              ['Problema 2 · Precio a la vista', 'Sin base', 'Hoy no se mide el uso de los precios por modelo. Mediremos el uso del orden y los filtros, y el paso de Modelos a una ficha.'],
+              ['Problema 3 · Cambiar de medida', '10,2 %', 'de las sesiones con ficha pasa hoy a otra ficha. Mediremos esos cambios dentro de la ficha y cuánto tardan.'],
+              ['Problema 4 · Destinos de "Ver más"', 'Sin datos', 'Hoy no se sabe cuánta gente usa esos botones. Revisaremos que todos los destinos sigan la misma estructura.'],
+              ['Problema 5 · Ayuda para elegir', '2,5 %', 'de las sesiones de la Guía usa hoy el recomendador. Mediremos cuántos abren el cuestionario y cuántos lo terminan.'],
+              ['Problema 6 · Velocidad de la ficha', '7,7–8,7 MB', 'pesa hoy la ficha, y tarda de 14 a 16 segundos en cargar. Mediremos peso y tiempo con la misma herramienta y dispositivo.']],
+          pie: 'El resultado final es la compra de quienes visitan la Guía (hoy 3,1 % en móvil y 9,5 % en escritorio): la miraremos antes y después. Las metas numéricas están por definir.' },
+        { t: 'Lo que necesitamos decidir', c: 'Cinco decisiones para esta reunión',
+          x: 'Sin estas definiciones no se puede pasar de la propuesta a la construcción.',
+          l: ['<b>Varias medidas en una sola ficha</b>Hoy cada medida es un producto distinto. Cambiarla dentro de la ficha exige productos configurables o un desarrollo a medida: hay que decidir si se hace y cómo, con Infracommerce.',
+              '<b>Quién completa los datos que faltan</b>Atributos de los modelos (adaptación, alturas, tecnología), costo y fecha de despacho por comuna, y valoración real en Magento. Hay que definir quién los carga y para cuándo.',
+              '<b>Quién etiqueta los eventos</b>Hoy la propuesta no tiene etiquetado. Sin él no se pueden medir los cambios de medida dentro de la ficha ni comparar con el sitio actual.',
+              '<b>Qué metas fijamos</b>Con qué cifra consideramos que funcionó, a partir de los puntos de partida de la lámina anterior.',
+              '<b>Dos apuestas sin respaldo</b>Más fotos y video en la ficha más lenta, y un carrusel de alternativas al final. Hay que acordar que se prueban y qué se hace si no se usan.'] },
+        { t: 'Fin', c: 'Gracias' }
+    ];
     let vis = { paso: 0, pasos: [], el: null };
     const visitaBoton = document.createElement('button');
     visitaBoton.type = 'button'; visitaBoton.className = 'nt-vbtn'; visitaBoton.textContent = 'Visita guiada';
@@ -618,7 +647,7 @@
     const NOMBRE_PAG = { lineas: 'Modelos', pdp: 'la ficha' };
     // Pasos de cada página: el real si ya se visitó (se guarda), si no una estimación por las notas con dato
     const nEstatico = p => { try { const g = +sessionStorage.getItem('ntN_' + p); if (g) return g; } catch (e) {}
-        return (p === 'guia' ? PRESENTACION.length : 0) + NOTAS[p].filter(n => VISITA[n.id] && n.id !== 'F9').length; };   // F9 no es un paso en pantalla
+        return (p === 'guia' ? PRESENTACION.length : 0) + (p === 'pdp' ? CIERRE.length : 0) + NOTAS[p].filter(n => VISITA[n.id] && n.id !== 'F9').length; };   // F9 no es un paso en pantalla
     function conteo() {   // paso global del primero de esta página y total; esta página cuenta con sus pasos reales
         const i = ORDEN.indexOf(pagina);
         const antes = ORDEN.slice(0, i).reduce((a, p) => a + nEstatico(p), 0);
@@ -650,7 +679,7 @@
             visitaCard.querySelector('#ntVc').textContent = x.slide.c; visitaCard.querySelector('#ntVx').textContent = x.slide.x || '';
             lista.innerHTML = (x.slide.l || []).map(i => '<li>' + i + '</li>').join(''); lista.hidden = !x.slide.l;
             const cf = visitaCard.querySelector('#ntVf'); cf.hidden = !x.slide.cifras;
-            cf.innerHTML = (x.slide.cifras || []).map(f => '<div><span>' + f[0] + '</span><strong>' + f[1] + '</strong><p>' + f[2] + '</p></div>').join('');
+            cf.classList.toggle('nt-v-f3', (x.slide.cifras || []).length > 4); cf.innerHTML = (x.slide.cifras || []).map(f => '<div><span>' + f[0] + '</span><strong>' + f[1] + '</strong><p>' + f[2] + '</p></div>').join('');
             visitaCard.querySelector('#ntVx').hidden = !x.slide.x;
             const pq = visitaCard.querySelector('#ntVq'); pq.hidden = !x.slide.problemas;
             pq.innerHTML = (x.slide.problemas || []).map((p, k) => '<li><strong>' + p[0] + '</strong><p>' + p[1] + '</p><div class="nt-v-pf"><small>' + p[2] + '</small>' +
@@ -675,7 +704,7 @@
         scrollTo({ top: Math.max(0, r.top + scrollY - innerHeight * (movil() ? .18 : .22)), behavior: suave() });
     }
     function iniciarVisita(desde) {
-        vis.pasos = (pagina === 'guia' ? PRESENTACION.map(slide => ({ slide })) : []).concat(pasosVisita());
+        vis.pasos = (pagina === 'guia' ? PRESENTACION.map(slide => ({ slide })) : []).concat(pasosVisita(), pagina === 'pdp' ? CIERRE.map(slide => ({ slide })) : []);
         vis.paso = Math.min(Math.max(0, desde || 0), vis.pasos.length - 1);
         try { sessionStorage.setItem('ntN_' + pagina, String(vis.pasos.length)); } catch (e) {}
         if (abierta) cerrarPanel();
@@ -693,7 +722,7 @@
     visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else if (sigPag()) irAPagina(sigPag(), 'inicio'); else terminarVisita(); });
     visitaCard.querySelector('#ntVm').addEventListener('click', () => { const p = vis.pasos[vis.paso]; if (!p || !p.n) return; const id = p.n.id; terminarVisita(); encender(false); abrirNota(id, true); });
     // Ejemplos reales de cada problema (capturas y grabaciones de rosen.cl), a pantalla completa
-    const EVID = '../../images/evidencia/';
+    const EVID = 'images/evidencia/';
     const ejemplo = document.createElement('div');
     ejemplo.className = 'nt-ej'; ejemplo.hidden = true; ejemplo.setAttribute('role', 'dialog'); ejemplo.setAttribute('aria-modal', 'true'); ejemplo.setAttribute('aria-label', 'Ejemplo');
     ejemplo.innerHTML = '<div class="nt-ej-cab"><span id="ntEn"></span><button type="button" class="nt-ej-x" aria-label="Cerrar el ejemplo">×</button></div>' +
