@@ -84,7 +84,7 @@
 <script src="variantes/hibrida/comun.js"></script>
 <script src="variantes/hibrida/selector.js"></script>
 <script>
-const carroUI = Shell.montar({ ruta: HY.RUTA, actual: 'guia', guiaConBusqueda: true, migas: [['Camas y Colchones']] });
+const carroUI = Shell.montar({ ruta: HY.RUTA, actual: 'guia', guiaConBusqueda: true, menu: true, migas: [['Camas y Colchones']] });
 
 
 // ---- Vista previa de resultados (carrusel) ----
@@ -515,6 +515,8 @@ function resultado() {
     dlg.scrollTo(0, 0);
 }
 $('fAyuda').addEventListener('click', () => { paso = 0; r = {}; verPaso(); dlg.showModal(); });
+// Desde el menú (Recomendador): ?ayuda=1 abre el recomendador al llegar
+if (new URLSearchParams(location.search).has('ayuda')) $('fAyuda').click();
 $('quizX').addEventListener('click', () => dlg.close());
 
 dibujar();

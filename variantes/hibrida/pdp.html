@@ -32,7 +32,7 @@ const main = document.getElementById('main');
 // Si la búsqueda era "Todos los tipos", se mantiene: ya incluye este producto.
 const busq0 = Cat.busquedaGuardada();
 if (item) Cat.guardarBusqueda({ tamano: item.tamano, tipo: busq0 && !busq0.tipo ? '' : item.tipo.url });
-const shell = Shell.montar({ ruta: HY.RUTA, actual: 'pdp', guiaConBusqueda: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'],
+const shell = Shell.montar({ ruta: HY.RUTA, actual: 'pdp', guiaConBusqueda: true, menu: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'],
     ['Modelos', Cat.listaGuardada(HY.RUTA, Cat.hrefLineas(HY.RUTA, { tamano, tipo: tipoUrl }))], [item ? item.nombreCompleto : 'Producto']] });
 
 if (!item) {

@@ -85,7 +85,7 @@ const ADAPTS = ['baja', 'media', 'alta'], VALS = [4.5, 4];
 const est = { tamano: Cat.TAMANOS.some(t => t.id === u.tamano) ? u.tamano : '2-plazas', tipo: u.tipo, firmeza: u.firmeza, linea: u.linea.filter(l => Cat.LINEAS.includes(l)), min: u.min, max: u.max,
     adapt: (q0.get('adapt') || '').split(',').filter(a => ADAPTS.includes(a)), val: VALS.includes(parseFloat(q0.get('val'))) ? parseFloat(q0.get('val')) : 0,
     orden: ['relevancia', 'menor', 'mayor', 'descuento', 'az'].includes(u.orden) ? u.orden : 'relevancia' };
-const carro = Shell.montar({ ruta: HY.RUTA, actual: 'lineas', guiaConBusqueda: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'], ['Modelos']] });
+const carro = Shell.montar({ ruta: HY.RUTA, actual: 'lineas', guiaConBusqueda: true, menu: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'], ['Modelos']] });
 const f = extra => { const o = Object.assign({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max, adapt: est.adapt, val: est.val }, extra || {});
     return Cat.filtrar(o).filter(i => (!o.adapt.length || o.adapt.includes(Cat.palabraAdapt(i.adaptacion))) && (!o.val || i.calificacion >= o.val)); };
 const nombreTam = () => Cat.TAMANOS.find(t => t.id === est.tamano).label;
@@ -265,6 +265,18 @@ $('cmp').addEventListener('click', ev => { if (ev.target === $('cmp')) $('cmp').
 Cat.recordarLista();
 montarAyuda();
 dibujar();
+// Desde el menú ("Comparador"): con 2 o más modelos elegidos abre la comparación; si no, muestra en cada card dónde marcarlos
+if (new URLSearchParams(location.search).has('comparar')) {
+    const q = new URLSearchParams(location.search); q.delete('comparar');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+    if (Cat.comparador.lista().length >= 2) $('bandejaVer').click();
+    else {
+        document.documentElement.classList.add('hy-comparando');
+        Shell.aviso('Marca "Comparar" en 2 o 3 modelos y presiona "Comparar" abajo.');
+        const g = $('grid'); if (g) scrollTo({ top: Math.max(0, g.getBoundingClientRect().top + scrollY - 120), behavior: 'smooth' });
+        document.addEventListener('comparador:cambio', function fin() { if (Cat.comparador.lista().length >= 2) { document.documentElement.classList.remove('hy-comparando'); document.removeEventListener('comparador:cambio', fin); } });
+    }
+}
 </script>
 <script src="variantes/hibrida/notas.js"></script>
 </body>

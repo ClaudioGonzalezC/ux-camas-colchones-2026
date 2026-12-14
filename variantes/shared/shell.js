@@ -17,8 +17,45 @@ const Shell = (() => {
             ''+
             '</div></nav></div>';
         document.body.insertBefore(top, document.body.firstChild);
+        // Menú desplegable de "Camas y Colchones" (diseño de la v1, ahora con enlaces): los tipos y tamaños del catálogo abren Modelos ya filtrado;
+        // lo que el prototipo no tiene (camas con muebles, nido, camarotes…) lleva a su categoría en rosen.cl
+        if (cfg.menu) {
+            const wrap = top.querySelector('.v-top-wrap'), img = top.querySelector('.v-top-img');
+            const RC = 'https://www.rosen.cl/camas-y-colchones/';
+            const hay = {}; Cat.items().forEach(i => { hay[i.tipoKey + '|' + i.tamano] = 1; });
+            const tam = k => Cat.TAMANOS.filter(t => hay[k + '|' + t.id]).map(t => [t.label, t.id]);   // solo tamaños con modelos
+            const mod = (tipo, tamano) => Cat.hrefLineas(ruta, { tamano: tamano || '2-plazas', tipo });
+            const col = (titulo, items, todo) => '<div class="v-md-col"><p class="v-md-t">' + titulo + '</p><ul>' +
+                items.map(i => '<li><a href="' + i[1] + '"' + (i[2] ? ' class="v-md-ext" aria-label="' + i[0] + ', en rosen.cl"' : '') + '>' + i[0] + '</a></li>').join('') +
+                '</ul><a class="v-md-todo" href="' + todo + '">Ver todo</a></div>';
+            const m = document.createElement('div'); m.className = 'v-menu-desp'; m.id = 'vMenuDesp';
+            m.setAttribute('role', 'region'); m.setAttribute('aria-label', 'Camas y Colchones');
+            m.innerHTML = '<div class="v-md-in"><div class="v-md-ayuda"><p>Encuentra el descanso perfecto según tus gustos</p>' +
+                '<a class="v-md-b v-md-b1" href="' + ruta + 'guia.html?ayuda=1">Recomendador</a>' +
+                '<a class="v-md-b v-md-b2" href="' + (u => u + (u.indexOf('?') < 0 ? '?' : '&') + 'comparar=1')(Cat.hrefModelos(ruta)) + '">Comparador</a>' +
+                '<a class="v-md-b v-md-b3" href="' + mod('') + '">Ver todo camas y colchones</a></div>' +
+                col('Camas', tam('camaEuropea').map(t => [t[0], mod('cama-europea', t[1])]), mod('cama-europea')) +
+                col('Colchones', tam('colchon').map(t => [t[0], mod('colchon', t[1])]), mod('colchon')) +
+                col('Tipos de cama', [['Camas Europeas', mod('cama-europea')], ['Box Spring', mod('box-spring')],
+                    ['Camas Nido o Divanes', RC + 'tipos-de-cama/camas-nido-y-divanes.html', 1], ['Camas Guarda Objetos', RC + 'tipos-de-cama/camas-guarda-objetos.html', 1],
+                    ['Sofás Cama y Futones', RC + 'tipos-de-cama/sofas-cama-y-futones.html', 1], ['Camas Ajustables Eléctricas', RC + 'tipos-de-cama/camas-adaptables-electricas.html', 1],
+                    ['Camarotes', RC + 'tipos-de-cama/camarotes.html', 1], ['Bases', RC + 'tipos-de-cama/bases.html', 1], ['Mascotas', RC + 'tipos-de-cama/mascotas.html', 1]], RC + 'tipos-de-cama.html') +
+                col('Camas con Muebles', [['1 Plaza', '1-plaza'], ['1,5 Plazas', '1-5-plazas'], ['Full', 'full'], ['2 Plazas', '2-plazas'], ['King', 'king'], ['Super King', 'super-king']]
+                    .map(t => [t[0], RC + 'camas-con-muebles/' + t[1] + '.html', 1]), RC + 'camas-con-muebles.html') + '</div>';
+            m.querySelectorAll('.v-md-col:nth-of-type(n+4) .v-md-todo, .v-md-col:last-child .v-md-todo').forEach(x => x.classList.add('v-md-ext'));
+            wrap.appendChild(m);
+            img.setAttribute('aria-controls', 'vMenuDesp'); img.setAttribute('aria-expanded', 'false');
+            let t;
+            const abrirM = () => { clearTimeout(t); m.classList.add('show'); img.setAttribute('aria-expanded', 'true'); };
+            const cerrarM = (ya) => { clearTimeout(t); const f = () => { m.classList.remove('show'); img.setAttribute('aria-expanded', 'false'); }; if (ya === true) f(); else t = setTimeout(f, 150); };
+            [img, m].forEach(el => { el.addEventListener('mouseenter', abrirM); el.addEventListener('mouseleave', cerrarM); });
+            wrap.addEventListener('focusin', e => { if (e.target === img || m.contains(e.target)) abrirM(); });
+            wrap.addEventListener('focusout', e => { if (!wrap.contains(e.relatedTarget)) cerrarM(true); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('show')) { const dentro = m.contains(document.activeElement); cerrarM(true); if (dentro) img.focus(); } });
+            m.addEventListener('click', e => { if (e.target.closest('a')) cerrarM(true); });
+        }
         // Los enlaces a la Guía y a Modelos llevan la búsqueda actual (se actualizan con Cat.guardarBusqueda)
-        if (cfg.guiaConBusqueda) top.querySelectorAll('a').forEach(a => {
+        if (cfg.guiaConBusqueda) top.querySelectorAll('a:not(.v-menu-desp a)').forEach(a => {
             const h = a.getAttribute('href') || '';
             if (/guia\.html(\?|$)/.test(h)) { a.dataset.guia = ruta; a.setAttribute('href', Cat.hrefGuia(ruta)); }
             else if (/lineas\.html(\?|$)/.test(h)) { a.dataset.modelos = ruta; a.setAttribute('href', Cat.hrefModelos(ruta)); }

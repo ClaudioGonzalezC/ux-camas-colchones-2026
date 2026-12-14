@@ -535,7 +535,40 @@
               '<b>Opiniones reales</b>739 comentarios que los clientes dejaron en los productos, recopilados por Verificado (febrero a septiembre de 2026). Se usan solo en cifras agregadas, sin los textos.',
               '<b>Investigación externa</b>Buenas prácticas de Baymard Institute y Nielsen Norman Group, y ejemplos de otros sitios del rubro.',
               '<b>Sin datos personales</b>No se consultaron datos de clientes.'],
-          pie: 'Los datos muestran el problema de hoy y la dirección del cambio. La propuesta nace de esos datos y plantea una hipótesis sobre cuál es la mejor opción para resolverlo. Continuar midiendo los resultados dirá si es así.' }
+          pie: 'Los datos muestran el problema de hoy y la dirección del cambio. La propuesta nace de esos datos y plantea una hipótesis sobre cuál es la mejor opción para resolverlo. Continuar midiendo los resultados dirá si es así.' },
+        { t: 'Qué pasa hoy', c: 'Seis problemas de navegación',
+          x: 'El 70,7 % de quienes visitan Líneas usa el móvil: por eso cada solución se piensa primero para el teléfono.',
+          problemas: [
+              ['El recorrido tiene un paso de más', '"Ver más" en Líneas no lleva al producto: abre un listado con todas las variantes del modelo, mezclando tipo y tamaño.', 'Recorrido verificado en rosen.cl',
+                { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14-12-2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
+              ['En Líneas no se ve el precio de cada modelo', 'Solo aparece el rango de la línea. Para saber cuánto cuesta un modelo hay que salir de la página.', '25,7 % de quienes ven Líneas vuelve a la Guía en 30 minutos',
+                { i: 'p2-precio.webp', c: 'Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.' }],
+              ['Cambiar de medida obliga a cambiar de ficha', 'Cada tamaño es un producto distinto, así que se compara saltando de ficha en ficha.', '74 % de los saltos entre fichas es el mismo modelo en otra medida',
+                { v: 'p3-medida.mp4', p: 'p3-ficha.webp', c: 'Grabado en rosen.cl el 14-12-2026. Cada medida de "Más opciones disponibles" carga otra ficha completa, con su propia dirección: 2 Plazas, luego King, luego 1 Plaza.' }],
+              ['Una misma grilla lleva a cuatro destinos', '"Ver más" lleva a páginas distintas según el modelo, cada una con su propio título y estructura.', 'Revisado en rosen.cl el 14-12-2026',
+                { i: 'p4-destinos.webp', c: 'rosen.cl, 14-12-2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno.' }],
+              ['La ayuda para elegir casi no se usa', 'El recomendador vive en otro sitio y no se puede medir qué pasa después.', '2,5 % de las sesiones de la Guía lo usa',
+                { i: 'p5-recomendador.webp', c: 'rosen.cl, 14-12-2026. La tarjeta "Recomendador" de la Guía abre, en otra pestaña, el sitio de un proveedor externo.' }],
+              ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 s en blanco y tardan entre 9 y 13 s en cargar por completo.', 'Medido el 14-12-2026; GTmetrix registró hasta 16 s en la ficha',
+                { i: 'p6-carga.webp', c: 'Carga sin caché en escritorio, dos veces por página, el 14-12-2026. Cada cuadro muestra lo que se veía en ese segundo. En la segunda carga, la ficha estuvo 7 s en blanco.' }]
+          ],
+          pie: 'Fuentes: revisión de rosen.cl y medición de carga (14-12-2026), GA4 (' + VENTANA + ') y GTmetrix (junio y julio de 2026).' },
+        { t: 'El recorrido propuesto', c: 'Un paso menos hasta el carrito',
+          x: 'Líneas y el listado intermedio se funden en Modelos, y lo que se elige en la Guía no se vuelve a preguntar.',
+          flujo: [
+              ['Hoy', ['Menú', 'Guía', 'Líneas', ['Listado', 'quita'], 'Ficha', 'Carrito']],
+              ['Propuesta', [['Menú', 'nuevo'], 'Guía', ['Modelos', 'nuevo'], 'Ficha', 'Carrito']]
+          ],
+          etapas: [
+              ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy "Camas y Colchones" lleva a la Guía y no despliega opciones.'],
+              ['Guía', 'Se elige tipo, tamaño, firmeza y medida, y debajo aparecen los modelos que calzan.', 'Hoy solo informa. Ahora lo elegido viaja a los pasos siguientes.'],
+              ['Modelos', 'Solo los modelos de esa combinación, cada uno con su precio, ordenables por precio o descuento.', 'Reemplaza a Líneas y al listado de 16 variantes mezcladas.'],
+              ['Ficha', 'Una ficha por modelo. La medida y el tipo se cambian dentro de ella.', 'Hoy cada medida es una ficha distinta.'],
+              ['Carrito', 'Se agrega desde la ficha o desde la barra fija de compra.', 'Sin cambios.']
+          ],
+          l: ['<b>Atajo desde el menú</b>Cada tipo y tamaño abre Modelos ya filtrado (por ejemplo, Colchones King): Menú → Modelos → Ficha → Carrito. "Recomendador" abre la ayuda de la Guía.',
+              '<b>Atajo desde la Guía</b>Cada modelo de la vista previa abre una vista rápida con "Agregar al carro" y "Ver la ficha completa": Guía → Carrito.',
+              '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] }
     ];
     let vis = { paso: 0, pasos: [], el: null };
     const visitaBoton = document.createElement('button');
@@ -543,7 +576,7 @@
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
-        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><ul class="nt-v-l" id="ntVl"></ul><p class="nt-v-pie" id="ntVp" hidden></p>' +
+        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><div class="nt-v-r" id="ntVr" hidden></div><ul class="nt-v-l" id="ntVl"></ul><div class="nt-v-f" id="ntVf" hidden></div><ol class="nt-v-p" id="ntVq" hidden></ol><p class="nt-v-pie" id="ntVp" hidden></p>' +
         '<div class="nt-v-nav"><button type="button" class="v-btn" id="ntVa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntVs">Siguiente</button></div>' +
         '<button type="button" class="nt-v-mas" id="ntVm">Ver el detalle en las notas</button>';
     const visitaFondo = document.createElement('div'); visitaFondo.className = 'nt-v-fondo'; visitaFondo.hidden = true;
@@ -565,11 +598,21 @@
             visitaCard.querySelector('#ntVt').textContent = x.slide.t;
             visitaCard.querySelector('#ntVc').textContent = x.slide.c; visitaCard.querySelector('#ntVx').textContent = x.slide.x || '';
             lista.innerHTML = (x.slide.l || []).map(i => '<li>' + i + '</li>').join(''); lista.hidden = !x.slide.l;
+            const cf = visitaCard.querySelector('#ntVf'); cf.hidden = !x.slide.cifras;
+            cf.innerHTML = (x.slide.cifras || []).map(f => '<div><span>' + f[0] + '</span><strong>' + f[1] + '</strong><p>' + f[2] + '</p></div>').join('');
+            visitaCard.querySelector('#ntVx').hidden = !x.slide.x;
+            const pq = visitaCard.querySelector('#ntVq'); pq.hidden = !x.slide.problemas;
+            pq.innerHTML = (x.slide.problemas || []).map((p, k) => '<li><strong>' + p[0] + '</strong><p>' + p[1] + '</p><div class="nt-v-pf"><small>' + p[2] + '</small>' +
+                (p[3] ? '<button type="button" class="nt-v-ej" data-ej="' + k + '">' + (p[3].v ? 'Ver grabación' : 'Ver captura') + '</button>' : '') + '</div></li>').join('');
+            const fr = visitaCard.querySelector('#ntVr'); fr.hidden = !x.slide.flujo;
+            fr.innerHTML = x.slide.flujo ? x.slide.flujo.map(f => '<div class="nt-v-rf"><span>' + f[0] + '</span><ol>' + f[1].map(p => Array.isArray(p)
+                ? '<li class="nt-v-r-' + p[1] + '">' + p[0] + (p[1] === 'quita' ? ' <em>se elimina</em>' : ' <em>nuevo</em>') + '</li>' : '<li>' + p + '</li>').join('') + '</ol></div>').join('') +
+                '<ol class="nt-v-re">' + x.slide.etapas.map(e => '<li><strong>' + e[0] + '</strong><p>' + e[1] + '</p><small>' + e[2] + '</small></li>').join('') + '</ol>' : '';
             const pie = visitaCard.querySelector('#ntVp'); pie.textContent = x.slide.pie || ''; pie.hidden = !x.slide.pie;
             scrollTo({ top: 0, behavior: suave() });
             return;
         }
-        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true;
+        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true; visitaCard.querySelector('#ntVf').hidden = true; visitaCard.querySelector('#ntVq').hidden = true; visitaCard.querySelector('#ntVr').hidden = true; visitaCard.querySelector('#ntVx').hidden = false;
         vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
         const [cifra, texto] = VISITA[x.n.id];
         visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
@@ -588,6 +631,7 @@
         pintarPaso(); visitaCard.querySelector('#ntVs').focus();
     }
     function terminarVisita() {
+        if (!ejemplo.hidden) cerrarEj();
         visitaCard.hidden = true; visitaFondo.hidden = true; visitaBoton.hidden = false; document.body.classList.remove('nt-en-visita');
         document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco')); vis.el = null; visitaBoton.focus();
     }
@@ -596,7 +640,38 @@
     visitaCard.querySelector('#ntVa').addEventListener('click', () => { if (vis.paso > 0) { vis.paso--; pintarPaso(); } });
     visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else terminarVisita(); });
     visitaCard.querySelector('#ntVm').addEventListener('click', () => { const p = vis.pasos[vis.paso]; if (!p || !p.n) return; const id = p.n.id; terminarVisita(); encender(false); abrirNota(id, true); });
-    document.addEventListener('keydown', ev => { if (visitaCard.hidden) return; if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
+    // Ejemplos reales de cada problema (capturas y grabaciones de rosen.cl), a pantalla completa
+    const EVID = '../../images/evidencia/';
+    const ejemplo = document.createElement('div');
+    ejemplo.className = 'nt-ej'; ejemplo.hidden = true; ejemplo.setAttribute('role', 'dialog'); ejemplo.setAttribute('aria-modal', 'true'); ejemplo.setAttribute('aria-label', 'Ejemplo');
+    ejemplo.innerHTML = '<div class="nt-ej-cab"><span id="ntEn"></span><button type="button" class="nt-ej-x" aria-label="Cerrar el ejemplo">×</button></div>' +
+        '<div class="nt-ej-m" id="ntEm"></div><p class="nt-ej-c" id="ntEc"></p>' +
+        '<div class="nt-ej-nav"><button type="button" class="v-btn" id="ntEa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntEs">Siguiente</button></div>';
+    let ejN = -1;
+    function listaEj() { const x = vis.pasos[vis.paso]; return (x && x.slide && x.slide.problemas) || []; }
+    function verEj(k) {
+        const l = listaEj(); if (!l[k] || !l[k][3]) return; ejN = k; const e = l[k][3];
+        ejemplo.querySelector('#ntEn').textContent = 'Problema ' + (k + 1) + ' de ' + l.length + ' · ' + l[k][0];
+        ejemplo.querySelector('#ntEm').innerHTML = e.v
+            ? '<video src="' + EVID + e.v + '" poster="' + EVID + e.p + '" autoplay muted loop playsinline controls></video>'
+            : '<img src="' + EVID + e.i + '" alt="' + l[k][0] + '">';
+        ejemplo.querySelector('#ntEc').textContent = e.c;
+        ejemplo.querySelector('#ntEa').disabled = k === 0; ejemplo.querySelector('#ntEs').textContent = k === l.length - 1 ? 'Volver' : 'Siguiente';
+        ejemplo.hidden = false; ejemplo.querySelector('#ntEs').focus();
+    }
+    function cerrarEj() {
+        ejemplo.hidden = true; ejemplo.querySelector('#ntEm').innerHTML = '';
+        const b = visitaCard.querySelector('.nt-v-ej[data-ej="' + ejN + '"]'); ejN = -1; if (b) b.focus();
+    }
+    visitaCard.querySelector('#ntVq').addEventListener('click', ev => { const b = ev.target.closest('.nt-v-ej'); if (b) verEj(+b.dataset.ej); });
+    ejemplo.querySelector('.nt-ej-x').addEventListener('click', cerrarEj);
+    ejemplo.querySelector('#ntEa').addEventListener('click', () => verEj(ejN - 1));
+    ejemplo.querySelector('#ntEs').addEventListener('click', () => { if (ejN < listaEj().length - 1) verEj(ejN + 1); else cerrarEj(); });
+    ejemplo.addEventListener('click', ev => { if (ev.target === ejemplo) cerrarEj(); });
+    document.body.appendChild(ejemplo);
+    document.addEventListener('keydown', ev => { if (visitaCard.hidden) return;
+        if (!ejemplo.hidden) { if (ev.key === 'Escape') cerrarEj(); else if (ev.key === 'ArrowRight') ejemplo.querySelector('#ntEs').click(); else if (ev.key === 'ArrowLeft' && ejN > 0) verEj(ejN - 1); return; }
+        if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
     document.body.appendChild(visitaFondo); document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
 
     // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
