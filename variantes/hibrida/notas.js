@@ -543,11 +543,11 @@
                 { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14-12-2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
               ['En Líneas no se ve el precio "desde" de cada modelo', 'Solo aparece el rango de la línea, referencial para cama de 2 plazas. Para saber cuánto cuesta un modelo hay que salir de la página.', 'Observado en rosen.cl. Buena práctica según Baymard Institute; su efecto en ventas no está medido',
                 { i: 'p2-precio.webp', c: 'Hoy: Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.',
-                  sol: { i: 'p2-propuesta.webp', l: [
-                      '<b>Precio en cada modelo</b>El del tamaño y tipo elegidos, con el normal tachado si tiene descuento. Si varía según la base, dice "Desde".',
-                      '<b>Cuántos hay y desde qué precio</b>"29 modelos · desde $129.990", y el más barato marcado como "El más económico".',
-                      '<b>Ordenar y acotar</b>Menor o mayor precio, mayor descuento y presupuesto máximo. El filtro de líneas dice desde cuánto parte cada una.',
-                      '<b>Comparar</b>"También como" muestra el precio del modelo en otro tipo, y el comparador pone 2 o 3 modelos lado a lado.'] } }],
+                  l: [
+                      '<b>Sin precio por modelo</b>Las tarjetas muestran nombre, descripción, firmeza y adaptación, pero no cuánto cuesta el modelo.',
+                      '<b>Un solo rango por línea</b>"Desde $499.990 - Hasta $849.990", referencial para cama de 2 plazas, aunque se busque otro tamaño o tipo.',
+                      '<b>Sin orden ni filtro por precio</b>No se pueden ordenar los modelos por precio ni dejar fuera los que se pasan del presupuesto.',
+                      '<b>Hay que salir para saberlo</b>El precio aparece recién al abrir "Ver más", en el listado del modelo o en su ficha.'] }],
               ['Cambiar de medida obliga a cambiar de ficha', 'Cada tamaño es un producto distinto, así que se compara saltando de ficha en ficha.', '74 % de los saltos entre fichas es el mismo modelo en otra medida',
                 { v: 'p3-medida.mp4', p: 'p3-ficha.webp', c: 'Grabado en rosen.cl el 14-12-2026. Cada medida de "Más opciones disponibles" carga otra ficha completa, con su propia dirección: 2 Plazas, luego King, luego 1 Plaza.' }],
               ['Una misma grilla lleva a cuatro destinos', '"Ver más" lleva a páginas distintas según el modelo, cada una con su propio título y estructura.', 'Revisado en rosen.cl el 14-12-2026',
@@ -664,7 +664,7 @@
             ? '<figure><figcaption>Hoy en rosen.cl</figcaption>' + med + '</figure><figure><figcaption>Propuesta: Modelos</figcaption><img src="' + EVID + e.sol.i + '" alt="Propuesta"></figure>'
             : med;
         ejemplo.classList.toggle('nt-ej-dos', !!e.sol);
-        const so = ejemplo.querySelector('#ntEl'); so.hidden = !e.sol; so.innerHTML = e.sol ? e.sol.l.map(x => '<li>' + x + '</li>').join('') : '';
+        const so = ejemplo.querySelector('#ntEl'); const pts = e.sol ? e.sol.l : e.l; so.hidden = !pts; so.innerHTML = pts ? pts.map(x => '<li>' + x + '</li>').join('') : '';
         ejemplo.querySelector('#ntEc').textContent = e.c;
         ejemplo.querySelector('#ntEa').disabled = k === 0; ejemplo.querySelector('#ntEs').textContent = k === l.length - 1 ? 'Volver' : 'Siguiente';
         ejemplo.hidden = false; ejemplo.querySelector('#ntEs').focus();
