@@ -153,6 +153,10 @@ body.nt-sin-pestanas .nt-tab { display: none !important; }
 
 /* Cifras de la presentación */
 .nt-v-f { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 980px; margin-top: 8px; } .nt-v-f[hidden] { display: none; }
+.nt-v-im { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; } .nt-v-im[hidden] { display: none; }
+.nt-v-im figure { margin: 0; background: rgba(255, 255, 255, .1); border-left: 4px solid #fff; } .nt-v-im img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top left; background: #fff; }
+.nt-v-im figcaption { padding: 10px 14px 12px; font-size: clamp(13px, 1.2vw, 16px); line-height: 1.4; color: rgba(255, 255, 255, .88); } .nt-v-im figcaption strong { display: block; margin-bottom: 2px; font-size: 1.1em; color: #fff; }
+@media (max-width: 900px) { .nt-v-im { grid-template-columns: 1fr 1fr; } }
 .nt-v-f3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 12px; } .nt-v-f3 > div { padding: 12px 18px 14px; } .nt-v-f3 strong { font-size: clamp(28px, 3.4vw, 44px); }
 .nt-v-f > div { padding: 14px 20px 16px; border-left: 4px solid #fff; background: rgba(255, 255, 255, .1); }
 .nt-v-f span { display: block; font: 700 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }

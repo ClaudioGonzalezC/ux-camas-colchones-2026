@@ -580,7 +580,14 @@
           ],
           l: ['<b>Atajo desde el menú</b>Cada tipo y tamaño abre Modelos ya filtrado (por ejemplo, Colchones King): Menú → Modelos → Ficha → Carrito. "Recomendador" abre la ayuda de la Guía.',
               '<b>Atajo desde la Guía</b>Cada modelo de la vista previa abre una vista rápida con "Agregar al carro" y "Ver la ficha completa": Guía → Carrito.',
-              '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] }
+              '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] },
+        { t: 'De dónde viene la idea', c: 'Cuatro sitios que ya lo resuelven',
+          x: 'Son ejemplos de cómo otros resuelven lo mismo. No son datos de Rosen ni prueban que funcione aquí.',
+          imgs: [['referencia-menu.webp', 'Saatva · Menú', 'El quiz y el comparador están en el menú de colchones, junto a "Shop all mattresses".'],
+                 ['referencia-opciones.webp', 'Casper · Guía', 'Iconos por tipo de colchón, con "Take the Quiz" y "Compare" al lado.'],
+                 ['referencia-recomendador.webp', 'Nectar · Recomendador', 'El cuestionario se abre en un panel lateral, sin salir de la página.'],
+                 ['referencia-medidas.webp', 'Koala · Modelos', 'El tamaño como opción arriba, y el precio y la valoración en cada tarjeta.']],
+          pie: 'Capturas del análisis v1, no vueltas a revisar. Cada una está también en la nota que corresponde, dentro de "Por qué".' }
     ];
     // Cierre: lámina final de la visita, solo en la última página (la ficha), después de todas las notas
     const CIERRE = [
@@ -636,7 +643,7 @@
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
-        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><div class="nt-v-r" id="ntVr" hidden></div><ul class="nt-v-l" id="ntVl"></ul><div class="nt-v-f" id="ntVf" hidden></div><ol class="nt-v-p" id="ntVq" hidden></ol><p class="nt-v-pie" id="ntVp" hidden></p>' +
+        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><div class="nt-v-r" id="ntVr" hidden></div><ul class="nt-v-l" id="ntVl"></ul><div class="nt-v-f" id="ntVf" hidden></div><div class="nt-v-im" id="ntVi" hidden></div><ol class="nt-v-p" id="ntVq" hidden></ol><p class="nt-v-pie" id="ntVp" hidden></p>' +
         '<div class="nt-v-nav"><button type="button" class="v-btn" id="ntVa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntVs">Siguiente</button></div>' +
         '<button type="button" class="nt-v-mas" id="ntVm">Ver el detalle en las notas</button>';
     const visitaFondo = document.createElement('div'); visitaFondo.className = 'nt-v-fondo'; visitaFondo.hidden = true;
@@ -690,11 +697,13 @@
             fr.innerHTML = x.slide.flujo ? x.slide.flujo.map(f => '<div class="nt-v-rf"><span>' + f[0] + '</span><ol>' + f[1].map(p => Array.isArray(p)
                 ? '<li class="nt-v-r-' + p[1] + '">' + p[0] + (p[1] === 'quita' ? ' <em>se elimina</em>' : ' <em>nuevo</em>') + '</li>' : '<li>' + p + '</li>').join('') + '</ol></div>').join('') +
                 '<ol class="nt-v-re">' + x.slide.etapas.map(e => '<li><strong>' + e[0] + '</strong><p>' + e[1] + '</p><small>' + e[2] + '</small></li>').join('') + '</ol>' : '';
+            const im = visitaCard.querySelector('#ntVi'); im.hidden = !x.slide.imgs;
+            im.innerHTML = (x.slide.imgs || []).map(f => '<figure><img src="images/' + f[0] + '" alt="Captura de ' + f[1] + ': ' + f[2] + '"><figcaption><strong>' + f[1] + '</strong>' + f[2] + '</figcaption></figure>').join('');
             const pie = visitaCard.querySelector('#ntVp'); pie.textContent = x.slide.pie || ''; pie.hidden = !x.slide.pie;
             scrollTo({ top: 0, behavior: suave() });
             return;
         }
-        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true; visitaCard.querySelector('#ntVf').hidden = true; visitaCard.querySelector('#ntVq').hidden = true; visitaCard.querySelector('#ntVr').hidden = true; visitaCard.querySelector('#ntVx').hidden = false;
+        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true; visitaCard.querySelector('#ntVf').hidden = true; visitaCard.querySelector('#ntVi').hidden = true; visitaCard.querySelector('#ntVq').hidden = true; visitaCard.querySelector('#ntVr').hidden = true; visitaCard.querySelector('#ntVx').hidden = false;
         vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
         const [cifra, texto] = VISITA[x.n.id];
         visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
