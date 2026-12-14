@@ -88,6 +88,7 @@
 .nt-decs-b button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 .nt-decs-p { margin: 8px 0 0; font-size: 13.5px; color: var(--sec); }
 .nt-refs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 4px; padding: 0; list-style: none; } .nt-refs a { color: var(--sec); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .nt-refs a:hover { color: var(--oferta); }
+.nt-ejemplo { margin: 4px 0 0; } .nt-ejemplo img { display: block; width: 100%; height: auto; border: 1px solid var(--borde); } .nt-ejemplo figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--t2); }
 .nt-refs-n { display: block; margin-top: 4px; font-size: 12.5px; color: var(--t2); }
 
 /* Visita guiada */

@@ -46,7 +46,7 @@
     // propone, datos, porque, limite (opcional), solidez, medir, fuente (opcional), pos ('izq' para la esquina izquierda)
     const NOTAS = {
         guia: [
-            { id: 'G1', decision: 'D2', refs: { n: 'Ejemplo de carrusel de categorías a la entrada.', l: ['saatva'] }, sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
+            { id: 'G1', decision: 'D2', ejemplo: ['referencia-opciones.webp', 'Casper (casper.com)', 'Franja de iconos por tipo de colchón, con "Take the Quiz" y "Compare" al final.'], refs: { n: 'Ejemplo de carrusel de categorías a la entrada.', l: ['saatva'] }, sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
               propone: 'El panel empieza preguntando qué tipo de producto se busca, con tarjetas a la vista en vez de una lista desplegable.',
               datos: 'En móvil, el elemento más clicado de la Guía actual es el carrusel de categorías: 13,49 % de los clics. Elegir el tipo es lo primero que hace la gente.',
               porque: 'Poner el tipo primero y a la vista repite lo que la gente ya hace en la Guía actual, sin esconderlo en un desplegable.',
@@ -86,7 +86,7 @@
               solidez: 'Media',
               medir: 'Uso de cada campo del panel y paso a Modelos desde "Ver los modelos".',
               fuente: 'Microsoft Clarity, clics de la Guía actual por dispositivo, ' + VENTANA + '.' },
-            { id: 'G6', decision: 'D3', anota: 'El recomendador y el filtro por tamaño resuelven la misma necesidad, encontrar la cama o el colchón correcto, para dos perfiles distintos. El recomendador guía a quien no tiene claridad y entrega modelos como punto de partida. El tamaño y Modelos son para quien ya sabe qué busca: elige y ve de inmediato las opciones con firmeza y precio, sin ir ficha por ficha.', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
+            { id: 'G6', decision: 'D3', ejemplo: ['referencia-recomendador.webp', 'Nectar (nectarsleep.com)', 'El cuestionario se abre en un panel lateral, sin salir de la página, y avisa que toma 2 minutos.'], anota: 'El recomendador y el filtro por tamaño resuelven la misma necesidad, encontrar la cama o el colchón correcto, para dos perfiles distintos. El recomendador guía a quien no tiene claridad y entrega modelos como punto de partida. El tamaño y Modelos son para quien ya sabe qué busca: elige y ve de inmediato las opciones con firmeza y precio, sin ir ficha por ficha.', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
               propone: 'Un cuestionario de seis preguntas que recomienda tres modelos.',
               datos: 'El recomendador de la Guía actual lo usa el 2,5 % de las sesiones (1.539 de 62.121; 1.757 clics).',
               porque: 'Los datos no respaldan darle protagonismo: hoy lo usa muy poca gente. Queda como apoyo secundario, junto a "Ver los modelos", por decisión de diseño.',
@@ -102,7 +102,7 @@
               solidez: 'Alta',
               medir: 'Clics en cada ayuda.',
               fuente: 'GA4, clics de la Guía (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G8', decision: 'D1', refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
+            { id: 'G8', decision: 'D1', ejemplo: ['referencia-menu.webp', 'Saatva (saatva.com)', 'En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses".'], refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
               propone: 'Dos pestañas fijas, Guía y Modelos, en las tres páginas. Las dos llevan la búsqueda actual.',
               datos: 'Como mínimo, el 5,6 % de las sesiones de la Guía pasa a Líneas (6,8 % en móvil y 4,3 % en escritorio). Como página de entrada, la Guía convierte más que Líneas: entre 1,6 % y 2,1 %, contra entre 0,07 % y 0,94 %.',
               porque: 'La Guía es la mejor puerta de entrada, pero hoy pocas personas pasan de ella a ver los modelos. Un acceso visible y permanente a Modelos hace explícito ese paso.',
@@ -145,7 +145,7 @@
               solidez: 'Alta',
               medir: 'Sesiones que entran por Modelos y cuántas llegan a una ficha.',
               fuente: 'GA4 y BigQuery, ' + VENTANA + '.' },
-            { id: 'M2', decision: 'C2', sel: ['#rail', '#abrirRail'], tipo: 'parcial', titulo: 'Precio por modelo, filtros y orden',
+            { id: 'M2', decision: 'C2', ejemplo: ['referencia-medidas.webp', 'Koala (au.koala.com)', 'Tamaños como opciones arriba, y tarjetas con el precio y la valoración de cada modelo.'], sel: ['#rail', '#abrirRail'], tipo: 'parcial', titulo: 'Precio por modelo, filtros y orden',
               refs: { n: 'Baymard: cada dato que muestra la tarjeta debería poder filtrarse (el 38 % de los sitios no lo cumple) y la valoración es uno de los 5 filtros esenciales. Los 4 orden esenciales son precio, valoración, más vendidos y más nuevos.', l: ['bFiltros', 'bOrden'] },
               propone: 'Cada tarjeta muestra el precio del modelo en el tamaño elegido. Hay filtros de tamaño, firmeza, adaptación, presupuesto, línea y valoración (4 o 4,5 o más), y orden por valoración, precio, descuento o nombre. Sobre los resultados, el costo de despacho y el plazo de cambios y devoluciones.',
               datos: 'La página de Líneas actual no muestra el precio de cada modelo.',
@@ -418,13 +418,15 @@
         const dec = n.decision && DECISIONES[n.decision] ? '<strong>' + n.decision + ' · ' + DECISIONES[n.decision].p + '</strong><br>' + DECISIONES[n.decision].r : '';
         const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' +
             '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30-11-2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
+        const ejemplo = n.ejemplo ? '<figure class="nt-ejemplo"><a href="images/' + n.ejemplo[0] + '" target="_blank" rel="noopener"><img src="images/' + n.ejemplo[0] + '" alt="Captura de ' + n.ejemplo[1] + ': ' + n.ejemplo[2] + '" loading="lazy"></a>' +
+            '<figcaption><strong>' + n.ejemplo[1] + '.</strong> ' + n.ejemplo[2] + ' Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.</figcaption></figure>' : '';
         cuerpo.innerHTML =
             '<button type="button" class="nt-volver" data-indice>← Todas las notas</button>' +
             '<p class="nt-tipo">' + chip(n) + TIPOS[n.tipo] + '</p>' +
             '<h3 class="nt-h">' + n.titulo + '</h3>' +
             '<dl class="nt-dl">' +
             fila('Qué propone', n.propone) + fila('Anotación del autor', n.anota) + fila('Decisión del usuario', dec) + fila('Lo que dicen los datos', n.datos) + fila('Por qué esta opción', n.porque) +
-            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Referencias externas', refs) +
+            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Cómo lo hace otro sitio', ejemplo) + fila('Referencias externas', refs) +
             '</dl>' +
             '<div class="nt-pasos">' + (ant ? '<button type="button" data-ir="' + ant.id + '">← ' + ant.id + '</button>' : '<span></span>') +
             (sig ? '<button type="button" data-ir="' + sig.id + '">' + sig.id + ' →</button>' : '') + '</div>';
