@@ -102,7 +102,7 @@
               solidez: 'Alta',
               medir: 'Clics en cada ayuda.',
               fuente: 'GA4, clics de la Guía (exportados a BigQuery), ' + VENTANA + '.' },
-            { id: 'G8', decision: 'D1', ejemplo: ['referencia-menu.webp', 'Saatva (saatva.com)', 'En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses".'], refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
+            { id: 'G8', decision: 'D1', refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] }, sel: ['.v-nav'], tipo: 'datos', titulo: 'Navegación "Guía | Modelos"',
               propone: 'Dos pestañas fijas, Guía y Modelos, en las tres páginas. Las dos llevan la búsqueda actual.',
               datos: 'Como mínimo, el 5,6 % de las sesiones de la Guía pasa a Líneas (6,8 % en móvil y 4,3 % en escritorio). Como página de entrada, la Guía convierte más que Líneas: entre 1,6 % y 2,1 %, contra entre 0,07 % y 0,94 %.',
               porque: 'La Guía es la mejor puerta de entrada, pero hoy pocas personas pasan de ella a ver los modelos. Un acceso visible y permanente a Modelos hace explícito ese paso.',
@@ -572,7 +572,7 @@
               ['Propuesta', [['Menú', 'nuevo'], 'Guía', ['Modelos', 'nuevo'], 'Ficha', 'Carrito']]
           ],
           etapas: [
-              ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy "Camas y Colchones" lleva a la Guía y no despliega opciones.'],
+              ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy "Camas y Colchones" lleva a la Guía y no despliega opciones.', { i: 'referencia-menu.webp', ref: true, c: 'Saatva (saatva.com). En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses". Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.' }],
               ['Guía', 'Se elige tipo, tamaño, firmeza y medida, y debajo aparecen los modelos que calzan.', 'Hoy solo informa. Ahora lo elegido viaja a los pasos siguientes.'],
               ['Modelos', 'Solo los modelos de esa combinación, cada uno con su precio, ordenables por precio o descuento.', 'Reemplaza a Líneas y al listado de 16 variantes mezcladas.'],
               ['Ficha', 'Una ficha por modelo. La medida y el tipo se cambian dentro de ella.', 'Hoy cada medida es una ficha distinta.'],
@@ -689,7 +689,7 @@
             const fr = visitaCard.querySelector('#ntVr'); fr.hidden = !x.slide.flujo;
             fr.innerHTML = x.slide.flujo ? x.slide.flujo.map(f => '<div class="nt-v-rf"><span>' + f[0] + '</span><ol>' + f[1].map(p => Array.isArray(p)
                 ? '<li class="nt-v-r-' + p[1] + '">' + p[0] + (p[1] === 'quita' ? ' <em>se elimina</em>' : ' <em>nuevo</em>') + '</li>' : '<li>' + p + '</li>').join('') + '</ol></div>').join('') +
-                '<ol class="nt-v-re">' + x.slide.etapas.map(e => '<li><strong>' + e[0] + '</strong><p>' + e[1] + '</p><small>' + e[2] + '</small></li>').join('') + '</ol>' : '';
+                '<ol class="nt-v-re">' + x.slide.etapas.map(e => '<li><strong>' + e[0] + '</strong><p>' + e[1] + '</p><small>' + e[2] + '</small>' + (e[3] ? '<button type="button" class="nt-v-ej nt-v-ej-e" data-ej="0">Ver ejemplo</button>' : '') + '</li>').join('') + '</ol>' : '';
             const pie = visitaCard.querySelector('#ntVp'); pie.textContent = x.slide.pie || ''; pie.hidden = !x.slide.pie;
             scrollTo({ top: 0, behavior: suave() });
             return;
@@ -731,13 +731,14 @@
         '<div class="nt-ej-m" id="ntEm"></div><p class="nt-ej-c" id="ntEc"></p><ul class="nt-ej-l" id="ntEl" hidden></ul>' +
         '<div class="nt-ej-nav"><button type="button" class="v-btn" id="ntEa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntEs">Siguiente</button></div>';
     let ejN = -1;
-    function listaEj() { const x = vis.pasos[vis.paso]; return (x && x.slide && x.slide.problemas) || []; }
+    function listaEj() { const x = vis.pasos[vis.paso]; return (x && x.slide && (x.slide.problemas || (x.slide.etapas || []).filter(e => e[3]))) || []; }
     function verEj(k) {
         const l = listaEj(); if (!l[k] || !l[k][3]) return; ejN = k; const e = l[k][3];
-        ejemplo.querySelector('#ntEn').textContent = 'Problema ' + (k + 1) + ' de ' + l.length + ' · ' + l[k][0];
+        const esProb = !!vis.pasos[vis.paso].slide.problemas, base = e.ref ? 'images/' : EVID;
+        ejemplo.querySelector('#ntEn').textContent = esProb ? 'Problema ' + (k + 1) + ' de ' + l.length + ' · ' + l[k][0] : 'Ejemplo de otro sitio · Etapa ' + l[k][0];
         const med = e.v
-            ? '<video src="' + EVID + e.v + '" poster="' + EVID + e.p + '" autoplay muted loop playsinline controls></video>'
-            : '<img src="' + EVID + e.i + '" alt="' + l[k][0] + '">';
+            ? '<video src="' + base + e.v + '" poster="' + base + e.p + '" autoplay muted loop playsinline controls></video>'
+            : '<img src="' + base + e.i + '" alt="' + l[k][0] + '">';
         ejemplo.querySelector('#ntEm').innerHTML = e.sol
             ? '<figure><figcaption>Hoy en rosen.cl</figcaption>' + med + '</figure><figure><figcaption>Propuesta: Modelos</figcaption><img src="' + EVID + e.sol.i + '" alt="Propuesta"></figure>'
             : med;
@@ -752,6 +753,7 @@
         const b = visitaCard.querySelector('.nt-v-ej[data-ej="' + ejN + '"]'); ejN = -1; if (b) b.focus();
     }
     visitaCard.querySelector('#ntVq').addEventListener('click', ev => { const b = ev.target.closest('.nt-v-ej'); if (b) verEj(+b.dataset.ej); });
+    visitaCard.querySelector('#ntVr').addEventListener('click', ev => { const b = ev.target.closest('.nt-v-ej'); if (b) verEj(+b.dataset.ej); });
     ejemplo.querySelector('.nt-ej-x').addEventListener('click', cerrarEj);
     ejemplo.querySelector('#ntEa').addEventListener('click', () => verEj(ejN - 1));
     ejemplo.querySelector('#ntEs').addEventListener('click', () => { if (ejN < listaEj().length - 1) verEj(ejN + 1); else cerrarEj(); });

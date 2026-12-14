@@ -223,3 +223,5 @@ body.nt-sin-pestanas .nt-tab { display: none !important; }
 .nt-ej-l b { display: block; margin-bottom: 2px; font-size: 14px; color: #fff; }
 @media (max-width: 900px) { .nt-ej-dos .nt-ej-m { flex-direction: column; } .nt-ej-l { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .nt-ej-l { grid-template-columns: 1fr; } }
+
+.nt-v-ej-e { align-self: flex-start; margin-top: 8px; }
