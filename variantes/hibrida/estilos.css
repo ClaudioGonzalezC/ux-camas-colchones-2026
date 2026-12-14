@@ -50,7 +50,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 
 /* El carro usa la bolsa que ya dibuja el encabezado: un botón invisible encima, con el contador */
 .v-top-wrap { position: relative; }
-.v-menu-desp { position: absolute; top: 100%; left: 0; width: 100%; z-index: 80; background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 28px 40px -30px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.v-menu-desp { position: absolute; top: 100%; left: 0; width: 100%; z-index: 400; background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 28px 40px -30px rgba(0, 0, 0, .5); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .v-menu-desp.show { opacity: 1; visibility: visible; }
 .v-md-in { max-width: 1200px; margin: 0 auto; padding: 26px 32px 30px; display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 24px; }
 .v-md-ayuda p { margin: 0 0 14px; font-size: 13px; font-weight: 700; line-height: 1.35; max-width: 200px; }

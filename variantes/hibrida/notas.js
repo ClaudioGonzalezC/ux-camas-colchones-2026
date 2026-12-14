@@ -539,22 +539,22 @@
         { t: 'Qué pasa hoy', c: 'Seis problemas de navegación',
           x: 'El 70,7 % de quienes visitan Líneas usa el móvil: por eso cada solución se piensa primero para el teléfono.',
           problemas: [
-              ['El recorrido tiene un paso de más', '"Ver más" en Líneas no lleva al producto: abre un listado con todas las variantes del modelo, mezclando tipo y tamaño.', 'Recorrido verificado en rosen.cl',
+              ['El recorrido tiene un paso de más', 'Para llegar al carrito hay que pasar por seis pasos y cargar cuatro páginas: Menú, Guía, Líneas, un listado intermedio, la ficha y el carrito. El listado sobra: aparece porque "Ver más" no lleva directo al modelo.', 'Lo comprobamos recorriendo rosen.cl el 14-12-2026.',
                 { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14-12-2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
-              ['En Líneas no se ve el precio "desde" de cada modelo', 'Solo aparece el rango de la línea, referencial para cama de 2 plazas. Para saber cuánto cuesta un modelo hay que salir de la página.', 'Observado en rosen.cl. Buena práctica según Baymard Institute; su efecto en ventas no está medido',
+              ['En Líneas no se ve el precio "desde" de cada modelo', 'Líneas muestra solo el rango de precios de la línea, no el de cada modelo. Para saber cuánto cuesta uno, hay que salir de la página.', 'Lo vimos en rosen.cl. Es buena práctica según Baymard Institute; su efecto en ventas no está medido.',
                 { i: 'p2-precio.webp', c: 'Hoy: Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.',
                   l: [
                       '<b>Sin precio por modelo</b>Las tarjetas muestran nombre, descripción, firmeza y adaptación, pero no cuánto cuesta el modelo.',
                       '<b>Un solo rango por línea</b>"Desde $499.990 - Hasta $849.990", referencial para cama de 2 plazas, aunque se busque otro tamaño o tipo.',
                       '<b>Sin orden ni filtro por precio</b>No se pueden ordenar los modelos por precio ni dejar fuera los que se pasan del presupuesto.',
                       '<b>Hay que salir para saberlo</b>El precio aparece recién al abrir "Ver más", en el listado del modelo o en su ficha.'] }],
-              ['Cambiar de medida obliga a cambiar de ficha', 'Cada tamaño es un producto distinto, así que se compara saltando de ficha en ficha.', '74 % de los saltos entre fichas es el mismo modelo en otra medida',
-                { v: 'p3-medida.mp4', p: 'p3-ficha.webp', c: 'Grabado en rosen.cl el 14-12-2026. Cada medida de "Más opciones disponibles" carga otra ficha completa, con su propia dirección: 2 Plazas, luego King, luego 1 Plaza.' }],
-              ['Una misma grilla lleva a cuatro destinos', '"Ver más" lleva a páginas distintas según el modelo, cada una con su propio título y estructura.', 'Revisado en rosen.cl el 14-12-2026',
+              ['Cambiar de medida obliga a cambiar de ficha', 'Cada medida es una página distinta: para ver otra, se vuelve a cargar la ficha completa en vez de cambiar solo la medida y el precio.', 'Cada cambio tardó unos 3,5 s (14-12-2026). En camas y colchones, 3 de cada 4 saltos entre fichas son otra medida (74 %).',
+                { v: 'p3-cambio-medida.mp4', p: 'p3-ficha-url.webp', c: 'Grabado en rosen.cl el 14-12-2026. Arriba se ve la dirección de la página y cuánto tarda cada cambio: 2 Plazas → King, 3,7 s; King → 1 Plaza, 3,5 s. Ya con parte de los archivos guardados en el navegador: la primera carga pesó 9,5 MB y cada cambio volvió a pedir cerca de 480 archivos.' }],
+              ['Una misma grilla lleva a cuatro destinos', 'Todos los "Ver más" de Líneas se ven iguales, pero llevan a páginas distintas: a veces el listado del modelo, a veces una línea o la categoría completa.', 'Lo comprobamos con cuatro modelos en rosen.cl el 14-12-2026.',
                 { i: 'p4-destinos.webp', c: 'rosen.cl, 14-12-2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno.' }],
-              ['La ayuda para elegir casi no se usa', 'El recomendador vive en otro sitio y no se puede medir qué pasa después.', '2,5 % de las sesiones de la Guía lo usa',
+              ['La ayuda para elegir casi no se usa', 'El recomendador está en un sitio externo que se abre en otra pestaña, así que no podemos saber qué pasa después de usarlo.', 'Solo el 2,5 % de las sesiones de la Guía lo usa.',
                 { i: 'p5-recomendador.webp', c: 'rosen.cl, 14-12-2026. La tarjeta "Recomendador" de la Guía abre, en otra pestaña, el sitio de un proveedor externo.' }],
-              ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 s en blanco y tardan entre 9 y 13 s en cargar por completo.', 'Medido el 14-12-2026; GTmetrix registró hasta 16 s en la ficha',
+              ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 segundos en blanco y tardan entre 9 y 13 segundos en cargar por completo.', 'Medido el 14-12-2026; GTmetrix registró hasta 16 s en la ficha.',
                 { i: 'p6-carga.webp', c: 'Carga sin caché en escritorio, dos veces por página, el 14-12-2026. Cada cuadro muestra lo que se veía en ese segundo. En la segunda carga, la ficha estuvo 7 s en blanco.' }]
           ],
           pie: 'Fuentes: revisión de rosen.cl y medición de carga (14-12-2026), GA4 (' + VENTANA + ') y GTmetrix (junio y julio de 2026).' },
@@ -577,7 +577,26 @@
     ];
     let vis = { paso: 0, pasos: [], el: null };
     const visitaBoton = document.createElement('button');
-    visitaBoton.type = 'button'; visitaBoton.className = 'nt-vbtn' + (pagina === 'pdp' ? ' nt-vbtn-pdp' : ''); visitaBoton.textContent = 'Visita guiada';
+    visitaBoton.type = 'button'; visitaBoton.className = 'nt-vbtn'; visitaBoton.textContent = 'Visita guiada';
+    // Ojo: muestra u oculta las pestañas "Notas" y "Desarrollo" (se recuerda entre páginas)
+    const CLAVE_PEST = 'ntPestanas';
+    const pestOcultas = () => { try { return localStorage.getItem(CLAVE_PEST) === '0'; } catch (e) { return false; } };
+    const ojo = document.createElement('button');
+    ojo.type = 'button'; ojo.className = 'nt-ojo';
+    const OJO_ABIERTO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const OJO_TACHADO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19C5.6 19 2 12 2 12a18.1 18.1 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 5c6.4 0 10 7 10 7a18.2 18.2 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M1 1l22 22"/></svg>';
+    function pintarOjo() {
+        const ocultas = pestOcultas();
+        document.body.classList.toggle('nt-sin-pestanas', ocultas);
+        ojo.innerHTML = ocultas ? OJO_TACHADO : OJO_ABIERTO;
+        ojo.setAttribute('aria-pressed', String(!ocultas));
+        ojo.setAttribute('aria-label', ocultas ? 'Mostrar las pestañas Notas y Desarrollo' : 'Ocultar las pestañas Notas y Desarrollo');
+        ojo.title = ocultas ? 'Mostrar las pestañas Notas y Desarrollo' : 'Ocultar las pestañas Notas y Desarrollo';
+    }
+    ojo.addEventListener('click', () => { try { localStorage.setItem(CLAVE_PEST, pestOcultas() ? '1' : '0'); } catch (e) {} pintarOjo(); });
+    const visitaGrupo = document.createElement('div');
+    visitaGrupo.className = 'nt-vgrupo' + (pagina === 'pdp' ? ' nt-vgrupo-pdp' : '');
+    visitaGrupo.appendChild(visitaBoton); visitaGrupo.appendChild(ojo); pintarOjo();
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
@@ -632,12 +651,12 @@
         vis.pasos = PRESENTACION.map(slide => ({ slide })).concat(pasosVisita());
         vis.paso = Math.max(0, desde || 0);
         if (abierta) cerrarPanel();
-        visitaCard.hidden = false; visitaBoton.hidden = true; document.body.classList.add('nt-en-visita');
+        visitaCard.hidden = false; visitaGrupo.hidden = true; document.body.classList.add('nt-en-visita');
         pintarPaso(); visitaCard.querySelector('#ntVs').focus();
     }
     function terminarVisita() {
         if (!ejemplo.hidden) cerrarEj();
-        visitaCard.hidden = true; visitaFondo.hidden = true; visitaBoton.hidden = false; document.body.classList.remove('nt-en-visita');
+        visitaCard.hidden = true; visitaFondo.hidden = true; visitaGrupo.hidden = false; document.body.classList.remove('nt-en-visita');
         document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco')); vis.el = null; visitaBoton.focus();
     }
     visitaBoton.addEventListener('click', () => iniciarVisita(0));
@@ -682,7 +701,7 @@
     document.addEventListener('keydown', ev => { if (visitaCard.hidden) return;
         if (!ejemplo.hidden) { if (ev.key === 'Escape') cerrarEj(); else if (ev.key === 'ArrowRight') ejemplo.querySelector('#ntEs').click(); else if (ev.key === 'ArrowLeft' && ejN > 0) verEj(ejN - 1); return; }
         if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
-    document.body.appendChild(visitaFondo); document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
+    document.body.appendChild(visitaFondo); document.body.appendChild(visitaGrupo); document.body.appendChild(visitaCard);
 
     // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
     // Basada en la revisión de las páginas públicas de rosen.cl (06-12-2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
