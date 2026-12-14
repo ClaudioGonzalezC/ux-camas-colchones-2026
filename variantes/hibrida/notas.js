@@ -525,15 +525,28 @@
         F14: ['76 %', 'de quienes compraron New style 6 la sienten firme, aunque el catálogo la clasifica como intermedia. Lo mismo pasa con otros modelos.'],
         F15: ['1 de cada 8', 'visitas en móvil llega a las opiniones. Por eso un resumen con las cifras reales va junto a la compra.']
     };
+    // Pasos de presentación: no apuntan a un elemento de la página, abren la visita con el contexto
+    const PRESENTACION = [
+        { t: 'La solicitud', c: 'Mejora en landing de líneas de colchonería, PDP Colchonería y PLPs',
+          x: 'Esto llegó de Sofía. La visita parte de aquí.', l: ['Landing de líneas de colchonería', 'PDP Colchonería', 'PLPs'] },
+        { t: 'Cómo lo revisamos', c: 'Datos del sitio actual, opiniones reales e investigación externa',
+          x: 'Cada decisión de la propuesta se apoya en alguna de estas fuentes.',
+          l: ['<b>Sitio actual</b>GA4, Microsoft Clarity y GTmetrix, del ' + VENTANA + '. Las cifras se recalcularon y verificaron en BigQuery en noviembre.',
+              '<b>Opiniones reales</b>739 reseñas de Verificado (febrero a septiembre de 2026), solo en cifras agregadas y sin los comentarios.',
+              '<b>Investigación externa</b>Buenas prácticas de Baymard y NN/g, y ejemplos de otros sitios del rubro.',
+              '<b>Sin datos personales</b>No se consultaron datos de clientes.'],
+          pie: 'Los datos muestran el problema de hoy y la dirección del cambio. La propuesta nace de esos datos y plantea una hipótesis sobre cuál es la mejor opción para resolverlo. Continuar midiendo los resultados dirá si es así.' }
+    ];
     let vis = { paso: 0, pasos: [], el: null };
     const visitaBoton = document.createElement('button');
     visitaBoton.type = 'button'; visitaBoton.className = 'nt-vbtn' + (pagina === 'pdp' ? ' nt-vbtn-pdp' : ''); visitaBoton.textContent = 'Visita guiada';
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
-        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p>' +
+        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><ul class="nt-v-l" id="ntVl"></ul><p class="nt-v-pie" id="ntVp" hidden></p>' +
         '<div class="nt-v-nav"><button type="button" class="v-btn" id="ntVa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntVs">Siguiente</button></div>' +
         '<button type="button" class="nt-v-mas" id="ntVm">Ver el detalle en las notas</button>';
+    const visitaFondo = document.createElement('div'); visitaFondo.className = 'nt-v-fondo'; visitaFondo.hidden = true;
     function pasosVisita() {
         return notas.filter(n => VISITA[n.id]).map(n => ({ n, el: destino(n) })).filter(x => x.el && getComputedStyle(x.el).position !== 'fixed')
             .sort((a, b) => a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
@@ -541,13 +554,26 @@
     function pintarPaso() {
         const x = vis.pasos[vis.paso]; if (!x) return;
         document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco'));
-        vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
-        const [cifra, texto] = VISITA[x.n.id];
+        const lista = visitaCard.querySelector('#ntVl');
         visitaCard.querySelector('#ntVn').textContent = 'Visita guiada · ' + (vis.paso + 1) + ' de ' + vis.pasos.length;
-        visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
-        visitaCard.querySelector('#ntVc').textContent = cifra; visitaCard.querySelector('#ntVx').textContent = texto;
         visitaCard.querySelector('#ntVa').disabled = vis.paso === 0;
         visitaCard.querySelector('#ntVs').textContent = vis.paso === vis.pasos.length - 1 ? 'Terminar' : 'Siguiente';
+        visitaCard.classList.toggle('nt-v-slide', !!x.slide); visitaFondo.hidden = true;
+        visitaCard.querySelector('#ntVm').hidden = !!x.slide;
+        if (x.slide) {   // paso de presentación: sin elemento que resaltar
+            vis.el = null; visitaCard.classList.remove('nt-v-izq', 'nt-v-der');
+            visitaCard.querySelector('#ntVt').textContent = x.slide.t;
+            visitaCard.querySelector('#ntVc').textContent = x.slide.c; visitaCard.querySelector('#ntVx').textContent = x.slide.x || '';
+            lista.innerHTML = (x.slide.l || []).map(i => '<li>' + i + '</li>').join(''); lista.hidden = !x.slide.l;
+            const pie = visitaCard.querySelector('#ntVp'); pie.textContent = x.slide.pie || ''; pie.hidden = !x.slide.pie;
+            scrollTo({ top: 0, behavior: suave() });
+            return;
+        }
+        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true;
+        vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
+        const [cifra, texto] = VISITA[x.n.id];
+        visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
+        visitaCard.querySelector('#ntVc').textContent = cifra; visitaCard.querySelector('#ntVx').textContent = texto;
         const r = vis.el.getBoundingClientRect();
         // en escritorio la tarjeta se pone al lado contrario del elemento, para no taparlo
         visitaCard.classList.toggle('nt-v-izq', innerWidth > 900 && r.left + r.width / 2 > innerWidth / 2);
@@ -555,24 +581,23 @@
         scrollTo({ top: Math.max(0, r.top + scrollY - innerHeight * (movil() ? .18 : .22)), behavior: suave() });
     }
     function iniciarVisita(desde) {
-        vis.pasos = pasosVisita(); if (!vis.pasos.length) return;
+        vis.pasos = PRESENTACION.map(slide => ({ slide })).concat(pasosVisita());
         vis.paso = Math.max(0, desde || 0);
         if (abierta) cerrarPanel();
         visitaCard.hidden = false; visitaBoton.hidden = true; document.body.classList.add('nt-en-visita');
         pintarPaso(); visitaCard.querySelector('#ntVs').focus();
     }
     function terminarVisita() {
-        visitaCard.hidden = true; visitaBoton.hidden = false; document.body.classList.remove('nt-en-visita');
+        visitaCard.hidden = true; visitaFondo.hidden = true; visitaBoton.hidden = false; document.body.classList.remove('nt-en-visita');
         document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco')); vis.el = null; visitaBoton.focus();
     }
     visitaBoton.addEventListener('click', () => iniciarVisita(0));
     visitaCard.querySelector('.nt-v-x').addEventListener('click', terminarVisita);
     visitaCard.querySelector('#ntVa').addEventListener('click', () => { if (vis.paso > 0) { vis.paso--; pintarPaso(); } });
     visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else terminarVisita(); });
-    visitaCard.querySelector('#ntVm').addEventListener('click', () => { const id = vis.pasos[vis.paso].n.id; terminarVisita(); encender(false); abrirNota(id, true); });
+    visitaCard.querySelector('#ntVm').addEventListener('click', () => { const p = vis.pasos[vis.paso]; if (!p || !p.n) return; const id = p.n.id; terminarVisita(); encender(false); abrirNota(id, true); });
     document.addEventListener('keydown', ev => { if (visitaCard.hidden) return; if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
-    document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
-    if (new URLSearchParams(location.search).get('visita') === '1') setTimeout(() => iniciarVisita(0), 600);
+    document.body.appendChild(visitaFondo); document.body.appendChild(visitaBoton); document.body.appendChild(visitaCard);
 
     // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
     // Basada en la revisión de las páginas públicas de rosen.cl (06-12-2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
