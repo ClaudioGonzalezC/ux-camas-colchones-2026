@@ -38,7 +38,7 @@
         bEscala: ['Baymard: al menos una foto a escala', 'https://baymard.com/blog/in-scale-product-images'],
         bFichaT: ['Baymard: ficha técnica', 'https://baymard.com/blog/product-spec-sheet-ux-design'], bOpiniones: ['Baymard: resumen con reparto por estrellas', 'https://baymard.com/research-articles/user-ratings-distribution-summary'],
         bOrdenVal: ['Baymard: ordenar por promedio y cantidad de reseñas', 'https://baymard.com/blog/sort-by-customer-ratings'],
-        bDespacho: ['Baymard: costo de despacho en la ficha', 'https://baymard.com/blog/show-shipping-costs-on-product-pages'], bFecha: ['Baymard: fecha de entrega, no plazo', 'https://baymard.com/blog/shipping-speed-vs-delivery-date'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
+        bDespacho: ['Baymard: costo de despacho en la ficha', 'https://baymard.com/blog/show-shipping-costs-on-product-pages'], bFecha: ['Baymard: fecha de entrega, no plazo', 'https://baymard.com/blog/shipping-speed-vs-delivery-date'], koala: ['Koala', 'https://au.koala.com/collections/mattresses'], casper: ['Casper', 'https://casper.com/collections/mattresses'], nectar: ['Nectar', 'https://www.nectarsleep.com/']
     };
     const SIN_DATO = 'No hay una medición del sitio actual que respalde o descarte esto.';
 
@@ -46,7 +46,7 @@
     // propone, datos, porque, limite (opcional), solidez, medir, fuente (opcional), pos ('izq' para la esquina izquierda)
     const NOTAS = {
         guia: [
-            { id: 'G1', decision: 'D2', ejemplo: ['referencia-opciones.webp', 'Casper (casper.com)', 'Franja de iconos por tipo de colchón, con "Take the Quiz" y "Compare" al final.'], refs: { n: 'Ejemplo de carrusel de categorías a la entrada.', l: ['saatva'] }, sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
+            { id: 'G1', decision: 'D2', ejemplo: ['referencia-opciones.webp', 'Casper (casper.com)', 'Franja de iconos por tipo de colchón, con "Take the Quiz" y "Compare" al final.'], refs: { n: 'Ejemplo de carrusel de categorías a la entrada.', l: ['saatva', 'casper'] }, sel: ['#fTipos'], tipo: 'datos', titulo: '"¿Qué buscas?" es el primer paso',
               propone: 'El panel empieza preguntando qué tipo de producto se busca, con tarjetas a la vista en vez de una lista desplegable.',
               datos: 'En móvil, el elemento más clicado de la Guía actual es el carrusel de categorías: 13,49 % de los clics. Elegir el tipo es lo primero que hace la gente.',
               porque: 'Poner el tipo primero y a la vista repite lo que la gente ya hace en la Guía actual, sin esconderlo en un desplegable.',
@@ -54,7 +54,7 @@
               solidez: 'Media',
               medir: 'Sin línea base. Hay que medir cuántas sesiones eligen un tipo en el panel.',
               fuente: 'Microsoft Clarity, clics de la Guía actual por dispositivo, ' + VENTANA + '.' },
-            { id: 'G2', decision: 'D2', refs: { n: 'Ejemplo de acceso "Ver todo" a la categoría completa.', l: ['casper'] }, sel: ['#fTipos > :first-child'], tipo: 'datos', titulo: 'Abre en "Todos los tipos"',
+            { id: 'G2', decision: 'D2', ejemplo: ['referencia-opciones.webp', 'Casper (casper.com)', 'Franja de iconos por tipo de colchón, con \'Take the Quiz\' y \'Compare\' al final.'], refs: { n: 'Ejemplo de acceso "Ver todo" a la categoría completa.', l: ['casper'] }, sel: ['#fTipos > :first-child'], tipo: 'datos', titulo: 'Abre en "Todos los tipos"',
               propone: 'La Guía abre sin un tipo elegido. Antes abría en "Colchones".',
               datos: 'En el carrusel de categorías de la Guía actual, camas suma 12.986 clics y colchones 11.107: un reparto de ≈54 % y 46 %.',
               porque: 'Ninguno de los dos domina. Abrir en uno solo dejaría fuera de entrada a casi la mitad de las personas; con "Todos los tipos" cada quien elige.',
@@ -86,7 +86,7 @@
               solidez: 'Media',
               medir: 'Uso de cada campo del panel y paso a Modelos desde "Ver los modelos".',
               fuente: 'Microsoft Clarity, clics de la Guía actual por dispositivo, ' + VENTANA + '.' },
-            { id: 'G6', decision: 'D3', ejemplo: ['referencia-recomendador.webp', 'Nectar (nectarsleep.com)', 'El cuestionario se abre en un panel lateral, sin salir de la página, y avisa que toma 2 minutos.'], anota: 'El recomendador y el filtro por tamaño resuelven la misma necesidad, encontrar la cama o el colchón correcto, para dos perfiles distintos. El recomendador guía a quien no tiene claridad y entrega modelos como punto de partida. El tamaño y Modelos son para quien ya sabe qué busca: elige y ve de inmediato las opciones con firmeza y precio, sin ir ficha por ficha.', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
+            { id: 'G6', decision: 'D3', ejemplo: ['referencia-recomendador.webp', 'Nectar (nectarsleep.com)', 'El cuestionario se abre en un panel lateral, sin salir de la página, y avisa que toma 2 minutos.'], refs: { n: 'Ejemplo de cuestionario que se abre en un panel, sin salir de la página.', l: ['nectar'] }, anota: 'El recomendador y el filtro por tamaño resuelven la misma necesidad, encontrar la cama o el colchón correcto, para dos perfiles distintos. El recomendador guía a quien no tiene claridad y entrega modelos como punto de partida. El tamaño y Modelos son para quien ya sabe qué busca: elige y ve de inmediato las opciones con firmeza y precio, sin ir ficha por ficha.', sel: ['#fAyuda'], tipo: 'sinrespaldo', titulo: '"Ayúdame a elegir"',
               propone: 'Un cuestionario de seis preguntas que recomienda tres modelos.',
               datos: 'El recomendador de la Guía actual lo usa el 2,5 % de las sesiones (1.539 de 62.121; 1.757 clics).',
               porque: 'Los datos no respaldan darle protagonismo: hoy lo usa muy poca gente. Queda como apoyo secundario, junto a "Ver los modelos", por decisión de diseño.',
@@ -146,7 +146,7 @@
               medir: 'Sesiones que entran por Modelos y cuántas llegan a una ficha.',
               fuente: 'GA4 y BigQuery, ' + VENTANA + '.' },
             { id: 'M2', decision: 'C2', ejemplo: ['referencia-medidas.webp', 'Koala (au.koala.com)', 'Tamaños como opciones arriba, y tarjetas con el precio y la valoración de cada modelo.'], sel: ['#rail', '#abrirRail'], tipo: 'parcial', titulo: 'Precio por modelo, filtros y orden',
-              refs: { n: 'Baymard: cada dato que muestra la tarjeta debería poder filtrarse (el 38 % de los sitios no lo cumple) y la valoración es uno de los 5 filtros esenciales. Los 4 orden esenciales son precio, valoración, más vendidos y más nuevos.', l: ['bFiltros', 'bOrden'] },
+              refs: { n: 'Baymard: cada dato que muestra la tarjeta debería poder filtrarse (el 38 % de los sitios no lo cumple) y la valoración es uno de los 5 filtros esenciales. Los 4 orden esenciales son precio, valoración, más vendidos y más nuevos.', l: ['bFiltros', 'bOrden', 'koala'] },
               propone: 'Cada tarjeta muestra el precio del modelo en el tamaño elegido. Hay filtros de tamaño, firmeza, adaptación, presupuesto, línea y valoración (4 o 4,5 o más), y orden por valoración, precio, descuento o nombre. Sobre los resultados, el costo de despacho y el plazo de cambios y devoluciones.',
               datos: 'La página de Líneas actual no muestra el precio de cada modelo.',
               porque: 'Sin precio no se puede comparar ni filtrar por presupuesto, que es uno de los cuatro datos de la búsqueda.',
@@ -416,17 +416,17 @@
         const i = notas.indexOf(n), ant = notas[i - 1], sig = notas[i + 1];
         const fila = (t, v) => v ? '<dt>' + t + '</dt><dd>' + v + '</dd>' : '';
         const dec = n.decision && DECISIONES[n.decision] ? '<strong>' + n.decision + ' · ' + DECISIONES[n.decision].p + '</strong><br>' + DECISIONES[n.decision].r : '';
-        const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' +
-            '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30-11-2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
         const ejemplo = n.ejemplo ? '<figure class="nt-ejemplo"><a href="images/' + n.ejemplo[0] + '" target="_blank" rel="noopener"><img src="images/' + n.ejemplo[0] + '" alt="Captura de ' + n.ejemplo[1] + ': ' + n.ejemplo[2] + '" loading="lazy"></a>' +
-            '<figcaption><strong>' + n.ejemplo[1] + '.</strong> ' + n.ejemplo[2] + ' Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.</figcaption></figure>' : '';
+            '<figcaption><strong>' + n.ejemplo[1] + '.</strong> ' + n.ejemplo[2] + ' Captura del análisis v1, no vuelta a revisar.</figcaption></figure>' : '';
+        const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' + ejemplo +
+            '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30-11-2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
         cuerpo.innerHTML =
             '<button type="button" class="nt-volver" data-indice>← Todas las notas</button>' +
             '<p class="nt-tipo">' + chip(n) + TIPOS[n.tipo] + '</p>' +
             '<h3 class="nt-h">' + n.titulo + '</h3>' +
             '<dl class="nt-dl">' +
             fila('Qué propone', n.propone) + fila('Anotación del autor', n.anota) + fila('Decisión del usuario', dec) + fila('Lo que dicen los datos', n.datos) + fila('Por qué esta opción', n.porque) +
-            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Cómo lo hace otro sitio', ejemplo) + fila('Referencias externas', refs) +
+            fila('Hasta dónde llega el dato', n.limite) + fila('Solidez', n.solidez) + fila('Cómo sabremos si funciona', n.medir) + fila('Fuente', n.fuente) + fila('Referencias externas', refs) +
             '</dl>' +
             '<div class="nt-pasos">' + (ant ? '<button type="button" data-ir="' + ant.id + '">← ' + ant.id + '</button>' : '<span></span>') +
             (sig ? '<button type="button" data-ir="' + sig.id + '">' + sig.id + ' →</button>' : '') + '</div>';
@@ -580,14 +580,7 @@
           ],
           l: ['<b>Atajo desde el menú</b>Cada tipo y tamaño abre Modelos ya filtrado (por ejemplo, Colchones King): Menú → Modelos → Ficha → Carrito. "Recomendador" abre la ayuda de la Guía.',
               '<b>Atajo desde la Guía</b>Cada modelo de la vista previa abre una vista rápida con "Agregar al carro" y "Ver la ficha completa": Guía → Carrito.',
-              '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] },
-        { t: 'De dónde viene la idea', c: 'Cuatro sitios que ya lo resuelven',
-          x: 'Son ejemplos de cómo otros resuelven lo mismo. No son datos de Rosen ni prueban que funcione aquí.',
-          imgs: [['referencia-menu.webp', 'Saatva · Menú', 'El quiz y el comparador están en el menú de colchones, junto a "Shop all mattresses".'],
-                 ['referencia-opciones.webp', 'Casper · Guía', 'Iconos por tipo de colchón, con "Take the Quiz" y "Compare" al lado.'],
-                 ['referencia-recomendador.webp', 'Nectar · Recomendador', 'El cuestionario se abre en un panel lateral, sin salir de la página.'],
-                 ['referencia-medidas.webp', 'Koala · Modelos', 'El tamaño como opción arriba, y el precio y la valoración en cada tarjeta.']],
-          pie: 'Capturas del análisis v1, no vueltas a revisar. Cada una está también en la nota que corresponde, dentro de "Por qué".' }
+              '<b>Atajo desde la ficha</b>"Ver los modelos de este tamaño" lleva a Modelos sin perder el tamaño, para quien llega directo desde Google o una campaña.'] }
     ];
     // Cierre: lámina final de la visita, solo en la última página (la ficha), después de todas las notas
     const CIERRE = [
@@ -643,7 +636,7 @@
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +
-        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><div class="nt-v-r" id="ntVr" hidden></div><ul class="nt-v-l" id="ntVl"></ul><div class="nt-v-f" id="ntVf" hidden></div><div class="nt-v-im" id="ntVi" hidden></div><ol class="nt-v-p" id="ntVq" hidden></ol><p class="nt-v-pie" id="ntVp" hidden></p>' +
+        '<h3 class="nt-v-t" id="ntVt"></h3><p class="nt-v-d" aria-live="polite"><strong id="ntVc"></strong> <span id="ntVx"></span></p><div class="nt-v-r" id="ntVr" hidden></div><ul class="nt-v-l" id="ntVl"></ul><div class="nt-v-f" id="ntVf" hidden></div><ol class="nt-v-p" id="ntVq" hidden></ol><p class="nt-v-pie" id="ntVp" hidden></p>' +
         '<div class="nt-v-nav"><button type="button" class="v-btn" id="ntVa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntVs">Siguiente</button></div>' +
         '<button type="button" class="nt-v-mas" id="ntVm">Ver el detalle en las notas</button>';
     const visitaFondo = document.createElement('div'); visitaFondo.className = 'nt-v-fondo'; visitaFondo.hidden = true;
@@ -697,13 +690,11 @@
             fr.innerHTML = x.slide.flujo ? x.slide.flujo.map(f => '<div class="nt-v-rf"><span>' + f[0] + '</span><ol>' + f[1].map(p => Array.isArray(p)
                 ? '<li class="nt-v-r-' + p[1] + '">' + p[0] + (p[1] === 'quita' ? ' <em>se elimina</em>' : ' <em>nuevo</em>') + '</li>' : '<li>' + p + '</li>').join('') + '</ol></div>').join('') +
                 '<ol class="nt-v-re">' + x.slide.etapas.map(e => '<li><strong>' + e[0] + '</strong><p>' + e[1] + '</p><small>' + e[2] + '</small></li>').join('') + '</ol>' : '';
-            const im = visitaCard.querySelector('#ntVi'); im.hidden = !x.slide.imgs;
-            im.innerHTML = (x.slide.imgs || []).map(f => '<figure><img src="images/' + f[0] + '" alt="Captura de ' + f[1] + ': ' + f[2] + '"><figcaption><strong>' + f[1] + '</strong>' + f[2] + '</figcaption></figure>').join('');
             const pie = visitaCard.querySelector('#ntVp'); pie.textContent = x.slide.pie || ''; pie.hidden = !x.slide.pie;
             scrollTo({ top: 0, behavior: suave() });
             return;
         }
-        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true; visitaCard.querySelector('#ntVf').hidden = true; visitaCard.querySelector('#ntVi').hidden = true; visitaCard.querySelector('#ntVq').hidden = true; visitaCard.querySelector('#ntVr').hidden = true; visitaCard.querySelector('#ntVx').hidden = false;
+        lista.hidden = true; visitaCard.querySelector('#ntVp').hidden = true; visitaCard.querySelector('#ntVf').hidden = true; visitaCard.querySelector('#ntVq').hidden = true; visitaCard.querySelector('#ntVr').hidden = true; visitaCard.querySelector('#ntVx').hidden = false;
         vis.el = destino(x.n) || x.el; vis.el.classList.add('nt-visita-foco');
         const [cifra, texto] = VISITA[x.n.id];
         visitaCard.querySelector('#ntVt').textContent = x.n.titulo;
