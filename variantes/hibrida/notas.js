@@ -542,7 +542,12 @@
               ['El recorrido tiene un paso de más', '"Ver más" en Líneas no lleva al producto: abre un listado con todas las variantes del modelo, mezclando tipo y tamaño.', 'Recorrido verificado en rosen.cl',
                 { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14-12-2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
               ['En Líneas no se ve el precio "desde" de cada modelo', 'Solo aparece el rango de la línea, referencial para cama de 2 plazas. Para saber cuánto cuesta un modelo hay que salir de la página.', 'Observado en rosen.cl. Buena práctica según Baymard Institute; su efecto en ventas no está medido',
-                { i: 'p2-precio.webp', c: 'Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.' }],
+                { i: 'p2-precio.webp', c: 'Hoy: Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.',
+                  sol: { i: 'p2-propuesta.webp', l: [
+                      '<b>Precio en cada modelo</b>El del tamaño y tipo elegidos, con el normal tachado si tiene descuento. Si varía según la base, dice "Desde".',
+                      '<b>Cuántos hay y desde qué precio</b>"29 modelos · desde $129.990", y el más barato marcado como "El más económico".',
+                      '<b>Ordenar y acotar</b>Menor o mayor precio, mayor descuento y presupuesto máximo. El filtro de líneas dice desde cuánto parte cada una.',
+                      '<b>Comparar</b>"También como" muestra el precio del modelo en otro tipo, y el comparador pone 2 o 3 modelos lado a lado.'] } }],
               ['Cambiar de medida obliga a cambiar de ficha', 'Cada tamaño es un producto distinto, así que se compara saltando de ficha en ficha.', '74 % de los saltos entre fichas es el mismo modelo en otra medida',
                 { v: 'p3-medida.mp4', p: 'p3-ficha.webp', c: 'Grabado en rosen.cl el 14-12-2026. Cada medida de "Más opciones disponibles" carga otra ficha completa, con su propia dirección: 2 Plazas, luego King, luego 1 Plaza.' }],
               ['Una misma grilla lleva a cuatro destinos', '"Ver más" lleva a páginas distintas según el modelo, cada una con su propio título y estructura.', 'Revisado en rosen.cl el 14-12-2026',
@@ -645,16 +650,21 @@
     const ejemplo = document.createElement('div');
     ejemplo.className = 'nt-ej'; ejemplo.hidden = true; ejemplo.setAttribute('role', 'dialog'); ejemplo.setAttribute('aria-modal', 'true'); ejemplo.setAttribute('aria-label', 'Ejemplo');
     ejemplo.innerHTML = '<div class="nt-ej-cab"><span id="ntEn"></span><button type="button" class="nt-ej-x" aria-label="Cerrar el ejemplo">×</button></div>' +
-        '<div class="nt-ej-m" id="ntEm"></div><p class="nt-ej-c" id="ntEc"></p>' +
+        '<div class="nt-ej-m" id="ntEm"></div><p class="nt-ej-c" id="ntEc"></p><ul class="nt-ej-l" id="ntEl" hidden></ul>' +
         '<div class="nt-ej-nav"><button type="button" class="v-btn" id="ntEa">Anterior</button><button type="button" class="v-btn v-btn-primario" id="ntEs">Siguiente</button></div>';
     let ejN = -1;
     function listaEj() { const x = vis.pasos[vis.paso]; return (x && x.slide && x.slide.problemas) || []; }
     function verEj(k) {
         const l = listaEj(); if (!l[k] || !l[k][3]) return; ejN = k; const e = l[k][3];
         ejemplo.querySelector('#ntEn').textContent = 'Problema ' + (k + 1) + ' de ' + l.length + ' · ' + l[k][0];
-        ejemplo.querySelector('#ntEm').innerHTML = e.v
+        const med = e.v
             ? '<video src="' + EVID + e.v + '" poster="' + EVID + e.p + '" autoplay muted loop playsinline controls></video>'
             : '<img src="' + EVID + e.i + '" alt="' + l[k][0] + '">';
+        ejemplo.querySelector('#ntEm').innerHTML = e.sol
+            ? '<figure><figcaption>Hoy en rosen.cl</figcaption>' + med + '</figure><figure><figcaption>Propuesta: Modelos</figcaption><img src="' + EVID + e.sol.i + '" alt="Propuesta"></figure>'
+            : med;
+        ejemplo.classList.toggle('nt-ej-dos', !!e.sol);
+        const so = ejemplo.querySelector('#ntEl'); so.hidden = !e.sol; so.innerHTML = e.sol ? e.sol.l.map(x => '<li>' + x + '</li>').join('') : '';
         ejemplo.querySelector('#ntEc').textContent = e.c;
         ejemplo.querySelector('#ntEa').disabled = k === 0; ejemplo.querySelector('#ntEs').textContent = k === l.length - 1 ? 'Volver' : 'Siguiente';
         ejemplo.hidden = false; ejemplo.querySelector('#ntEs').focus();

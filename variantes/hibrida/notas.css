@@ -206,3 +206,14 @@
 @media (max-width: 1100px) { .nt-v-re { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .nt-v-re { grid-template-columns: 1fr 1fr; } .nt-v-slide .nt-v-r:not([hidden]) + .nt-v-l { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .nt-v-re { grid-template-columns: 1fr; } .nt-v-rf > span { width: 100%; } }
+
+/* Ejemplo con la solución al lado */
+.nt-ej-dos .nt-ej-m { gap: 20px; align-items: stretch; }
+.nt-ej-m figure { flex: 1 1 0; min-width: 0; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.nt-ej-m figcaption { flex: none; margin-bottom: 8px; font: 700 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.nt-ej-m figure img, .nt-ej-m figure video { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain; object-position: top; background: transparent; box-shadow: none; }
+.nt-ej-l { flex: none; list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .nt-ej-l[hidden] { display: none; }
+.nt-ej-l li { padding: 10px 14px; border-left: 3px solid #fff; background: rgba(255, 255, 255, .1); font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .85); }
+.nt-ej-l b { display: block; margin-bottom: 2px; font-size: 14px; color: #fff; }
+@media (max-width: 900px) { .nt-ej-dos .nt-ej-m { flex-direction: column; } .nt-ej-l { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .nt-ej-l { grid-template-columns: 1fr; } }
