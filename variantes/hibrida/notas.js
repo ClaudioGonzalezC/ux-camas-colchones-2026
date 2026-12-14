@@ -550,8 +550,13 @@
                       '<b>Hay que salir para saberlo</b>El precio aparece recién al abrir "Ver más", en el listado del modelo o en su ficha.'] }],
               ['Cambiar de medida obliga a cambiar de ficha', 'Cada medida es una página distinta: para ver otra, se vuelve a cargar la ficha completa en vez de cambiar solo la medida y el precio.', 'Cada cambio tardó unos 3,5 s (14-12-2026). En camas y colchones, 3 de cada 4 saltos entre fichas son otra medida (74 %).',
                 { v: 'p3-cambio-medida.mp4', p: 'p3-ficha-url.webp', c: 'Grabado en rosen.cl el 14-12-2026. Arriba se ve la dirección de la página y cuánto tarda cada cambio: 2 Plazas → King, 3,7 s; King → 1 Plaza, 3,5 s. Ya con parte de los archivos guardados en el navegador: la primera carga pesó 9,5 MB y cada cambio volvió a pedir cerca de 480 archivos.' }],
-              ['Una misma grilla lleva a cuatro destinos', 'Todos los "Ver más" de Líneas se ven iguales, pero llevan a páginas distintas: a veces el listado del modelo, a veces una línea o la categoría completa.', 'Lo comprobamos con cuatro modelos en rosen.cl el 14-12-2026.',
-                { i: 'p4-destinos.webp', c: 'rosen.cl, 14-12-2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno.' }],
+              ['"Ver más" lleva a páginas distintas', 'Falta coherencia de diseño: el mismo botón lleva a listados con otra estructura. En 30 de 34 es "Camas y Colchones", con el filtro bajo un banner, y en 4 una línea o colección, con el filtro bajo el título.', 'Revisamos los 34 "Ver más" en rosen.cl el 14-12-2026. No hay datos de uso.',
+                { i: 'p4-destinos.webp', c: 'rosen.cl, 14-12-2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno. El primero llega a la página general; los otros tres, a un listado de línea o colección.',
+                  l: [
+                      '<b>Mismo resultado, otra presentación</b>Los cuatro listados están filtrados por el modelo elegido.',
+                      '<b>Título distinto</b>"Camas y Colchones" en 30 de los 34 botones; el nombre de la línea o colección en los otros 4.',
+                      '<b>El filtro cambia de lugar</b>En la página general queda bajo un banner y un carrusel de categorías; en las líneas, justo bajo el título.',
+                      '<b>No se sabe cuál toca</b>Nada en el botón "Ver más" anticipa a qué tipo de página va a llegar.'] }],
               ['La ayuda para elegir casi no se usa', 'El recomendador está en un sitio externo que se abre en otra pestaña, así que no podemos saber qué pasa después de usarlo.', 'Solo el 2,5 % de las sesiones de la Guía lo usa.',
                 { i: 'p5-recomendador.webp', c: 'rosen.cl, 14-12-2026. La tarjeta "Recomendador" de la Guía abre, en otra pestaña, el sitio de un proveedor externo.' }],
               ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 segundos en blanco y tardan entre 9 y 13 segundos en cargar por completo.', 'Medido el 14-12-2026; GTmetrix registró hasta 16 s en la ficha.',
@@ -608,13 +613,35 @@
         return notas.filter(n => VISITA[n.id]).map(n => ({ n, el: destino(n) })).filter(x => x.el && getComputedStyle(x.el).position !== 'fixed')
             .sort((a, b) => a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
     }
+    // La visita recorre las tres páginas en orden (Guía, Modelos, ficha) con una sola numeración.
+    const ORDEN = ['guia', 'lineas', 'pdp'];
+    const NOMBRE_PAG = { lineas: 'Modelos', pdp: 'la ficha' };
+    // Pasos de cada página: el real si ya se visitó (se guarda), si no una estimación por las notas con dato
+    const nEstatico = p => { try { const g = +sessionStorage.getItem('ntN_' + p); if (g) return g; } catch (e) {}
+        return (p === 'guia' ? PRESENTACION.length : 0) + NOTAS[p].filter(n => VISITA[n.id] && n.id !== 'F9').length; };   // F9 no es un paso en pantalla
+    function conteo() {   // paso global del primero de esta página y total; esta página cuenta con sus pasos reales
+        const i = ORDEN.indexOf(pagina);
+        const antes = ORDEN.slice(0, i).reduce((a, p) => a + nEstatico(p), 0);
+        const despues = ORDEN.slice(i + 1).reduce((a, p) => a + nEstatico(p), 0);
+        return { antes, total: antes + vis.pasos.length + despues };
+    }
+    function urlPagina(p) {
+        const tam = new URLSearchParams(location.search).get('tamano') || '2-plazas';
+        const base = location.pathname.replace(/[^/]*$/, '');   // la página puede tener <base>: se usa una ruta absoluta
+        return base + (p === 'guia' ? 'guia.html?tamano=' + tam : p === 'lineas' ? 'lineas.html?tamano=' + tam
+            : 'pdp.html?modelo=Tempo&tipo=colchon&tamano=2-plazas&linea=L%C3%ADnea+Premium&firmeza=firme&medida=150+x+200cm');
+    }
+    function irAPagina(p, donde) { try { sessionStorage.setItem('ntVisita', donde); } catch (e) {} location.href = urlPagina(p); }
+    const sigPag = () => ORDEN[ORDEN.indexOf(pagina) + 1], antPag = () => ORDEN[ORDEN.indexOf(pagina) - 1];
     function pintarPaso() {
         const x = vis.pasos[vis.paso]; if (!x) return;
         document.querySelectorAll('.nt-visita-foco').forEach(e => e.classList.remove('nt-visita-foco'));
         const lista = visitaCard.querySelector('#ntVl');
-        visitaCard.querySelector('#ntVn').textContent = 'Visita guiada · ' + (vis.paso + 1) + ' de ' + vis.pasos.length;
-        visitaCard.querySelector('#ntVa').disabled = vis.paso === 0;
-        visitaCard.querySelector('#ntVs').textContent = vis.paso === vis.pasos.length - 1 ? 'Terminar' : 'Siguiente';
+        const cnt = conteo();
+        visitaCard.querySelector('#ntVn').textContent = 'Visita guiada · ' + (cnt.antes + vis.paso + 1) + ' de ' + cnt.total;
+        visitaCard.querySelector('#ntVa').disabled = vis.paso === 0 && !antPag();
+        const ultimo = vis.paso === vis.pasos.length - 1;
+        visitaCard.querySelector('#ntVs').textContent = !ultimo ? 'Siguiente' : sigPag() ? 'Continuar en ' + NOMBRE_PAG[sigPag()] : 'Terminar';
         visitaCard.classList.toggle('nt-v-slide', !!x.slide); visitaFondo.hidden = true;
         visitaCard.querySelector('#ntVm').hidden = !!x.slide;
         if (x.slide) {   // paso de presentación: sin elemento que resaltar
@@ -648,8 +675,9 @@
         scrollTo({ top: Math.max(0, r.top + scrollY - innerHeight * (movil() ? .18 : .22)), behavior: suave() });
     }
     function iniciarVisita(desde) {
-        vis.pasos = PRESENTACION.map(slide => ({ slide })).concat(pasosVisita());
-        vis.paso = Math.max(0, desde || 0);
+        vis.pasos = (pagina === 'guia' ? PRESENTACION.map(slide => ({ slide })) : []).concat(pasosVisita());
+        vis.paso = Math.min(Math.max(0, desde || 0), vis.pasos.length - 1);
+        try { sessionStorage.setItem('ntN_' + pagina, String(vis.pasos.length)); } catch (e) {}
         if (abierta) cerrarPanel();
         visitaCard.hidden = false; visitaGrupo.hidden = true; document.body.classList.add('nt-en-visita');
         pintarPaso(); visitaCard.querySelector('#ntVs').focus();
@@ -661,8 +689,8 @@
     }
     visitaBoton.addEventListener('click', () => iniciarVisita(0));
     visitaCard.querySelector('.nt-v-x').addEventListener('click', terminarVisita);
-    visitaCard.querySelector('#ntVa').addEventListener('click', () => { if (vis.paso > 0) { vis.paso--; pintarPaso(); } });
-    visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else terminarVisita(); });
+    visitaCard.querySelector('#ntVa').addEventListener('click', () => { if (vis.paso > 0) { vis.paso--; pintarPaso(); } else if (antPag()) irAPagina(antPag(), 'fin'); });
+    visitaCard.querySelector('#ntVs').addEventListener('click', () => { if (vis.paso < vis.pasos.length - 1) { vis.paso++; pintarPaso(); } else if (sigPag()) irAPagina(sigPag(), 'inicio'); else terminarVisita(); });
     visitaCard.querySelector('#ntVm').addEventListener('click', () => { const p = vis.pasos[vis.paso]; if (!p || !p.n) return; const id = p.n.id; terminarVisita(); encender(false); abrirNota(id, true); });
     // Ejemplos reales de cada problema (capturas y grabaciones de rosen.cl), a pantalla completa
     const EVID = '../../images/evidencia/';
@@ -702,6 +730,14 @@
         if (!ejemplo.hidden) { if (ev.key === 'Escape') cerrarEj(); else if (ev.key === 'ArrowRight') ejemplo.querySelector('#ntEs').click(); else if (ev.key === 'ArrowLeft' && ejN > 0) verEj(ejN - 1); return; }
         if (ev.key === 'Escape') terminarVisita(); else if (ev.key === 'ArrowRight') visitaCard.querySelector('#ntVs').click(); else if (ev.key === 'ArrowLeft') visitaCard.querySelector('#ntVa').click(); });
     document.body.appendChild(visitaFondo); document.body.appendChild(visitaGrupo); document.body.appendChild(visitaCard);
+    // Si se llega desde otra página de la visita, continúa donde quedó (al principio o en el último paso)
+    (function continuar() {
+        let donde = null; try { donde = sessionStorage.getItem('ntVisita'); sessionStorage.removeItem('ntVisita'); } catch (e) {}
+        if (donde !== 'inicio' && donde !== 'fin') return;
+        let ult = -1, estable = 0, intentos = 0;   // espera a que la página termine de pintar sus notas (el número de pasos deja de cambiar)
+        (function esperar() { const n = pasosVisita().length; estable = n === ult && n > 0 ? estable + 1 : 0; ult = n;
+            if (estable >= 3 || ++intentos > 40) iniciarVisita(donde === 'fin' ? 9999 : 0); else setTimeout(esperar, 150); })();
+    })();
 
     // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
     // Basada en la revisión de las páginas públicas de rosen.cl (06-12-2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
