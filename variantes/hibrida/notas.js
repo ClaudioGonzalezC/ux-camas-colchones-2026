@@ -532,8 +532,8 @@
         { t: 'Cómo lo revisamos', c: 'Datos del sitio actual, opiniones reales e investigación externa',
           x: 'Cada decisión de la propuesta se apoya en alguna de estas fuentes.',
           l: ['<b>Sitio actual</b>GA4, Microsoft Clarity y GTmetrix, del ' + VENTANA + '. Las cifras se recalcularon y verificaron en BigQuery en noviembre.',
-              '<b>Opiniones reales</b>739 reseñas de Verificado (febrero a septiembre de 2026), solo en cifras agregadas y sin los comentarios.',
-              '<b>Investigación externa</b>Buenas prácticas de Baymard y NN/g, y ejemplos de otros sitios del rubro.',
+              '<b>Opiniones reales</b>739 comentarios que los clientes dejaron en los productos, recopilados por Verificado (febrero a septiembre de 2026). Se usan solo en cifras agregadas, sin los textos.',
+              '<b>Investigación externa</b>Buenas prácticas de Baymard Institute y Nielsen Norman Group, y ejemplos de otros sitios del rubro.',
               '<b>Sin datos personales</b>No se consultaron datos de clientes.'],
           pie: 'Los datos muestran el problema de hoy y la dirección del cambio. La propuesta nace de esos datos y plantea una hipótesis sobre cuál es la mejor opción para resolverlo. Continuar midiendo los resultados dirá si es así.' }
     ];
