@@ -672,7 +672,7 @@
         const tam = new URLSearchParams(location.search).get('tamano') || '2-plazas';
         const base = location.pathname.replace(/[^/]*$/, '');   // la página puede tener <base>: se usa una ruta absoluta
         return base + (p === 'guia' ? 'guia.html?tamano=' + tam : p === 'lineas' ? 'lineas.html?tamano=' + tam
-            : 'pdp.html?modelo=Tempo&tipo=colchon&tamano=2-plazas&linea=L%C3%ADnea+Premium&firmeza=firme&medida=150+x+200cm');
+            : 'pdp.html?modelo=New+style+6&tipo=colchon&tamano=2-plazas&linea=L%C3%ADnea+Premium&firmeza=intermedia&medida=150+x+200cm');
     }
     function irAPagina(p, donde) { try { sessionStorage.setItem('ntVisita', donde); } catch (e) {} location.href = urlPagina(p); }
     const sigPag = () => ORDEN[ORDEN.indexOf(pagina) + 1], antPag = () => ORDEN[ORDEN.indexOf(pagina) - 1];
