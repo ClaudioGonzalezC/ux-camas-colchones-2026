@@ -1,7 +1,7 @@
 /* Capa "Por qué" de la v2 (opción híbrida): explica cada decisión de la página con datos del sitio actual.
    Se activa con la pestaña lateral "Por qué" o con ?notas=1 en la dirección (?notas=G3 abre esa nota).
-   Las cifras salen de ratificacion-bigquery.md y variantes/datos-y-decisiones.md (verificadas el 23 y 24-11-2026); las de la galería,
-   las capas, la ficha técnica, las opiniones y "Si te gustó" (F6, F8–F11), de Clarity en BigQuery (clarity_clics y clarity_scroll, 30-11-2026).
+   Las cifras salen de ratificacion-bigquery.md y variantes/datos-y-decisiones.md (verificadas el 23 y 24 de noviembre de 2026); las de la galería,
+   las capas, la ficha técnica, las opiniones y "Si te gustó" (F6, F8–F11), de Clarity en BigQuery (clarity_clics y clarity_scroll, 30 de noviembre de 2026).
    Describen el sitio actual: muestran el problema de hoy, no prueban que la propuesta sea mejor. */
 (() => {
     // Vista móvil: la página se muestra dentro de un marco de 390 px de ancho (la misma página, con sus notas y su visita), para ver cómo se ve en un teléfono
@@ -42,9 +42,9 @@
         sindato: 'Sin dato',
         contra: 'Contra el dato'
     };
-    const VENTANA = '22-03 al 20-06-2026';
+    const VENTANA = 'del 22 de marzo al 20 de junio de 2026';
     // Decisiones del usuario, de la Guía v1 (index-guia.html): D1–D4 son las de la Guía y C2–C4 las de la capa "Cognición". El texto es el del análisis v1,
-    // acortado; la cifra del 68,5 % de C3 se reemplaza por la que sí se pudo verificar (ratificacion-bigquery.md, GA4 del 24-11-2026).
+    // acortado; la cifra del 68,5 % de C3 se reemplaza por la que sí se pudo verificar (ratificacion-bigquery.md, GA4 del 24 de noviembre de 2026).
     // Qué nota resuelve qué decisión es asignación del prototipo.
     const DECISIONES = {
         D1: { p: '¿Estoy en el lugar correcto para decidir?', r: 'Necesita confirmar que la página resolverá su necesidad antes de seguir explorando. Por eso la Guía es accionable, no descriptiva: invita a decidir en lugar de solo informar.' },
@@ -52,7 +52,7 @@
         D3: { p: '¿Hay una herramienta que me ayude?', r: 'Si no tiene claro qué elegir, busca una guía asistida. Por eso el recomendador se mantiene visible, aunque hoy deriva a un dominio externo y no se puede medir qué ocurre después de ese salto.' },
         D4: { p: '¿Puedo obtener ayuda humana?', r: 'En los momentos de mayor duda, busca hablar con alguien. Por eso se mantiene el acceso a contacto (venta telefónica o asesor) donde esa duda es más probable.' },
         C2: { p: '¿Cuál es mi nivel de calidad y precio?', r: 'Identificado el tipo, necesita ubicarse en el rango de precio y calidad que puede pagar. Por eso se muestran, para un mismo tamaño, las líneas con su firmeza y precio en paralelo. En la v1 esta decisión no siempre se resolvía en la Guía: la comparación seguía siendo manual.' },
-        C3: { p: '¿Cuál de estos productos me sirve?', r: 'Acotado el rango, necesita comparar modelos concretos. El análisis v1 la señaló como la mayor brecha del recorrido: se resuelve saltando de ficha en ficha, sin apoyo de comparación. La cifra de 68,5 % de sesiones que lo hacían no se sostuvo; en GA4 (24-11-2026) pasa de una ficha a otra el 10,2 % de las sesiones que ven alguna ficha (7,3 % en móvil, 19,0 % en escritorio). El "Comparar" de la tarjeta busca traer esa comparación a Modelos.' },
+        C3: { p: '¿Cuál de estos productos me sirve?', r: 'Acotado el rango, necesita comparar modelos concretos. El análisis v1 la señaló como la mayor brecha del recorrido: se resuelve saltando de ficha en ficha, sin apoyo de comparación. La cifra de 68,5 % de sesiones que lo hacían no se sostuvo; en GA4 (24 de noviembre de 2026) pasa de una ficha a otra el 10,2 % de las sesiones que ven alguna ficha (7,3 % en móvil, 19,0 % en escritorio). El "Comparar" de la tarjeta busca traer esa comparación a Modelos.' },
         C4: { p: '¿Qué variante o medida exacta compro?', r: 'Antes de comprar necesita fijar tamaño, firmeza y tipo. No ocurre en la Guía: se resuelve en la ficha, con el selector de medida. La Guía y Modelos dejan el tamaño preseleccionado como punto de partida.' }
     };
     // Referencias de mercado que cita el análisis v1 (no las volví a revisar). Son ejemplos y recomendaciones, no datos del sitio de Rosen.
@@ -160,16 +160,16 @@
               limite: 'El dataset de GA4 no tiene clics del home, así que las cifras de acceso (1.622 y 9.238) no se pudieron ratificar y no deben citarse como medidas. El orden de las secciones es decisión de diseño.',
               solidez: 'Baja (acceso, sin ratificar) · Alta (clics de recomendador, ayudas y filtro)',
               medir: 'Sesiones que entran a la Guía desde el menú y desde la portada. Para eso hace falta incorporar los clics del home al dataset.',
-              fuente: 'Análisis v1 (acceso, no ratificado) y GA4 (exportado a BigQuery), 24-11-2026.' },
+              fuente: 'Análisis v1 (acceso, no ratificado) y GA4 (exportado a BigQuery), 24 de noviembre de 2026.' },
             { id: 'G11', decision: 'D4', sel: ['#servDespacho h3'], tipo: 'parcial', pos: 'texto', titulo: 'Despacho y devoluciones en la Guía',
               propone: 'Entre los servicios del final, "Despacho a domicilio" (desde $29.990, fecha a elegir al comprar, armado incluido en las camas) y "Cambios y devoluciones" (30 días corridos). Reemplazan un segundo acceso a tiendas y el "Servicio de armado" suelto. La vista rápida de la vista previa muestra lo mismo bajo sus botones.',
-              datos: 'Montos y condiciones publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
+              datos: 'Montos y condiciones publicados en rosen.cl el 30 de noviembre de 2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
               porque: 'La Guía es la puerta de entrada: responder ahí cuánto cuesta el despacho y cómo se devuelve quita dos dudas antes de que la persona elija un modelo.',
               limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. Los servicios están al final de la página, donde llega menos gente; la vista rápida lo acerca. Es un "desde" de la Región Metropolitana.',
               refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Clics en "Despacho a domicilio" y "Cambios y devoluciones" de los servicios y en "Ver condiciones" de la vista rápida.',
-              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' },
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30 de noviembre de 2026).' },
             { id: 'G12', decision: 'D3', ejemplo: ['referencia-menu.webp', 'Saatva (saatva.com)', 'En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses".'],
               refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] },
               sel: ['.v-top-img'], pos: 'menu', tipo: 'sindato', titulo: 'Menú desplegable con recomendador y comparador',
@@ -224,13 +224,13 @@
               fuente: 'GA4, embudo por usuario, ' + VENTANA + '.' },
             { id: 'M6', decision: 'C4', sel: ['#confianza'], tipo: 'parcial', titulo: 'Despacho y devoluciones sobre los resultados',
               propone: 'Sobre la grilla de modelos, dos líneas: el costo de despacho desde el que se parte y el plazo de cambios y devoluciones, con enlace a las condiciones. Las mismas dos líneas van en la vista rápida.',
-              datos: 'Montos y condiciones publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
+              datos: 'Montos y condiciones publicados en rosen.cl el 30 de noviembre de 2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; armado incluido en los productos que lo necesitan. Cambios y devoluciones: 30 días corridos desde la entrega, sin uso y con embalaje original.',
               porque: 'Quien compara modelos ya está pensando en el total y en si podrá devolverlo. Saberlo desde la lista evita que esa duda aparezca recién en el carro.',
               limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. Es un "desde" de la Región Metropolitana; el costo exacto depende de la comuna, y las páginas de rosen.cl se contradicen en algunos puntos de cobertura.',
               refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Clics en "Ver condiciones" y abandono del carro en el paso de despacho, antes y después.',
-              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' },
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30 de noviembre de 2026).' },
             { id: 'M7', decision: 'C2', sel: ['.hy-linea-g h2', '.hy-linea-g'], tipo: 'parcial', pos: 'texto', titulo: 'Modelos agrupados por línea, con su precio desde',
               propone: 'El orden por defecto de Modelos es "Por línea": un encabezado por línea, de la más económica a la más alta, con cuántos modelos tiene, su precio desde y en qué se diferencia. Si viene un presupuesto desde la Guía, primero aparece la línea más cercana a ese tope, marcada como "La más cercana a tu presupuesto", y después las demás por cercanía. Al ordenar por precio, valoración, descuento o nombre, los grupos desaparecen. La línea sigue también como filtro.',
               datos: 'En el catálogo del prototipo, los colchones 2 Plazas van de $129.990 a $169.990 en Esencial (5 modelos), de $219.990 a $549.990 en Premium (14), de $649.990 a $1.299.990 en Advantage (7) y de $1.249.990 a $1.999.990 en Excelsior (3). La página de Líneas actual no muestra el precio de cada modelo.',
@@ -239,7 +239,7 @@
               refs: { n: 'Baymard: cuando una marca tiene líneas fuertes, conviene un filtro por línea (como "Jordan" dentro de Nike); separar el catálogo en categorías por marca o línea dificulta comparar productos con los mismos atributos, lo que respalda un solo listado. NN/g: las tablas comparativas fijas sirven para menos de 5 opciones, como niveles o planes, y para que la diferencia de precio se entienda los atributos deben ser comparables entre niveles; además, el precio de referencia ancla la percepción de valor.', l: ['bFiltrosEsenciales', 'bSobrecat', 'nngTablas', 'nngAnclaje'] },
               solidez: 'Media (rangos del catálogo del prototipo)',
               medir: 'Reparto de ventas por línea (cifra agregada de comercial) y precio promedio del colchón vendido, antes y después; uso del orden "Por línea" frente a los otros.',
-              fuente: 'Catálogo del prototipo (precios de rosen.cl rastreados el 16-10-2026); textos de cada línea en rosen.cl; Baymard Institute y NN/g (artículos enlazados).' }
+              fuente: 'Catálogo del prototipo (precios de rosen.cl rastreados el 16 de octubre de 2026); textos de cada línea en rosen.cl; Baymard Institute y NN/g (artículos enlazados).' }
         ],
         pdp: [
             { id: 'F1', decision: 'C4', sel: ['#medidas'], tipo: 'datos', titulo: 'Primero la medida',
@@ -282,7 +282,7 @@
               limite: 'Son 1 o 2 mediciones por página y dispositivo. El peso del prototipo no se puede comparar con el del sitio, que incluye la plataforma y scripts de terceros.',
               solidez: 'Baja',
               medir: 'Peso y tiempo de carga de la ficha integrada en el sitio, con la misma herramienta y dispositivo, contra 7,7–8,7 MB.',
-              fuente: 'GTmetrix, mediciones del 18-06 al 12-07-2026.' },
+              fuente: 'GTmetrix, mediciones del 18 de junio al 12 de julio de 2026.' },
             { id: 'F6', sel: ['[aria-label="Alternativas (desliza para ver más)"]'], tipo: 'contra', titulo: 'Alternativas al final',
               propone: 'Un solo carrusel de modelos alternativos al final de la ficha, con la diferencia de precio y de firmeza de cada uno. El "Si te gustó el producto, estos te encantarán" de la ficha original no se trae.',
               datos: 'En las fichas de Autonomy Sky, Bock y Pratta, "Si te gustó" recibe 20 de 22.975 clics y toques (0,1 %); está al 77–81 % de la página, adonde llega ≈1 de cada 10 visitas en móvil. En GA4, los módulos de recomendación ("Complementa con", "Si te gustó" y similares) no tienen ni un evento: no se miden.',
@@ -304,7 +304,7 @@
               propone: 'En escritorio, las miniaturas van en una columna a la izquierda, como en rosen.cl; en móvil se desliza la foto. Si el modelo tiene una foto en un dormitorio (a escala, con veladores y lámparas), va segunda y rotulada "En un dormitorio". En New style 6, la foto de ambiente, la imagen con medidas y el video van bajo la galería.',
               datos: 'En las fichas de Autonomy Sky, Bock y Pratta, la galería se lleva el 12,8 % de los clics y toques (2.940 de 22.975) y está en el primer pantallazo: la ve casi todo el que entra.',
               porque: 'Es de lo más usado de la ficha. La columna lateral es la que ya conoce quien compra en rosen.cl y deja la foto más grande; medidas y video quedan a la vista en vez de al final.',
-              limite: 'No está medido que la columna lateral funcione mejor que una fila abajo: es por coherencia con el sitio. Del video no hay dato, porque Clarity no registra los clics dentro de él. Tienen foto en un dormitorio 67 de los 248 productos (16 de 106 colchones, 34 de 93 camas europeas, 17 de 49 box spring): las fotos de rosen.cl clasificadas a mano más las rotuladas como ambientadas en el sitio (descargadas el 01-12-2026). Falta en la mayoría, sobre todo en colchones; esa foto la tendría que producir Rosen.',
+              limite: 'No está medido que la columna lateral funcione mejor que una fila abajo: es por coherencia con el sitio. Del video no hay dato, porque Clarity no registra los clics dentro de él. Tienen foto en un dormitorio 67 de los 248 productos (16 de 106 colchones, 34 de 93 camas europeas, 17 de 49 box spring): las fotos de rosen.cl clasificadas a mano más las rotuladas como ambientadas en el sitio (descargadas el 1 de diciembre de 2026). Falta en la mayoría, sobre todo en colchones; esa foto la tendría que producir Rosen.',
               solidez: 'Media (uso de la galería) · Sin dato (orden y formato)',
               medir: 'Clics en cada miniatura, en particular en "Medidas" y "Video", y reproducciones del video.',
               fuente: 'Microsoft Clarity, clics por elemento, ' + VENTANA + '.' },
@@ -315,10 +315,10 @@
               limite: 'Son interacciones, no personas: recorrer los pasos suma varios clics por visita. Son camas europeas; no hay datos de Clarity de New style 6. En el prototipo solo New style 6 tiene sus capas; en rosen.cl cada modelo tiene las suyas.',
               solidez: 'Alta (uso) · Media (alcance)',
               medir: 'Visitas que tocan al menos un paso y cuántos pasos recorren.',
-              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30-11-2026.' },
+              fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '. Posición medida en la ficha de Pratta el 30 de noviembre de 2026.' },
             { id: 'F10', decision: 'C4', sel: ['#fichaT', '#verMedidas'], tipo: 'datos', pos: 'arriba', titulo: 'Ficha técnica y "Ver medidas"',
               refs: { n: 'Baymard: medidas escritas (49 %) e imagen con medidas (42 %) son lo que más se usa en muebles para saber si algo cabe; la imagen debe ir junto a las medidas escritas. La ficha técnica debe ser una tabla de una columna, agrupada, con unidades, y con nombres iguales entre productos del mismo tipo: el 30 % de los sitios es inconsistente.', l: ['bMedidas', 'bFichaT'] },
-              propone: 'Una sección "Ficha técnica" abierta, en tabla de una columna agrupada en medidas, producto y sensación, con los mismos nombres, unidades y orden en todos los modelos del mismo tipo (lo que falta dice "Sin dato" en vez de esconderse), y la imagen con medidas al lado. Se usa la imagen con medidas de rosen.cl (descargadas el 01-12-2026 y revisadas una a una: solo se muestran si su dibujo coincide con el tipo y el tamaño del producto; 43 de 106 colchones, 19 de 93 camas europeas, ninguna de 49 box spring); donde rosen.cl no la tiene, se dibuja un esquema visto desde arriba con el ancho y el largo de lo elegido. "Ver medidas", junto al título de la selección, lleva a esa imagen.',
+              propone: 'Una sección "Ficha técnica" abierta, en tabla de una columna agrupada en medidas, producto y sensación, con los mismos nombres, unidades y orden en todos los modelos del mismo tipo (lo que falta dice "Sin dato" en vez de esconderse), y la imagen con medidas al lado. Se usa la imagen con medidas de rosen.cl (descargadas el 1 de diciembre de 2026 y revisadas una a una: solo se muestran si su dibujo coincide con el tipo y el tamaño del producto; 43 de 106 colchones, 19 de 93 camas europeas, ninguna de 49 box spring); donde rosen.cl no la tiene, se dibuja un esquema visto desde arriba con el ancho y el largo de lo elegido. "Ver medidas", junto al título de la selección, lleva a esa imagen.',
               datos: 'En las mismas fichas, la pestaña "Ficha técnica" (características y dimensiones) se lleva el 9,0 % de los clics y toques (2.072 de 22.975). Además, el 74 % de los saltos entre fichas son para ver otra medida del mismo modelo.',
               porque: 'Las medidas son de lo que más se busca en la ficha, y la v2 no mostraba las alturas.',
               limite: 'En el prototipo, las alturas solo están para New style 6 (leídas en sus imágenes con medidas); en el sitio vienen de la ficha técnica de cada producto. El esquema no muestra el alto porque no está en los datos: la imagen con medidas real de cada producto sería mejor.',
@@ -335,16 +335,16 @@
               fuente: 'Microsoft Clarity, clics por elemento y profundidad de scroll, ' + VENTANA + '.' },
             { id: 'F12', decision: 'C4', sel: ['.hy-ent', '.hy-devol'], tipo: 'parcial', titulo: 'Costo de despacho y devoluciones junto al botón',
               propone: 'En la zona de compra: el costo de despacho ("desde $29.990"), cómo se elige la fecha, por qué la entrega express no aplica, un detalle de horarios y costos, y dos líneas con las condiciones de cambio y la garantía. La política completa queda en un plegable más abajo y en rosen.cl.',
-              datos: 'Los montos y condiciones son los publicados en rosen.cl el 30-11-2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; express solo para ropa de cama y almohadas. Cambios: 30 días corridos desde la entrega, sin uso y con embalaje original; el retiro cuesta lo mismo que el despacho. Garantía legal de 6 meses y 6 adicionales en colchones y bases.',
+              datos: 'Los montos y condiciones son los publicados en rosen.cl el 30 de noviembre de 2026: en la Región Metropolitana, despacho de colchones, box spring y muebles desde $29.990 todo el día (9 a 20 h) y $39.990 en los tramos mañana, tarde o noche; la fecha se elige al comprar; express solo para ropa de cama y almohadas. Cambios: 30 días corridos desde la entrega, sin uso y con embalaje original; el retiro cuesta lo mismo que el despacho. Garantía legal de 6 meses y 6 adicionales en colchones y bases.',
               porque: 'Costo de despacho y política de devolución son de lo primero que se busca antes de comprar un producto grande. Mostrarlos junto al botón evita que la duda aparezca recién en el carro.',
               limite: 'No hay datos de comportamiento del sitio sobre esto: la razón es investigación externa. La tabla de costos publicada no llega a Ñuñoa (comuna de ejemplo), por eso dice "desde"; y el sitio no publica un plazo en días para colchones, así que no se muestra una fecha estimada: debe venir del sistema de despacho. Las páginas de rosen.cl se contradicen en algunos puntos (cobertura de la II región, monto de Antofagasta, qué productos se retiran en tienda) y la pregunta frecuente del prototipo "¿Hacen despacho a todo Chile?" dice que sí.',
               refs: { n: 'Baymard: el 64 % busca el costo de despacho en la ficha y el 43 % de los sitios no lo muestra; recomienda dar una fecha de entrega y no solo un plazo. El 60 % busca la política de devolución en la ficha.', l: ['bDespacho', 'bFecha', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Aperturas de "Horarios y costos de despacho" y de "Ver condiciones", y abandono del carro en el paso de despacho.',
-              fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30-11-2026).' },
+              fuente: 'rosen.cl: preguntas frecuentes, cambios y devoluciones, y términos y condiciones (leídos el 30 de noviembre de 2026).' },
             { id: 'F13', decision: 'C3', sel: ['#opiniones-t'], tipo: 'datos', pos: 'texto', titulo: 'Opiniones a todo el ancho, con cifras reales',
               propone: 'Las opiniones van a todo el ancho, bajo "La innovación del descanso", con la estructura de la ficha v1 (widget de Verificado): valoración, reparto de 5 a 1 estrellas en barras que filtran, porcentaje con 4 o 5 estrellas, comodidad, diseño y firmeza percibida. Los comentarios quedan como espacio reservado.',
-              datos: 'Cifras reales de Verificado, agregadas por modelo: 739 reseñas publicables de camas y colchones entre el 01-02 y el 30-09-2026, sin duplicados; 22 de los 32 modelos del prototipo tienen reseñas. New style 6: 4,9 con 54 opiniones (50 de 5 estrellas); el 100 % dice que comodidad y diseño cumplieron o superaron sus expectativas.',
+              datos: 'Cifras reales de Verificado, agregadas por modelo: 739 reseñas publicables de camas y colchones entre el 1 de febrero y el 30 de septiembre de 2026, sin duplicados; 22 de los 32 modelos del prototipo tienen reseñas. New style 6: 4,9 con 54 opiniones (50 de 5 estrellas); el 100 % dice que comodidad y diseño cumplieron o superaron sus expectativas.',
               porque: 'Baymard encontró que el reparto por estrellas es lo más usado de la sección de opiniones, más que las reseñas una a una. Con cifras reales, además, la ficha deja de mostrar valores inventados.',
               limite: 'Se agrupan por modelo, no por tamaño ni tipo, porque muchas reseñas no traen el tamaño. Con 5 reseñas o menos el reparto se oculta (Baymard). "Materialidad" no se pregunta en camas y colchones, así que se reemplaza por la firmeza percibida. "Con 4 o 5 estrellas" reemplaza al "recomiendan" de la v1, que no está en los datos. Los comentarios no se publican: el repositorio es público y traen datos personales. Las reseñas son de compradores invitados por correo: hay pocas de 1 y 2 estrellas.',
               refs: { n: 'Baymard: el resumen con reparto por estrellas debe ser un gráfico de barras horizontales, a la vista y que filtre por estrella; el 43 % de los sitios no lo tiene. Ordenar por valoración debe considerar también la cantidad de reseñas.', l: ['bOpiniones', 'bOrdenVal'] },
@@ -372,11 +372,11 @@
               propone: 'Bajo la zona de compra, "Completa tu cama" ofrece cubrecolchón, sábana y almohada en la medida del producto, cada uno con su precio y un botón "Agregar" que no marca nada por defecto. En el carro se repiten solo esos mismos complementos.',
               datos: SIN_DATO,
               porque: 'No hay una medición de Rosen: no revisamos qué se compra junto con un colchón. La razón viene de Baymard: los complementos van en la ficha, separados de las alternativas, porque en el carro pueden distraer del pago; solo el 42 % de los sitios muestra los dos grupos por separado. En el carro, el 52 % de los sitios sugiere productos poco relevantes, y Baymard recomienda mostrar solo los compatibles con lo agregado. Por eso cada complemento aparece en la medida del producto y se omite si no existe en esa medida.',
-              limite: 'Son recomendaciones de investigación externa, no un dato de Rosen. Los precios por medida se leyeron en rosen.cl el 15-12-2026 y pueden cambiar. En el prototipo la sábana se agrega sin elegir color.',
+              limite: 'Son recomendaciones de investigación externa, no un dato de Rosen. Los precios por medida se leyeron en rosen.cl el 15 de diciembre de 2026 y pueden cambiar. En el prototipo la sábana se agrega sin elegir color.',
               refs: { n: 'Baymard: alternativas y complementos por separado en la ficha (42 % lo hace); en el carro, solo sugerencias compatibles (52 % falla). NN/g: no agregar productos sin que la persona lo pida.', l: ['bSugerencias', 'bCarroSug', 'nngSneaking'] },
               solidez: '—',
               medir: 'Clics en "Agregar" de cada complemento y pedidos que incluyen un colchón y un complemento, contra los de antes del cambio.',
-              fuente: 'Baymard Institute y NN/g (artículos enlazados); precios de rosen.cl, 15-12-2026.' }
+              fuente: 'Baymard Institute y NN/g (artículos enlazados); precios de rosen.cl, 15 de diciembre de 2026.' }
         ]
     };
 
@@ -465,7 +465,7 @@
         if (filtroDec && decs.indexOf(filtroDec) < 0) filtroDec = '';
         const cuenta = {}; notas.forEach(n => { cuenta[n.tipo] = (cuenta[n.tipo] || 0) + 1; });
         cuerpo.innerHTML =
-            '<p class="nt-intro">Cada marca en la página explica una decisión con datos del sitio actual: GA4, Microsoft Clarity y GTmetrix, del ' + VENTANA + '. ' +
+            '<p class="nt-intro">Cada marca en la página explica una decisión con datos del sitio actual: GA4 y Microsoft Clarity, ' + VENTANA + ', y GTmetrix, de junio y julio de 2026. ' +
             'Los datos muestran el problema de hoy y la dirección del cambio. <strong>No prueban que esta propuesta sea mejor</strong>: eso se sabrá al medirla.</p>' +
             '<ul class="nt-leyenda">' + Object.keys(TIPOS).filter(t => cuenta[t]).map(t => '<li><span class="nt-punto nt-' + t + '" aria-hidden="true"></span>' + TIPOS[t] + ' <span class="nt-n">' + cuenta[t] + '</span></li>').join('') + '</ul>' +
             '<details class="nt-solidez"><summary>Cómo leer la solidez</summary><ul>' +
@@ -485,7 +485,7 @@
         const ejemplo = n.ejemplo ? '<figure class="nt-ejemplo"><a href="images/' + n.ejemplo[0] + '" target="_blank" rel="noopener"><img src="images/' + n.ejemplo[0] + '" alt="Captura de ' + n.ejemplo[1] + ': ' + n.ejemplo[2] + '" loading="lazy"></a>' +
             '<figcaption><strong>' + n.ejemplo[1] + '.</strong> ' + n.ejemplo[2] + ' Captura del análisis v1, no vuelta a revisar.</figcaption></figure>' : '';
         const refs = n.refs ? n.refs.n + '<ul class="nt-refs">' + n.refs.l.map(k => '<li><a href="' + REF[k][1] + '" target="_blank" rel="noopener">' + REF[k][0] + '<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>' + ejemplo +
-            '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30-11-2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
+            '<small class="nt-refs-n">Investigación y ejemplos externos (citados en el análisis v1 o en la revisión de buenas prácticas del 30 de noviembre de 2026). No son datos del sitio de Rosen ni prueban nada sobre esta propuesta.</small>' : '';
         cuerpo.innerHTML =
             '<button type="button" class="nt-volver" data-indice>← Todas las notas</button>' +
             '<p class="nt-tipo">' + chip(n) + TIPOS[n.tipo] + '</p>' +
@@ -601,7 +601,7 @@
           x: 'Esto llegó de Sofía. La visita parte de aquí.', l: ['Landing de líneas de colchonería', 'PDP Colchonería', 'PLPs'] },
         { t: 'Cómo lo revisamos', c: 'Datos del sitio actual, opiniones reales e investigación externa',
           x: 'Cada decisión de la propuesta se apoya en alguna de estas fuentes.',
-          l: ['<b>Sitio actual</b>GA4 y Microsoft Clarity, del ' + VENTANA + ', y GTmetrix, de junio y julio de 2026. Las cifras se recalcularon y verificaron en BigQuery en noviembre.',
+          l: ['<b>Sitio actual</b>GA4 y Microsoft Clarity, ' + VENTANA + ', y GTmetrix, de junio y julio de 2026. Las cifras se recalcularon y verificaron en BigQuery en noviembre.',
               '<b>Opiniones reales</b>739 comentarios que los clientes dejaron en los productos, recopilados por Verificado (febrero a septiembre de 2026). Se usan solo en cifras agregadas, sin los textos.',
               '<b>Investigación externa</b>Buenas prácticas de Baymard Institute y Nielsen Norman Group, y ejemplos de otros sitios del rubro.',
               '<b>Sin datos personales</b>No se consultaron datos de clientes.'],
@@ -609,30 +609,30 @@
         { t: 'Qué pasa hoy', c: 'Seis problemas de navegación',
           x: 'El 70,7 % de quienes visitan Líneas usa el móvil: por eso cada solución se piensa primero para el teléfono.',
           problemas: [
-              ['El recorrido tiene un paso de más', 'Para llegar al carrito hay que pasar por seis pasos y cargar cuatro páginas: Menú, Guía, Líneas, un listado intermedio, la ficha y el carrito. El listado sobra: aparece porque "Ver más" no lleva directo al modelo.', 'Lo comprobamos recorriendo rosen.cl el 14-12-2026.',
-                { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14-12-2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
+              ['El recorrido tiene un paso de más', 'Para llegar al carrito hay que pasar por seis pasos y cargar cuatro páginas: Menú, Guía, Líneas, un listado intermedio, la ficha y el carrito. El listado sobra: aparece porque "Ver más" no lleva directo al modelo.', 'Lo comprobamos recorriendo rosen.cl el 14 de diciembre de 2026.',
+                { v: 'p1-recorrido.mp4', p: 'p1-inicio.webp', c: 'Grabado en rosen.cl el 14 de diciembre de 2026, recorrido completo: menú "Camas y Colchones" (lleva a la Guía), Guía, Líneas, "Ver más" de New Style 6 (listado de 16 productos que mezcla boxets, camas europeas y colchones de todas las medidas), ficha y carrito. Seis pasos y cuatro páginas que cargar antes de llegar al carrito.' }],
               ['En Líneas no se ve el precio "desde" de cada modelo', 'Líneas muestra solo el rango de precios de la línea, no el de cada modelo. Para saber cuánto cuesta uno, hay que salir de la página.', 'Lo vimos en rosen.cl. Es buena práctica según Baymard Institute; su efecto en ventas no está medido.',
-                { i: 'p2-precio.webp', c: 'Hoy: Líneas en rosen.cl, 14-12-2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.',
+                { i: 'p2-precio.webp', c: 'Hoy: Líneas en rosen.cl, 14 de diciembre de 2026. La línea muestra un rango referencial para cama de 2 plazas y las tarjetas de modelo no tienen precio.',
                   l: [
                       '<b>Sin precio por modelo</b>Las tarjetas muestran nombre, descripción, firmeza y adaptación, pero no cuánto cuesta el modelo.',
                       '<b>Un solo rango por línea</b>"Desde $499.990 - Hasta $849.990", referencial para cama de 2 plazas, aunque se busque otro tamaño o tipo.',
                       '<b>Sin orden ni filtro por precio</b>No se pueden ordenar los modelos por precio ni dejar fuera los que se pasan del presupuesto.',
                       '<b>Hay que salir para saberlo</b>El precio aparece recién al abrir "Ver más", en el listado del modelo o en su ficha.'] }],
-              ['Cambiar de medida obliga a cambiar de ficha', 'Cada medida es una página distinta: para ver otra, se vuelve a cargar la ficha completa en vez de cambiar solo la medida y el precio.', 'Cada cambio tardó unos 3,5 s (14-12-2026). En camas y colchones, 3 de cada 4 saltos entre fichas son otra medida (74 %).',
-                { v: 'p3-cambio-medida.mp4', p: 'p3-ficha-url.webp', c: 'Grabado en rosen.cl el 14-12-2026. Arriba se ve la dirección de la página y cuánto tarda cada cambio: 2 Plazas → King, 3,7 s; King → 1 Plaza, 3,5 s. Ya con parte de los archivos guardados en el navegador: la primera carga pesó 9,5 MB y cada cambio volvió a pedir cerca de 480 archivos.' }],
-              ['"Ver más" lleva a páginas distintas', 'Falta coherencia de diseño: el mismo botón lleva a listados con otra estructura. En 30 de 34 es "Camas y Colchones", con el filtro bajo un banner, y en 4 una línea o colección, con el filtro bajo el título.', 'Revisamos los 34 "Ver más" en rosen.cl el 14-12-2026. No hay datos de uso.',
-                { i: 'p4-destinos.webp', c: 'rosen.cl, 14-12-2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno. El primero llega a la página general; los otros tres, a un listado de línea o colección.',
+              ['Cambiar de medida obliga a cambiar de ficha', 'Cada medida es una página distinta: para ver otra, se vuelve a cargar la ficha completa en vez de cambiar solo la medida y el precio.', 'Cada cambio tardó unos 3,5 s (14 de diciembre de 2026). En camas y colchones, 3 de cada 4 saltos entre fichas son otra medida (74 %).',
+                { v: 'p3-cambio-medida.mp4', p: 'p3-ficha-url.webp', c: 'Grabado en rosen.cl el 14 de diciembre de 2026. Arriba se ve la dirección de la página y cuánto tarda cada cambio: 2 Plazas → King, 3,7 s; King → 1 Plaza, 3,5 s. Ya con parte de los archivos guardados en el navegador: la primera carga pesó 9,5 MB y cada cambio volvió a pedir cerca de 480 archivos.' }],
+              ['"Ver más" lleva a páginas distintas', 'Falta coherencia de diseño: el mismo botón lleva a listados con otra estructura. En 30 de 34 es "Camas y Colchones", con el filtro bajo un banner, y en 4 una línea o colección, con el filtro bajo el título.', 'Revisamos los 34 "Ver más" en rosen.cl el 14 de diciembre de 2026. No hay datos de uso.',
+                { i: 'p4-destinos.webp', c: 'rosen.cl, 14 de diciembre de 2026. Cuatro "Ver más" de la misma página de Líneas y la página a la que llega cada uno. El primero llega a la página general; los otros tres, a un listado de línea o colección.',
                   l: [
                       '<b>Mismo resultado, otra presentación</b>Los cuatro listados están filtrados por el modelo elegido.',
                       '<b>Título distinto</b>"Camas y Colchones" en 30 de los 34 botones; el nombre de la línea o colección en los otros 4.',
                       '<b>El filtro cambia de lugar</b>En la página general queda bajo un banner y un carrusel de categorías; en las líneas, justo bajo el título.',
                       '<b>No se sabe cuál toca</b>Nada en el botón "Ver más" anticipa a qué tipo de página va a llegar.'] }],
               ['La ayuda para elegir casi no se usa', 'El recomendador está en un sitio externo que se abre en otra pestaña, así que no podemos saber qué pasa después de usarlo.', 'Solo el 2,5 % de las sesiones de la Guía lo usa.',
-                { i: 'p5-recomendador.webp', c: 'rosen.cl, 14-12-2026. La tarjeta "Recomendador" de la Guía abre, en otra pestaña, el sitio de un proveedor externo.' }],
-              ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 segundos en blanco y tardan entre 9 y 13 segundos en cargar por completo.', 'Medido el 14-12-2026; GTmetrix registró hasta 16 s en la ficha.',
-                { i: 'p6-carga.webp', c: 'Carga sin caché en escritorio, dos veces por página, el 14-12-2026. Cada cuadro muestra lo que se veía en ese segundo. En la segunda carga, la ficha estuvo 7 s en blanco.' }]
+                { i: 'p5-recomendador.webp', c: 'rosen.cl, 14 de diciembre de 2026. La tarjeta "Recomendador" de la Guía abre, en otra pestaña, el sitio de un proveedor externo.' }],
+              ['Las páginas tardan en aparecer', 'Guía, Líneas y la ficha pasan unos 3 segundos en blanco y tardan entre 9 y 13 segundos en cargar por completo.', 'Medido el 14 de diciembre de 2026; GTmetrix registró hasta 16 s en la ficha.',
+                { i: 'p6-carga.webp', c: 'Carga sin caché en escritorio, dos veces por página, el 14 de diciembre de 2026. Cada cuadro muestra lo que se veía en ese segundo. En la segunda carga, la ficha estuvo 7 s en blanco.' }]
           ],
-          pie: 'Fuentes: revisión de rosen.cl y medición de carga (14-12-2026), GA4 (' + VENTANA + ') y GTmetrix (junio y julio de 2026).' },
+          pie: 'Fuentes: revisión de rosen.cl y medición de carga (14 de diciembre de 2026), GA4 (' + VENTANA + ') y GTmetrix (junio y julio de 2026).' },
         { t: 'El recorrido propuesto', c: 'Un paso menos hasta el carrito',
           x: 'Líneas y el listado intermedio se funden en Modelos, y lo que se elige en la Guía no se vuelve a preguntar.',
           flujo: [
@@ -659,7 +659,7 @@
               ['Tema Rosen · frontend', '12 de 32', 'Panel de búsqueda, tarjetas con precio por tamaño, listado agrupado por línea, comparador, zona de compra con barra fija, complementos, galería e índice de secciones.'],
               ['Page Builder', '5 de 32', 'Servicios, despacho y devoluciones, ayudas, "La innovación del descanso" y garantía: bloques de contenido editables.'],
               ['Administrador', '2 de 32', 'Orden y nombre de los filtros, e imágenes con medidas y fotos de ambiente por producto.']],
-          pie: 'Basado en la revisión de rosen.cl del 06-12-2026, sin acceso al administrador. Lo que dice "por confirmar" en la pestaña Desarrollo hay que validarlo con el equipo técnico.' },
+          pie: 'Basado en la revisión de rosen.cl del 6 de diciembre de 2026, sin acceso al administrador. Lo que dice "por confirmar" en la pestaña Desarrollo hay que validarlo con el equipo técnico.' },
         { t: 'Cómo sabremos si funciona', c: 'Seis medidas y su punto de partida',
           x: 'No prometemos un porcentaje de mejora: comparamos el antes y el después con las mismas herramientas.',
           cifras: [
@@ -857,7 +857,7 @@
     })();
 
     // ---- Pestaña "Desarrollo": qué parte de cada pantalla se hace en Page Builder, en el administrador, en el tema (frontend) o en backend por Infracommerce.
-    // Basada en la revisión de las páginas públicas de rosen.cl (06-12-2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
+    // Basada en la revisión de las páginas públicas de rosen.cl (6 de diciembre de 2026), sin acceso al administrador: lo marcado "por confirmar" hay que validarlo con el equipo técnico.
     const QUIEN = {
         back: ['Infracommerce · backend', 'back'],
         front: ['Desarrollo del tema Rosen · frontend', 'front'],
@@ -921,7 +921,7 @@
         const l = DESARROLLO[pagina], cuenta = k => l.filter(x => x[0] === k).length;
         devPanel.innerHTML = '<div class="nt-cab"><div><p class="nt-pag">' + NOMBRE + ' · ' + l.length + ' elementos</p><h2 id="ntDevT">Qué hay que desarrollar</h2></div><button type="button" class="nt-x" aria-label="Cerrar el panel de desarrollo">×</button></div>' +
             '<div class="nt-cuerpo">' +
-            '<p class="nt-intro">Cada elemento de esta pantalla se hace en un lugar distinto. Basado en la revisión de rosen.cl del 06-12-2026, sin acceso al administrador: lo que dice "por confirmar" hay que validarlo con el equipo técnico.</p>' +
+            '<p class="nt-intro">Cada elemento de esta pantalla se hace en un lugar distinto. Basado en la revisión de rosen.cl del 6 de diciembre de 2026, sin acceso al administrador: lo que dice "por confirmar" hay que validarlo con el equipo técnico.</p>' +
             '<div class="nt-decs-b nt-dev-f" role="group" aria-label="Filtrar por quién lo construye"><button type="button" data-dev="" aria-pressed="' + !devFiltro + '">Todos ' + l.length + '</button>' +
                 Object.keys(QUIEN).filter(cuenta).map(k => '<button type="button" data-dev="' + k + '" aria-pressed="' + (devFiltro === k) + '">' + CORTO[k] + ' ' + cuenta(k) + '</button>').join('') + '</div>' +
             (cuenta('back') ? '<p class="nt-dev-resumen"><strong>' + cuenta('back') + ' elementos son backend de Infracommerce.</strong> El resto lo resuelve el tema, el contenido o el administrador.</p>' : '') +
