@@ -40,7 +40,7 @@
                 <p id="hySub" class="hy-cuenta" role="status" aria-live="polite"></p>
                 <div class="hy-orden"><span id="lblOrden">Ordenar por</span>
                     <select id="orden">
-                        <option value="relevancia">Más valorados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="descuento">Mayor descuento</option><option value="az">A a Z</option>
+                        <option value="linea">Por línea</option><option value="relevancia">Más valorados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="descuento">Mayor descuento</option><option value="az">A a Z</option>
                     </select>
                 </div>
             </div>
@@ -84,7 +84,8 @@ const q0 = new URLSearchParams(location.search);
 const ADAPTS = ['baja', 'media', 'alta'], VALS = [4.5, 4];
 const est = { tamano: Cat.TAMANOS.some(t => t.id === u.tamano) ? u.tamano : '2-plazas', tipo: u.tipo, firmeza: u.firmeza, linea: u.linea.filter(l => Cat.LINEAS.includes(l)), min: u.min, max: u.max,
     adapt: (q0.get('adapt') || '').split(',').filter(a => ADAPTS.includes(a)), val: VALS.includes(parseFloat(q0.get('val'))) ? parseFloat(q0.get('val')) : 0,
-    orden: ['relevancia', 'menor', 'mayor', 'descuento', 'az'].includes(u.orden) ? u.orden : 'relevancia' };
+    // Orden por defecto: por línea (sin parámetro en la URL). "Más valorados" se escribe como orden=valorados para no confundirse con el defecto.
+    orden: q0.get('orden') === 'valorados' ? 'relevancia' : ['menor', 'mayor', 'descuento', 'az'].includes(q0.get('orden')) ? q0.get('orden') : 'linea' };
 const carro = Shell.montar({ ruta: HY.RUTA, actual: 'lineas', guiaConBusqueda: true, menu: true, migas: [['Camas y Colchones', HY.RUTA + 'guia.html'], ['Modelos']] });
 const f = extra => { const o = Object.assign({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max, adapt: est.adapt, val: est.val }, extra || {});
     return Cat.filtrar(o).filter(i => (!o.adapt.length || o.adapt.includes(Cat.palabraAdapt(i.adaptacion))) && (!o.val || i.calificacion >= o.val)); };
@@ -118,7 +119,7 @@ function panel() {
     $('gMaxV').innerHTML = '<span>' + Cat.fmt(lo) + '</span><span>' + Cat.fmt(hi) + '</span>';
 }
 function tabs() {
-    const base = { tamano: est.tamano, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max, orden: est.orden };
+    const base = { tamano: est.tamano, firmeza: est.firmeza, linea: est.linea, min: est.min, max: est.max, orden: est.orden === 'linea' ? '' : est.orden === 'relevancia' ? 'valorados' : est.orden };
     $('tipos').innerHTML = [['', 'Todos']].concat(Cat.TIPOS.map(t => [t.url, t.plural])).filter(o => o[0] === '' || o[0] === est.tipo || f({ tipo: o[0] }).length > 0).map(o =>
         '<a href="' + Cat.hrefLineas(HY.RUTA, Object.assign({}, base, { tipo: o[0] })) + '" data-tipo="' + o[0] + '"' + (est.tipo === o[0] ? ' aria-current="page"' : '') + '>' + o[1] + ' <small>(' + f({ tipo: o[0] }).length + ')</small></a>').join('');
 }
@@ -153,9 +154,17 @@ function actualizarAyuda() {
     $('hyTam').innerHTML = '<span class="hy-tam-et">Tamaño ' + Cat.esc(tam.label) + ' · ' + HY.dim(tam.dimensiones) + '</span><span class="hy-tam-d">' + DESC_TAMANO[est.tamano] + '</span>';
 }
 
+// En qué se diferencia cada línea, resumido de los textos de cada línea en rosen.cl (Cat.TEXTO_LINEA)
+const LINEA_DIF = {
+    'Línea Esencial': 'Lo necesario para un buen descanso: adaptabilidad, resistencia y buenos materiales.',
+    'Línea Premium': 'Más tecnología, como resortes pocket advance y espumas zonificadas, para más adaptabilidad, soporte y comodidad.',
+    'Línea Advantage': 'Materiales de altísima calidad e innovaciones tecnológicas propias de cada modelo.',
+    'Selección Excelsior': 'Las mejores tecnologías y materiales del catálogo.'
+};
 function dibujar() {
-    lista = Cat.ordenar(f(), est.orden);
-    Cat.escribirUrl({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min || '', max: est.max || '', orden: est.orden, adapt: est.adapt, val: est.val || '' });
+    lista = Cat.ordenar(f(), est.orden === 'linea' ? 'relevancia' : est.orden);
+    if (est.orden === 'linea') lista = Cat.LINEAS.flatMap(l => lista.filter(i => i.linea === l)).concat(lista.filter(i => !Cat.LINEAS.includes(i.linea)));
+    Cat.escribirUrl({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, linea: est.linea, min: est.min || '', max: est.max || '', orden: est.orden === 'linea' ? '' : est.orden === 'relevancia' ? 'valorados' : est.orden, adapt: est.adapt, val: est.val || '' });
     setTimeout(Cat.recordarLista, 0);
     Cat.guardarBusqueda({ tamano: est.tamano, tipo: est.tipo, firmeza: est.firmeza, max: est.max || 0 });
     $('orden').value = est.orden; selectsPropios.forEach(x => x.sync());
@@ -165,7 +174,22 @@ function dibujar() {
     chipsAct = chips();
     $('activos').innerHTML = chipsAct.map((c, i) => '<span class="hy-activo">' + Cat.esc(c[0]) + '<button type="button" data-q="' + i + '" aria-label="Quitar ' + Cat.esc(c[0]) + '">×</button></span>').join('');
     $('nFiltros').textContent = chipsAct.length ? '(' + chipsAct.length + ')' : '';
-    if (lista.length) $('grid').innerHTML = lista.map(i => HY.tarjeta(i, { comparar: true, vista: true, tambien: !!est.tipo, minPrecio: lista.length > 1 ? Cat.minimo(lista) : 0 })).join('');
+    const card = i => HY.tarjeta(i, { comparar: true, vista: true, tambien: !!est.tipo, minPrecio: lista.length > 1 ? Cat.minimo(lista) : 0 });
+    // Por línea: un encabezado por línea, de la más económica a la más alta, con su cantidad, su precio desde y en qué se diferencia
+    // Con presupuesto, primero la línea cuyo rango de precios (sin el tope) contiene el presupuesto o queda más cerca de él; luego las demás por cercanía.
+    // Si dos líneas lo contienen (se cruzan), va primero la más alta: el presupuesto es un tope y esa es la que alcanza.
+    const lineasOrden = () => { const con = Cat.LINEAS.filter(l => lista.some(i => i.linea === l));
+        const meta = est.max || est.min; if (!meta) return con;
+        const todo = f({ min: 0, max: 0 });
+        const dist = l => { const g = todo.filter(i => i.linea === l).map(i => i.precio), lo = Math.min(...g), hi = Math.max(...g);
+            return meta < lo ? lo - meta : meta > hi ? meta - hi : 0; };
+        return con.slice().sort((a, b) => dist(a) - dist(b) || Cat.LINEAS.indexOf(b) - Cat.LINEAS.indexOf(a)); };
+    const lo = est.orden === 'linea' ? lineasOrden() : [];
+    const cerca = (est.max || est.min) && lo.length > 1 ? lo[0] : '';
+    if (lista.length && est.orden === 'linea') $('grid').innerHTML = lo.map(l => { const g = lista.filter(i => i.linea === l);
+        return '<div class="hy-linea-g">' + (l === cerca ? '<span class="hy-linea-cerca">La más cercana a tu presupuesto</span>' : '') + '<h2>' + l + '</h2><p><strong>' + g.length + (g.length === 1 ? ' modelo' : ' modelos') + ' · desde ' + Cat.fmt(Cat.minimo(g)) + '</strong><span>' + LINEA_DIF[l] + '</span></p></div>' + g.map(card).join(''); }).join('') +
+        lista.filter(i => !Cat.LINEAS.includes(i.linea)).map(card).join('');
+    else if (lista.length) $('grid').innerHTML = lista.map(card).join('');
     else {
         const sug = chipsAct.map((c, i) => { const bak = JSON.stringify(est); c[1](); const n = f().length; Object.assign(est, JSON.parse(bak)); return n ? '<button type="button" class="ux-chip" data-q="' + i + '">Quitar «' + Cat.esc(c[0]) + '» (' + n + ')</button>' : ''; }).filter(Boolean).join('');
         $('grid').innerHTML = '<div class="ux-vacio"><h2>No hay modelos con estos filtros</h2><p>' + (sug ? 'Prueba quitando uno:' : 'Prueba con otro tamaño o tipo.') + '</p><div class="ux-chips" style="justify-content:center">' + sug + '</div></div>';

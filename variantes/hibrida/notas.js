@@ -64,6 +64,10 @@
         bFicha: ['Baymard: buenas prácticas de ficha 2026', 'https://baymard.com/blog/current-state-ecommerce-product-page-ux'], bComprar: ['Baymard: 35 buenas prácticas', 'https://baymard.com/blog/ecommerce-ux-best-practices'],
         bMedidas: ['Baymard: imagen con medidas', 'https://baymard.com/blog/dimensions-measurements-product-size-image'], bDevol: ['Baymard: devoluciones y despacho a la vista', 'https://baymard.com/blog/footer-needs-return-shipping-links'],
         nngFicha: ['NN/g: fichas de producto', 'https://www.nngroup.com/articles/ecommerce-product-pages/'],
+        bSugerencias: ['Baymard: alternativas y complementos en la ficha', 'https://baymard.com/blog/product-page-suggestions'], bCarroSug: ['Baymard: sugerencias en el carro', 'https://baymard.com/research-articles/product-recommendations-cart'],
+        nngSneaking: ['NN/g: no agregar sin permiso (sneaking)', 'https://www.nngroup.com/articles/sneaking/'],
+        bFiltrosEsenciales: ['Baymard: 5 filtros esenciales (línea o sub-marca)', 'https://baymard.com/blog/5-essential-filters'], bSobrecat: ['Baymard: no sobre-categorizar el catálogo', 'https://baymard.com/blog/ecommerce-over-categorization'],
+        nngAnclaje: ['NN/g: el principio de anclaje', 'https://www.nngroup.com/articles/anchoring-principle/'], nngTablas: ['NN/g: tablas comparativas', 'https://www.nngroup.com/articles/comparison-tables/'],
         bFiltros: ['Baymard: filtros para cada dato de la tarjeta', 'https://baymard.com/blog/have-filters-for-list-item-info'], bOrden: ['Baymard: 4 orden esenciales', 'https://baymard.com/research-articles/essential-sort-types'],
         bComparador: ['Baymard: comparadores fáciles de leer', 'https://baymard.com/blog/user-friendly-comparison-tools'],
         bEscala: ['Baymard: al menos una foto a escala', 'https://baymard.com/blog/in-scale-product-images'],
@@ -226,7 +230,16 @@
               refs: { n: 'Baymard: el 64 % busca el costo de despacho antes de comprar y el 43 % de los sitios no lo muestra en la ficha; el 60 % busca la política de devolución. En muebles, la logística de entrega y devolución da confianza para comprar.', l: ['bDespacho', 'bDevol'] },
               solidez: 'Media (montos publicados, con contradicciones entre páginas)',
               medir: 'Clics en "Ver condiciones" y abandono del carro en el paso de despacho, antes y después.',
-              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' }
+              fuente: 'rosen.cl: preguntas frecuentes y cambios y devoluciones (leídos el 30-11-2026).' },
+            { id: 'M7', decision: 'C2', sel: ['.hy-linea-g h2', '.hy-linea-g'], tipo: 'parcial', pos: 'texto', titulo: 'Modelos agrupados por línea, con su precio desde',
+              propone: 'El orden por defecto de Modelos es "Por línea": un encabezado por línea, de la más económica a la más alta, con cuántos modelos tiene, su precio desde y en qué se diferencia. Si viene un presupuesto desde la Guía, primero aparece la línea más cercana a ese tope, marcada como "La más cercana a tu presupuesto", y después las demás por cercanía. Al ordenar por precio, valoración, descuento o nombre, los grupos desaparecen. La línea sigue también como filtro.',
+              datos: 'En el catálogo del prototipo, los colchones 2 Plazas van de $129.990 a $169.990 en Esencial (5 modelos), de $219.990 a $549.990 en Premium (14), de $649.990 a $1.299.990 en Advantage (7) y de $1.249.990 a $1.999.990 en Excelsior (3). La página de Líneas actual no muestra el precio de cada modelo.',
+              porque: 'Las líneas son la escala de precio y de calidad de Rosen: de la línea más económica a la más alta el precio se multiplica por 15. Si la línea queda solo como filtro, para quien piensa que "son solo colchones" lo único visible es el precio. Agruparla dentro de un solo listado la mantiene a la vista sin volver a separar el catálogo: Baymard recomienda el filtro por línea o sub-marca y advierte que separar categorías por marca impide comparar productos parecidos. NN/g muestra que el precio de referencia ancla la percepción de valor: el "desde" de la línea siguiente cumple ese papel.',
+              limite: 'Los precios son del catálogo del prototipo; en octubre, 51 de 153 diferían de rosen.cl. Premium es amplia (su modelo más caro cuesta 2,5 veces el más barato) y Advantage y Excelsior se cruzan en el tramo más alto. Las diferencias entre líneas se resumen de los textos de cada línea, que son de marketing y no atributos comparables, como pide NN/g para que se entienda la diferencia de precio entre niveles. No sabemos cómo se reparten hoy las ventas por línea.',
+              refs: { n: 'Baymard: cuando una marca tiene líneas fuertes, conviene un filtro por línea (como "Jordan" dentro de Nike); separar el catálogo en categorías por marca o línea dificulta comparar productos con los mismos atributos, lo que respalda un solo listado. NN/g: las tablas comparativas fijas sirven para menos de 5 opciones, como niveles o planes, y para que la diferencia de precio se entienda los atributos deben ser comparables entre niveles; además, el precio de referencia ancla la percepción de valor.', l: ['bFiltrosEsenciales', 'bSobrecat', 'nngTablas', 'nngAnclaje'] },
+              solidez: 'Media (rangos del catálogo del prototipo)',
+              medir: 'Reparto de ventas por línea (cifra agregada de comercial) y precio promedio del colchón vendido, antes y después; uso del orden "Por línea" frente a los otros.',
+              fuente: 'Catálogo del prototipo (precios de rosen.cl rastreados el 16-10-2026); textos de cada línea en rosen.cl; Baymard Institute y NN/g (artículos enlazados).' }
         ],
         pdp: [
             { id: 'F1', decision: 'C4', sel: ['#medidas'], tipo: 'datos', titulo: 'Primero la medida',
@@ -354,7 +367,16 @@
               refs: { n: 'Baymard: el resumen con reparto por estrellas es lo más usado de la sección de opiniones.', l: ['bOpiniones'] },
               solidez: 'Alta (alcance en el sitio y cifras de Verificado) · Media (alcance en la v2)',
               medir: 'Clics en "Ver opiniones" del resumen y en las estrellas del encabezado.',
-              fuente: 'Microsoft Clarity, profundidad de scroll, ' + VENTANA + '; Verificado, reseñas de febrero a septiembre de 2026.' }
+              fuente: 'Microsoft Clarity, profundidad de scroll, ' + VENTANA + '; Verificado, reseñas de febrero a septiembre de 2026.' },
+            { id: 'F16', decision: 'C4', sel: ['#complementos h2', '#complementos'], tipo: 'sindato', pos: 'texto', titulo: 'Complementos en la misma medida',
+              propone: 'Bajo la zona de compra, "Completa tu cama" ofrece cubrecolchón, sábana y almohada en la medida del producto, cada uno con su precio y un botón "Agregar" que no marca nada por defecto. En el carro se repiten solo esos mismos complementos.',
+              datos: SIN_DATO,
+              porque: 'No hay una medición de Rosen: no revisamos qué se compra junto con un colchón. La razón viene de Baymard: los complementos van en la ficha, separados de las alternativas, porque en el carro pueden distraer del pago; solo el 42 % de los sitios muestra los dos grupos por separado. En el carro, el 52 % de los sitios sugiere productos poco relevantes, y Baymard recomienda mostrar solo los compatibles con lo agregado. Por eso cada complemento aparece en la medida del producto y se omite si no existe en esa medida.',
+              limite: 'Son recomendaciones de investigación externa, no un dato de Rosen. Los precios por medida se leyeron en rosen.cl el 15-12-2026 y pueden cambiar. En el prototipo la sábana se agrega sin elegir color.',
+              refs: { n: 'Baymard: alternativas y complementos por separado en la ficha (42 % lo hace); en el carro, solo sugerencias compatibles (52 % falla). NN/g: no agregar productos sin que la persona lo pida.', l: ['bSugerencias', 'bCarroSug', 'nngSneaking'] },
+              solidez: '—',
+              medir: 'Clics en "Agregar" de cada complemento y pedidos que incluyen un colchón y un complemento, contra los de antes del cambio.',
+              fuente: 'Baymard Institute y NN/g (artículos enlazados); precios de rosen.cl, 15-12-2026.' }
         ]
     };
 
@@ -557,6 +579,7 @@
         M4: ['19 %', 'de las sesiones en escritorio salta de ficha en ficha para comparar. El comparador permite hacerlo sin ir y volver.'],
         M5: ['25,7 %', 'de quienes ven Líneas ve la Guía poco después. El enlace "Guía" vuelve con lo que ya elegiste.'],
         M6: ['desde $29.990', 'cuesta el despacho en la Región Metropolitana, y los cambios y devoluciones son hasta 30 días. Se ven sobre los resultados.'],
+        M7: ['×15', 'sube el precio de la línea más económica a la más alta en colchones 2 Plazas. Por eso Modelos parte agrupado por línea, con su precio desde: la escala queda a la vista y no solo en un filtro.'],
         F1: ['74 %', 'de los saltos entre fichas es el mismo modelo en otra medida. Por eso la medida va primero, dentro de la misma ficha.'],
         F2: ['≈1 %', 'de los saltos entre fichas es el mismo modelo en otro tipo. Por eso el tipo es solo un enlace al final de la selección.'],
         F3: ['≈72 %', 'de las grabaciones de la ficha es en móvil. La compra queda junto a lo que acabas de elegir y una barra fija mantiene el botón a mano.'],
@@ -569,7 +592,8 @@
         F12: ['desde $29.990', 'cuesta el despacho en la Región Metropolitana. El costo y las condiciones de cambio van junto al botón de compra.'],
         F13: ['739 reseñas', 'reales de Verificado (feb a sep 2026) alimentan esta sección: reparto por estrellas, comodidad, diseño y firmeza percibida de cada modelo.'],
         F14: ['76 %', 'de quienes compraron New style 6 la sienten firme, aunque el catálogo la clasifica como intermedia. Lo mismo pasa con otros modelos.'],
-        F15: ['1 de cada 8', 'visitas en móvil llega a las opiniones. Por eso un resumen con las cifras reales va junto a la compra.']
+        F15: ['1 de cada 8', 'visitas en móvil llega a las opiniones. Por eso un resumen con las cifras reales va junto a la compra.'],
+        F16: ['42 %', 'de los sitios que revisó Baymard muestra en la ficha alternativas y complementos por separado. Aquí el cubrecolchón, la sábana y la almohada aparecen en la medida del producto, sin venir marcados.']
     };
     // Pasos de presentación: no apuntan a un elemento de la página, abren la visita con el contexto
     const PRESENTACION = [
@@ -690,6 +714,7 @@
     const visitaGrupo = document.createElement('div');
     visitaGrupo.className = 'nt-vgrupo' + (pagina === 'pdp' ? ' nt-vgrupo-pdp' : '');
     visitaGrupo.appendChild(visitaBoton); visitaGrupo.appendChild(ojo); visitaGrupo.appendChild(vista); pintarOjo();
+    if (!EN_MARCO) document.body.classList.add('nt-con-grupo');
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +

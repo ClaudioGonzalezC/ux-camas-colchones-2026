@@ -219,8 +219,21 @@ function iniciar() {
             sec('masInfo', 'Más sobre el producto', '<div class="ux-acordeon">' + masP + '</div>') +
             sec('preguntas', 'Preguntas frecuentes', '<div class="ux-acordeon">' + FAQ_PDP.map(x => '<details><summary>' + x[0] + '</summary><div>' + x[1] + '</div></details>').join('') + '</div>');
     }
-    // Accesorios que se sugieren al agregar al carro (se muestran dentro del cajón del carro)
-    const sugerencias = '<h3>Completa tu compra</h3><ul class="hy-sug">' + ACCESORIOS.map(a => '<li><img src="' + a.imagen + '" alt="" width="64" height="64" loading="lazy"><div><strong>' + a.nombre + '</strong><span>' + (a.desde ? 'Desde ' : '') + Cat.fmt(a.precio) + (a.precioNormal > a.precio ? ' <s>' + Cat.fmt(a.precioNormal) + '</s>' : '') + '</span></div><a class="ux-link" href="' + a.url + '" target="_blank" rel="noopener">Ver en rosen.cl<span class="sr-only"> (se abre en otra pestaña)</span></a></li>').join('') + '</ul>';
+    // Complementos en la misma medida del producto (Baymard: los complementos van en la ficha, separados de las alternativas, y deben ser compatibles).
+    // Solo para colchones, camas europeas y box spring; cada complemento aparece solo si existe en esa medida. Precios de rosen.cl (15-12-2026).
+    const COMPL = ['colchon', 'camaEuropea', 'boxSpring'].includes(item.tipoKey) && typeof COMPLEMENTOS !== 'undefined'
+        ? COMPLEMENTOS.map(c => { const m = c.medida ? c.medida(item.tamano) : item.tamanoLabel, pr = c.precios[c.medida ? m : item.tamano];
+            return pr ? Object.assign({}, c, { medidaTxt: m, precio: pr[0], precioNormal: pr[1] }) : null; }).filter(Boolean)
+        : [];
+    const filaCompl = (c, conBoton) => '<li><img src="' + c.imagen + '" alt="" width="64" height="64" loading="lazy"><div><strong>' + c.nombre + '</strong>' +
+        '<span class="hy-compl-m">' + c.medidaTxt + ' · ' + c.para + '</span><span>' + Cat.fmt(c.precio) + (c.precioNormal > c.precio ? ' <s>' + Cat.fmt(c.precioNormal) + '</s>' : '') + '</span></div>' +
+        '<div class="hy-compl-acc">' + (conBoton ? '<button type="button" class="v-btn hy-compl-add" data-compl="' + c.id + '">Agregar<span class="sr-only"> ' + c.nombre + ' al carro</span></button>' : '') +
+        '<a class="ux-link" href="' + c.url + '" target="_blank" rel="noopener">Ver en rosen.cl<span class="sr-only"> (se abre en otra pestaña)</span></a></div></li>';
+    const complementosSec = () => COMPL.length ? '<section class="ux-bloque" id="complementos" aria-labelledby="complT"><h2 id="complT">Completa tu cama</h2>' +
+        '<p class="ux-meta" style="margin:-6px 0 14px">En la medida de este producto (' + item.tamanoLabel + '). Se agregan aparte, no vienen incluidos.</p>' +
+        '<ul class="hy-sug hy-compl">' + COMPL.map(c => filaCompl(c, true)).join('') + '</ul></section>' : '';
+    // En el carro, después de agregar, se repiten solo estos complementos compatibles (ya no la funda de cojín, que no corresponde a una cama)
+    const sugerencias = COMPL.length ? '<h3>Completa tu compra</h3><ul class="hy-sug">' + COMPL.map(c => filaCompl(c, false)).join('') + '</ul>' : '';
     Shell.sugerir(sugerencias);
 
     // ---- Secciones de selección de la ficha: ?ficha=a (frontend-design) · ?ficha=b (UI UX Pro Max) · sin parámetro: la versión actual ----
@@ -344,7 +357,7 @@ function iniciar() {
         '<a class="ux-val" href="#opiniones" id="verOpiniones">' + HY.valTexto(item) + '</a>' +
         '<div class="ux-pdp-precio" id="precio" aria-live="polite"></div><p class="ux-cuotas" id="cuotas"></p>' +
         (FICHA ? entregaBloque() : '') + '</div>' +
-        seccionesFicha() + infoSecs() +
+        seccionesFicha() + complementosSec() + infoSecs() +
       '</div></div>' + capasSec + opinionesSec() +
 
     '<section class="ux-bloque ux-bajo" aria-labelledby="altT"><h2 id="altT">Si dudas, mira también</h2><p class="ux-meta" style="margin:-6px 0 18px">Mismo tipo y tamaño, ordenadas por cercanía de precio.</p>' +
@@ -436,6 +449,19 @@ function iniciar() {
     document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('hy-zoomable')) { ev.preventDefault(); verEnGaleria(ev.target); } });
     // "Ver condiciones" abre el plegable de devoluciones antes de que comun.js desplace la página hasta él (fase de captura: corre primero)
     document.addEventListener('click', ev => { const ab = ev.target.closest('[data-abrir]'); if (ab && $(ab.dataset.abrir)) $(ab.dataset.abrir).open = true; }, true);
+    // Galería fija en escritorio aunque sea más alta que la pantalla: el 'top' queda en 16 px o, si no cabe, en negativo, para que primero se vea entera
+    // al desplazarse y luego acompañe a la columna derecha hasta el final de la ficha
+    const gal = document.querySelector('.ux-gal');
+    if (gal) {
+        const ajustarGal = () => { gal.style.top = Math.min(16, innerHeight - gal.offsetHeight - 16) + 'px'; };
+        ajustarGal(); addEventListener('resize', ajustarGal);
+        if (window.ResizeObserver) new ResizeObserver(ajustarGal).observe(gal);
+    }
+    document.querySelectorAll('.hy-compl-add').forEach(b => b.addEventListener('click', () => {
+        const c = COMPL.find(x => x.id === b.dataset.compl); if (!c) return;
+        Cat.carro.agregar({ id: 'compl-' + c.id, nombreCompleto: c.nombre, dimensiones: c.medidaTxt, precio: c.precio, precioNormal: c.precioNormal, imagen: c.imagen }, { medida: c.medidaTxt });
+        Shell.aviso('Agregaste ' + c.nombre + ' (' + c.medidaTxt + ') al carro');
+    }));
     document.querySelectorAll('.js-agregar').forEach(btn => btn.addEventListener('click', () => { const p = total(), bc = baseActiva(); Cat.carro.agregar(item, { medida, base: base || (bc ? bc.nombre : null), qty, precio: p.precio, precioNormal: p.precioNormal, imagen: imagenes()[0] }); shell.abrirCarro(); }));
     pintar();
     // La barra fija se oculta mientras el botón "Agregar al carro" de la página está a la vista: así siempre hay un botón a mano, pero nunca dos a la vez.

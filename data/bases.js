@@ -227,3 +227,17 @@ const ACCESORIOS = [
   "imagen": "./images/productos/accesorios/funda-cojin.webp"
  }
 ];
+/* Complementos de la ficha, con el precio de cada medida. Leídos en rosen.cl el 15-12-2026 (precio oferta / normal).
+   Solo se muestran los que existen en la medida del producto: el cubrecolchón no tiene Full ni Queen; la almohada es Americana, o King para King y Super King. */
+const COMPLEMENTOS = [
+ { id: 'cubrecolchon', nombre: 'Cubrecolchón Copper Health Impermeable', url: 'https://www.rosen.cl/cubrecolchon-copper-health-impermeable.html',
+   imagen: './images/productos/accesorios/cubrecolchon.webp', para: 'Protege el colchón de líquidos y manchas.',
+   precios: { '1-plaza': [33990, 39990], '1-5-plazas': [37990, 44990], '2-plazas': [46990, 54990], 'king': [54990, 64990], 'super-king': [63990, 74990] } },
+ { id: 'sabana', nombre: 'Sábana 300 Hilos Algodón Lisa', url: 'https://www.rosen.cl/sabana-300-hilos-algodon-lisa.html',
+   imagen: './images/productos/accesorios/sabana.webp', para: 'Juego de sábanas de algodón, en 9 colores.',
+   precios: { '1-plaza': [48990, 57990], '1-5-plazas': [49990, 59990], 'full': [61990, 72990], '2-plazas': [67990, 79990], 'queen': [69990, 82990], 'king': [72990, 84990], 'super-king': [76990, 89990] } },
+ { id: 'almohada', nombre: 'Almohada Fibra Light', url: 'https://www.rosen.cl/almohada-fibra-light.html',
+   imagen: './images/productos/14012528-1new.webp', para: 'Almohada de fibra, en medida Americana o King.',
+   medida: t => (t === 'king' || t === 'super-king') ? 'King' : 'Americana',
+   precios: { 'Americana': [7990, 8990], 'King': [9990, 11990] } }
+];

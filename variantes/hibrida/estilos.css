@@ -702,8 +702,10 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 .ux-link:hover, a.ux-val:hover span { color: var(--oferta); }
 
 
-/* Bajo la galería del colchón New style 6: foto de ambiente + imagen con medidas, y el video. La galería deja de ser fija porque queda más alta que la pantalla. */
+/* Bajo la galería del colchón New style 6: foto de ambiente + imagen con medidas, y el video. La galería queda más alta que la pantalla: en escritorio sigue fija,
+   pero con un 'top' negativo (lo calcula pdp.html) para que se desplace hasta mostrar su final y desde ahí acompañe a la columna derecha. */
 .ux-gal:has(.hy-gal-bajo) { position: static; }
+@media (min-width: 1101px) { .ux-gal:has(.hy-gal-bajo) { position: sticky; } }
 .hy-gal-bajo { grid-column: 2; display: grid; gap: 12px; margin-top: 12px; min-width: 0; }
 .hy-gal-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; } .hy-gal-2 img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--acc-tenue); border: 1px solid var(--borde); } .hy-gal-2 img[hidden] { display: none; } #galCota { object-fit: contain; }
 .hy-video { position: relative; aspect-ratio: 16 / 9; background: #000; } .hy-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -831,3 +833,16 @@ select option { color: var(--pri); background: #fff; font-weight: 500; }
 
 /* La foto de ambiente y la imagen con medidas se ven en la galería al elegirlas */
 .hy-zoomable { cursor: zoom-in; } .hy-zoomable:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+/* Ficha: complementos en la misma medida (cubrecolchón, sábana, almohada) */
+.hy-compl { gap: 14px; } .hy-compl li { padding: 12px; border: 1px solid var(--borde); }
+.hy-compl-m { display: block; margin: 2px 0 4px; } .hy-compl-acc { display: grid; gap: 4px; justify-items: end; }
+.hy-compl-add { min-height: 38px; padding: 0 16px; font-size: 13px; width: auto; }
+@media (max-width: 640px) { .hy-compl-acc { grid-column: 2; justify-items: start; grid-auto-flow: column; align-items: center; gap: 12px; } }
+
+/* Modelos agrupados por línea (orden por defecto): encabezado a todo el ancho con cantidad, precio desde y diferencia */
+.hy-linea-g { grid-column: 1 / -1; padding: 28px 0 6px; border-bottom: 1px solid var(--borde); margin-bottom: 4px; }
+.hy-linea-g:first-child { padding-top: 4px; }
+.hy-linea-g h2 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; } @media (max-width: 640px) { .hy-linea-g h2 { font-size: 22px; } }
+.hy-linea-g p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 14px; color: var(--t2); } .hy-linea-g strong { color: var(--pri); font-size: 16px; }
+.hy-linea-cerca { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 99px; background: var(--pri); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; }

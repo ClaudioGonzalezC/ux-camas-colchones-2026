@@ -98,7 +98,9 @@
 body.nt-sin-pestanas .nt-tab { display: none !important; }
 .nt-vbtn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--pri); color: #fff; font: 600 13.5px var(--sans); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .6); cursor: pointer; }
 .nt-vbtn:hover { background: var(--sec); } .nt-vbtn:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; } .nt-vbtn[hidden] { display: none; }
-.nt-vgrupo-pdp { bottom: 100px; } body.nt-panel-abierto .nt-vgrupo { display: none; }
+/* En escritorio el grupo queda en el mismo lugar en las tres páginas (abajo a la izquierda) y las barras fijas de compra y de comparación se corren a su derecha; en pantallas angostas la ficha lo sube sobre la barra de compra */
+@media (max-width: 899px) { .nt-vgrupo-pdp { bottom: 100px; } }
+@media (min-width: 900px) { body.nt-con-grupo .ux-compra, body.nt-con-grupo .ux-bandeja { left: 276px; } } body.nt-panel-abierto .nt-vgrupo { display: none; }
 .nt-visita { position: fixed; left: 50%; bottom: 20px; z-index: 460; width: min(600px, calc(100% - 24px)); transform: translateX(-50%); padding: 16px 20px 14px; background: #fff; border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 18px 50px -14px rgba(0, 0, 0, .6); font-family: var(--sans); color: var(--pri); }
 .nt-visita[hidden] { display: none; }
 .nt-v-cab { display: flex; align-items: center; justify-content: space-between; } .nt-v-n { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--t2); }
