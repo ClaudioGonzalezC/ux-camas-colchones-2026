@@ -68,6 +68,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; lett
 .v-carro-btn { position: absolute; left: 85.86%; top: 56.6%; transform: translate(-50%, -50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .v-carro-btn:hover { background: rgba(0, 0, 0, .06); }
 .v-carro-n { position: absolute; top: 0; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--acc); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+/* Móvil: el encabezado es otra imagen (menú, logo, cuenta y carro) y el carro queda en otro lugar */
+@media (max-width: 640px) { .v-carro-btn { left: 93.3%; top: 55.4%; } }
 
 .v-footer img { width: 100%; height: auto; margin-top: 80px; }
 

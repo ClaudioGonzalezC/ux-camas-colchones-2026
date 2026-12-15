@@ -7,7 +7,7 @@ const Shell = (() => {
         const top = document.createElement('div');
         top.className = 'v-top';
         top.innerHTML =
-            '<div class="v-top-wrap"><a class="v-top-img" href="' + ruta + 'guia.html" aria-label="Rosen, ir a la guía"><img src="images/header.webp" alt="Rosen — Camas y colchones" width="1600" height="152"></a>' +
+            '<div class="v-top-wrap"><a class="v-top-img" href="' + ruta + 'guia.html" aria-label="Rosen, ir a la guía"><picture><source media="(max-width: 640px)" srcset="images/header-movil.webp" width="850" height="392"><img src="images/header.webp" alt="Rosen — Camas y colchones" width="1600" height="152"></picture></a>' +
             '<button type="button" class="v-carro-btn" id="vCarroBtn" aria-label="Abrir el carro"><span class="v-carro-n" id="vCarroN" hidden>0</span></button></div>' +
             '<div class="v-bar"><nav class="v-bar-in" aria-label="Navegación">' +
             '<ol class="v-migas">' + (cfg.migas || []).map(m => '<li>' + (m[1] ? '<a href="' + m[1] + '">' + Cat.esc(m[0]) + '</a>' : '<span aria-current="page">' + Cat.esc(m[0]) + '</span>') + '</li>').join('') + '</ol>' +
@@ -63,7 +63,7 @@ const Shell = (() => {
 
         const foot = document.createElement('footer');
         foot.className = 'v-footer';
-        foot.innerHTML = '<img src="images/footer.webp" alt="Rosen — pie de página" width="1600" height="548" loading="lazy" decoding="async">';
+        foot.innerHTML = '<picture><source media="(max-width: 640px)" srcset="images/footer-movil.webp" width="846" height="1596"><img src="images/footer.webp" alt="Rosen — pie de página" width="1600" height="548" loading="lazy" decoding="async"></picture>';
         document.body.appendChild(foot);
 
         const cajon = document.createElement('div');

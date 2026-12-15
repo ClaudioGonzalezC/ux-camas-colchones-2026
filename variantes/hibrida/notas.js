@@ -4,6 +4,37 @@
    las capas, la ficha técnica, las opiniones y "Si te gustó" (F6, F8–F11), de Clarity en BigQuery (clarity_clics y clarity_scroll, 30-11-2026).
    Describen el sitio actual: muestran el problema de hoy, no prueban que la propuesta sea mejor. */
 (() => {
+    // Vista móvil: la página se muestra dentro de un marco de 390 px de ancho (la misma página, con sus notas y su visita), para ver cómo se ve en un teléfono
+    const EN_MARCO = window.top !== window, CLAVE_VISTA = 'ntVista';
+    const vistaMovil = () => { try { return localStorage.getItem(CLAVE_VISTA) === 'movil'; } catch (e) { return false; } };
+    if (!EN_MARCO && vistaMovil()) {
+        // El teléfono: la página arriba y, abajo, una barra como la de un navegador con los botones de las notas (así no tapan la página)
+        const marco = document.createElement('div'); marco.className = 'nt-marco';
+        const tel = document.createElement('div'); tel.className = 'nt-tel';
+        const fr = document.createElement('iframe'); fr.title = 'Vista móvil'; fr.src = location.href;
+        const barra = document.createElement('div'); barra.className = 'nt-marco-barra';
+        const BOTONES = [['.nt-vbtn', 'nt-vbtn', true], ['.nt-ojo:not(.nt-vista)', 'nt-ojo', true], ['.nt-vista', 'nt-ojo', false]];
+        const copias = BOTONES.map(([sel, cls, sigueGrupo]) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.hidden = true;
+            b.addEventListener('click', () => { try { fr.contentDocument.querySelector(sel).click(); } catch (e) {} setTimeout(sync, 80); });
+            barra.appendChild(b); return { sel, b, sigueGrupo };
+        });
+        function sync() {   // copia el aspecto y el estado de los botones de la página
+            try {
+                const d = fr.contentDocument, g = d.querySelector('.nt-vgrupo'); if (!g) return;
+                const oculto = g.hidden || d.body.classList.contains('nt-panel-abierto');
+                copias.forEach(c => { const o = d.querySelector(c.sel); if (!o) { c.b.hidden = true; return; }
+                    c.b.innerHTML = o.innerHTML; c.b.title = o.title || ''; c.b.setAttribute('aria-label', o.getAttribute('aria-label') || o.textContent.trim());
+                    c.b.hidden = c.sigueGrupo && oculto; });
+            } catch (e) {}
+        }
+        setInterval(sync, 300); fr.addEventListener('load', sync);
+        const ajustar = () => { fr.style.height = Math.max(320, Math.min(796, innerHeight - 32 - 60)) + 'px'; };
+        ajustar(); addEventListener('resize', ajustar);
+        tel.appendChild(fr); tel.appendChild(barra); marco.appendChild(tel); document.body.appendChild(marco); document.documentElement.style.overflow = 'hidden';
+        return;
+    }
+    if (EN_MARCO) { document.body.classList.add('nt-en-marco'); try { window.parent.history.replaceState(null, '', location.href); } catch (e) {} }   // la dirección de arriba sigue a la página del marco
     const TIPOS = {
         datos: 'Con datos',
         parcial: 'Respaldo parcial',
@@ -386,7 +417,8 @@
                 x = r.right + 8; y = r.top + Math.min(r.height, 28) / 2 - 12;
             } else if (n.pos === 'menu') {
                 // la cabecera es una imagen: la marca va justo encima de "Camas y Colchones" en la barra del menú (30 % del ancho, 84 % del alto)
-                x = r.left + r.width * 0.3; y = r.top + r.height * 0.84 - 38;
+                if (innerWidth <= 640) { x = r.left + r.width * 0.2; y = r.top + r.height * 0.55; }   // en móvil el menú es el icono de las tres rayas, a la izquierda
+                else { x = r.left + r.width * 0.3; y = r.top + r.height * 0.84 - 38; }
             } else {
                 x = n.pos === 'izq' ? r.left - 8 : r.right - 30;
                 if (n.pos === 'arriba') y = r.top - 26;   // enlaces cortos (miga, pestaña): la marca no tapa el texto
@@ -642,9 +674,22 @@
         ojo.title = ocultas ? 'Mostrar las pestañas Notas y Desarrollo' : 'Ocultar las pestañas Notas y Desarrollo';
     }
     ojo.addEventListener('click', () => { try { localStorage.setItem(CLAVE_PEST, pestOcultas() ? '1' : '0'); } catch (e) {} pintarOjo(); });
+    // Vista: cambia entre escritorio y móvil (el icono muestra la vista a la que se pasa)
+    const vista = document.createElement('button');
+    vista.type = 'button'; vista.className = 'nt-ojo nt-vista'; vista.hidden = !EN_MARCO && innerWidth < 900;
+    const ICO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const ICO_MOVIL = ICO + '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>';
+    const ICO_ESCRITORIO = ICO + '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+    const etiquetaVista = vistaMovil() ? 'Ver en escritorio' : 'Ver en móvil';
+    vista.innerHTML = vistaMovil() ? ICO_ESCRITORIO : ICO_MOVIL;
+    vista.setAttribute('aria-label', etiquetaVista); vista.title = etiquetaVista; vista.setAttribute('aria-pressed', String(vistaMovil()));
+    vista.addEventListener('click', () => {
+        try { localStorage.setItem(CLAVE_VISTA, vistaMovil() ? 'escritorio' : 'movil'); } catch (e) {}
+        if (EN_MARCO) window.parent.location.href = location.href; else location.reload();
+    });
     const visitaGrupo = document.createElement('div');
     visitaGrupo.className = 'nt-vgrupo' + (pagina === 'pdp' ? ' nt-vgrupo-pdp' : '');
-    visitaGrupo.appendChild(visitaBoton); visitaGrupo.appendChild(ojo); pintarOjo();
+    visitaGrupo.appendChild(visitaBoton); visitaGrupo.appendChild(ojo); visitaGrupo.appendChild(vista); pintarOjo();
     const visitaCard = document.createElement('div');
     visitaCard.className = 'nt-visita'; visitaCard.hidden = true; visitaCard.setAttribute('role', 'dialog'); visitaCard.setAttribute('aria-label', 'Visita guiada');
     visitaCard.innerHTML = '<div class="nt-v-cab"><span class="nt-v-n" id="ntVn"></span><button type="button" class="nt-v-x" aria-label="Salir de la visita guiada">×</button></div>' +

@@ -225,3 +225,13 @@ body.nt-sin-pestanas .nt-tab { display: none !important; }
 @media (max-width: 640px) { .nt-ej-l { grid-template-columns: 1fr; } }
 
 .nt-v-ej-e { align-self: flex-start; margin-top: 8px; }
+
+/* Vista móvil: teléfono sobre fondo neutro; la página arriba y, abajo, una barra con los botones de las notas (como la de un navegador) */
+.nt-marco { position: fixed; inset: 0; z-index: 2000; background: #d7d7d7; display: grid; place-items: center; }
+.nt-tel { width: 390px; max-width: 100%; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .5); }
+.nt-tel iframe { display: block; width: 100%; border: 0; background: #fff; }
+.nt-marco-barra { height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #f2f2f2; border-top: 1px solid #d0d0d0; }
+.nt-marco-barra [hidden] { display: none !important; }
+.nt-marco-barra .nt-vbtn, .nt-marco-barra .nt-ojo { box-shadow: none; }
+body.nt-en-marco .nt-vgrupo { display: none !important; }
+.nt-vista[hidden] { display: none; }
