@@ -181,11 +181,11 @@
               fuente: 'GA4, ' + VENTANA + '.' },
             { id: 'M5', sel: ['.v-nav a[data-guia]', '.v-nav'], tipo: 'datos', pos: 'arriba', titulo: 'Volver a la Guía con lo elegido',
               propone: 'El enlace "Guía" vuelve a la Guía con el tipo, el tamaño, la firmeza y el presupuesto elegidos.',
-              datos: 'El 25,7 % de los usuarios que ven Líneas ve la Guía en los 30 minutos siguientes (22,9 % en móvil y 32,2 % en escritorio). Solo 102 sesiones lo hacen con un enlace desde Líneas.',
+              datos: 'El 25,7 % de los usuarios que ven Líneas ve la Guía en la misma visita (22,9 % en móvil y 32,2 % en escritorio). Solo 102 sesiones lo hacen con un enlace desde Líneas.',
               porque: 'Mucha gente vuelve, pero hoy lo hace por otras páginas o con el botón atrás. Un enlace directo que conserva la búsqueda evita empezar de nuevo.',
               limite: 'Los embudos de GA4 cuentan usuarios, no sesiones, y este usó una muestra del 14 % de los datos. No se puede distinguir el botón atrás de otras rutas.',
               solidez: 'Media',
-              medir: 'Vuelta de Modelos a la Guía en 30 minutos, contra el 25,7 %.',
+              medir: 'Vuelta de Modelos a la Guía en la misma visita, contra el 25,7 %.',
               fuente: 'GA4, embudo por usuario, ' + VENTANA + '.' },
             { id: 'M6', decision: 'C4', sel: ['#confianza'], tipo: 'parcial', titulo: 'Despacho y devoluciones sobre los resultados',
               propone: 'Sobre la grilla de modelos, dos líneas: el costo de despacho desde el que se parte y el plazo de cambios y devoluciones, con enlace a las condiciones. Las mismas dos líneas van en la vista rápida.',
@@ -661,7 +661,7 @@
     const NOMBRE_PAG = { lineas: 'Modelos', pdp: 'la ficha' };
     // Pasos de cada página: el real si ya se visitó (se guarda), si no una estimación por las notas con dato
     const nEstatico = p => { try { const g = +sessionStorage.getItem('ntN_' + p); if (g) return g; } catch (e) {}
-        return (p === 'guia' ? PRESENTACION.length : 0) + (p === 'pdp' ? CIERRE.length : 0) + NOTAS[p].filter(n => VISITA[n.id] && n.id !== 'F9').length; };   // F9 no es un paso en pantalla
+        return (p === 'guia' ? PRESENTACION.length : 0) + (p === 'pdp' ? CIERRE.length : 0) + NOTAS[p].filter(n => VISITA[n.id]).length; };   // la visita termina en la ficha de New style 6, donde todas las notas de la visita (F9 incluida) son un paso
     function conteo() {   // paso global del primero de esta página y total; esta página cuenta con sus pasos reales
         const i = ORDEN.indexOf(pagina);
         const antes = ORDEN.slice(0, i).reduce((a, p) => a + nEstatico(p), 0);
