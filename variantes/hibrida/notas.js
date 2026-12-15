@@ -138,7 +138,7 @@
             { id: 'G12', decision: 'D3', ejemplo: ['referencia-menu.webp', 'Saatva (saatva.com)', 'En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses".'],
               refs: { n: 'La mayoría de los sitios de referencia usa accesos directos al comparador o al recomendador en el menú. Baymard recomienda repetir el contenido de recomendadores en la navegación principal, y no solo en la portada (el ejemplo que cita es Apple).', l: ['saatva', 'simba', 'eve', 'purple', 'leesa', 'nolah', 'apple'] },
               sel: ['.v-top-img'], pos: 'menu', tipo: 'sindato', titulo: 'Menú desplegable con recomendador y comparador',
-              propone: 'Al pasar el cursor por "Camas y Colchones", un desplegable ofrece el recomendador, el comparador y accesos por tipo y tamaño. Hoy ese menú lleva directo a la Guía y no despliega opciones.',
+              propone: 'Al pasar el cursor por "Camas y Colchones", un desplegable ofrece el recomendador, el comparador y accesos por tipo y tamaño. Hoy el menú ya despliega accesos por tipo (camas, colchones, bases) y por tamaño, y un enlace "Te ayudamos a elegir" que lleva a la Guía; no tiene recomendador ni comparador propios.',
               datos: SIN_DATO,
               porque: 'No hay una medición del menú actual: el dataset de GA4 no tiene los clics del home. La razón viene de investigación externa: la mayoría de los sitios de referencia pone accesos directos al comparador o al recomendador en el menú, y Baymard recomienda repetir el contenido de los recomendadores en la navegación principal, no solo en la portada.',
               limite: 'Son prácticas de otros sitios, no un dato de Rosen. Que quien entra por el menú prefiera el recomendador o el comparador antes que ir al listado no está medido.',
@@ -584,8 +584,8 @@
               ['Propuesta', [['Menú', 'nuevo'], 'Guía', ['Modelos', 'nuevo'], 'Ficha', 'Carrito']]
           ],
           etapas: [
-              ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy "Camas y Colchones" lleva a la Guía y no despliega opciones.', { i: 'referencia-menu.webp', ref: true, c: 'Saatva (saatva.com). En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses". Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.' }],
-              ['Guía', 'Se elige tipo, tamaño, firmeza y presupuesto, y debajo aparecen los modelos que calzan.', 'Hoy solo informa. Ahora lo elegido viaja a los pasos siguientes.'],
+              ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy el menú ya despliega accesos por tipo y tamaño, y "Te ayudamos a elegir" lleva a la Guía; no tiene recomendador ni comparador.', { i: 'referencia-menu.webp', ref: true, c: 'Saatva (saatva.com). En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses". Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.' }],
+              ['Guía', 'Se elige tipo, tamaño, firmeza y presupuesto, y debajo aparecen los modelos que calzan.', 'Hoy es una página de categorías y contenido, sin filtros para elegir. Ahora lo elegido viaja a los pasos siguientes.'],
               ['Modelos', 'Solo los modelos de esa combinación, cada uno con su precio, ordenables por precio o descuento.', 'Reemplaza a Líneas y al listado intermedio al que lleva cada "Ver más".'],
               ['Ficha', 'Una ficha por modelo. La medida y el tipo se cambian dentro de ella.', 'Hoy cada medida es una ficha distinta.'],
               ['Carrito', 'Se agrega desde la ficha o desde la barra fija de compra.', 'Sin cambios.']
