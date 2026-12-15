@@ -585,8 +585,8 @@
           ],
           etapas: [
               ['Menú', 'Un desplegable de Camas y Colchones con recomendador, comparador y accesos por tipo y tamaño.', 'Hoy "Camas y Colchones" lleva a la Guía y no despliega opciones.', { i: 'referencia-menu.webp', ref: true, c: 'Saatva (saatva.com). En el menú de colchones, "Take our mattress quiz" y "Compare our mattresses" aparecen junto a "Shop all mattresses". Es un ejemplo de otro sitio, capturado para el análisis v1 y no vuelto a revisar: no es un dato de Rosen.' }],
-              ['Guía', 'Se elige tipo, tamaño, firmeza y medida, y debajo aparecen los modelos que calzan.', 'Hoy solo informa. Ahora lo elegido viaja a los pasos siguientes.'],
-              ['Modelos', 'Solo los modelos de esa combinación, cada uno con su precio, ordenables por precio o descuento.', 'Reemplaza a Líneas y al listado de 16 variantes mezcladas.'],
+              ['Guía', 'Se elige tipo, tamaño, firmeza y presupuesto, y debajo aparecen los modelos que calzan.', 'Hoy solo informa. Ahora lo elegido viaja a los pasos siguientes.'],
+              ['Modelos', 'Solo los modelos de esa combinación, cada uno con su precio, ordenables por precio o descuento.', 'Reemplaza a Líneas y al listado intermedio al que lleva cada "Ver más".'],
               ['Ficha', 'Una ficha por modelo. La medida y el tipo se cambian dentro de ella.', 'Hoy cada medida es una ficha distinta.'],
               ['Carrito', 'Se agrega desde la ficha o desde la barra fija de compra.', 'Sin cambios.']
           ],
