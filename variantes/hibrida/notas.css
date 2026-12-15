@@ -237,3 +237,5 @@ body.nt-sin-pestanas .nt-tab { display: none !important; }
 .nt-marco-barra .nt-vbtn, .nt-marco-barra .nt-ojo { box-shadow: none; }
 body.nt-en-marco .nt-vgrupo { display: none !important; }
 .nt-vista[hidden] { display: none; }
+/* Listas largas en una lámina (más de cinco puntos): dos columnas en pantallas anchas para que quepan sin desplazar */
+@media (min-width: 901px) { .nt-v-slide .nt-v-l:has(> li:nth-child(6)) { max-width: 1200px; grid-template-columns: 1fr 1fr; } }

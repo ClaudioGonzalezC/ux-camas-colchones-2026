@@ -652,13 +652,13 @@
     ];
     // Cierre: lámina final de la visita, solo en la última página (la ficha), después de todas las notas
     const CIERRE = [
-        { t: 'Cómo se construye', c: 'Quién hace cada parte, en 29 elementos',
-          x: 'La propuesta se reparte entre cuatro equipos. Lo que más depende de otros es el backend: 12 de los 29 elementos son de Infracommerce.',
+        { t: 'Cómo se construye', c: 'Quién hace cada parte, en 32 elementos',
+          x: 'La propuesta se reparte entre cuatro equipos. Lo que más depende de otros es el backend: 13 de los 32 elementos son de Infracommerce.',
           cifras: [
-              ['Infracommerce · backend', '12 de 29', 'Costo y fecha de despacho por comuna, atributos que faltan, valoración real, orden por más valorados y mantener la búsqueda entre pantallas.'],
-              ['Tema Rosen · frontend', '10 de 29', 'Panel de búsqueda, tarjetas con precio por tamaño, comparador, zona de compra con barra fija, galería e índice de secciones.'],
-              ['Page Builder', '5 de 29', 'Servicios, despacho y devoluciones, ayudas, "La innovación del descanso" y garantía: bloques de contenido editables.'],
-              ['Administrador', '2 de 29', 'Orden y nombre de los filtros, e imágenes con medidas y fotos de ambiente por producto.']],
+              ['Infracommerce · backend', '13 de 32', 'Costo y fecha de despacho por comuna, atributos que faltan, valoración real, complementos por medida, orden por más valorados y mantener la búsqueda entre pantallas.'],
+              ['Tema Rosen · frontend', '12 de 32', 'Panel de búsqueda, tarjetas con precio por tamaño, listado agrupado por línea, comparador, zona de compra con barra fija, complementos, galería e índice de secciones.'],
+              ['Page Builder', '5 de 32', 'Servicios, despacho y devoluciones, ayudas, "La innovación del descanso" y garantía: bloques de contenido editables.'],
+              ['Administrador', '2 de 32', 'Orden y nombre de los filtros, e imágenes con medidas y fotos de ambiente por producto.']],
           pie: 'Basado en la revisión de rosen.cl del 06-12-2026, sin acceso al administrador. Lo que dice "por confirmar" en la pestaña Desarrollo hay que validarlo con el equipo técnico.' },
         { t: 'Cómo sabremos si funciona', c: 'Seis medidas y su punto de partida',
           x: 'No prometemos un porcentaje de mejora: comparamos el antes y el después con las mismas herramientas.',
@@ -670,13 +670,15 @@
               ['Problema 5 · Ayuda para elegir', '2,5 %', 'de las sesiones de la Guía usa hoy el recomendador. Mediremos cuántos abren el cuestionario y cuántos lo terminan.'],
               ['Problema 6 · Velocidad de la ficha', '7,7–8,7 MB', 'pesa hoy la ficha, y tarda de 14 a 16 segundos en cargar. Mediremos peso y tiempo con la misma herramienta y dispositivo.']],
           pie: 'El resultado final es la compra de quienes visitan la Guía (hoy 3,1 % en móvil y 9,5 % en escritorio): la miraremos antes y después. Las metas numéricas están por definir.' },
-        { t: 'Lo que necesitamos decidir', c: 'Cinco decisiones para esta reunión',
+        { t: 'Lo que necesitamos decidir', c: 'Siete decisiones para esta reunión',
           x: 'Sin estas definiciones no se puede pasar de la propuesta a la construcción.',
           l: ['<b>Varias medidas en una sola ficha</b>Hoy cada medida es un producto distinto. Cambiarla dentro de la ficha exige productos configurables o un desarrollo a medida: hay que decidir si se hace y cómo, con Infracommerce.',
               '<b>Quién completa los datos que faltan</b>Atributos de los modelos (adaptación, alturas, tecnología), costo y fecha de despacho por comuna, y valoración real en Magento. Hay que definir quién los carga y para cuándo.',
               '<b>Quién etiqueta los eventos</b>Hoy la propuesta no tiene etiquetado. Sin él no se pueden medir los cambios de medida dentro de la ficha ni comparar con el sitio actual.',
               '<b>Qué metas fijamos</b>Con qué cifra consideramos que funcionó, a partir de los puntos de partida de la lámina anterior.',
-              '<b>Dos apuestas sin respaldo</b>Más fotos y video en la ficha más lenta, y un carrusel de alternativas al final. Hay que acordar que se prueban y qué se hace si no se usan.'] },
+              '<b>Dos apuestas sin respaldo</b>Más fotos y video en la ficha más lenta, y un carrusel de alternativas al final. Hay que acordar que se prueban y qué se hace si no se usan.',
+              '<b>El reparto de ventas por línea</b>Una cifra agregada de comercial: cuánto se vende hoy de cada línea y el precio promedio del colchón vendido. Es el punto de partida para saber si agrupar Modelos por línea mueve la venta hacia las líneas más altas.',
+              '<b>Si se hace la tabla "Compara las líneas"</b>NN/g la recomienda para menos de cinco niveles, pero solo sirve con atributos comparables entre líneas, y hoy cada línea se describe con textos de marketing. Hay que decidir si se construye y quién define esos atributos.'] },
         { t: 'Fin', c: 'Gracias' }
     ];
     let vis = { paso: 0, pasos: [], el: null };
@@ -869,11 +871,13 @@
             ['back', 'Atributos que faltan y su carga masiva', 'Adaptación, Alto y alturas de la cama, Tecnología; todos con unidad y nombre iguales entre modelos. En el prototipo muchos dicen "Sin dato". Alimentan los puntos clave y la ficha técnica.'],
             ['back', 'Valoración real en Magento', 'Promedio, reparto por estrellas, comodidad, diseño y firmeza percibida de Verificado, disponibles por modelo en el catálogo (hoy el widget es externo). El prototipo usa cifras agregadas de feb a sep 2026. Por confirmar: qué permite el plan de Verificado.'],
             ['back', 'Alternativas con diferencia de precio y firmeza', 'Regla de recomendación propia o configuración de Product Recommendations; hoy "Si te gustó…" recibe el 0,1 % de los clics.'],
+            ['back', 'Complementos en la medida del producto', 'Regla que relaciona cada medida con su cubrecolchón, sábana y almohada, con precio y stock. Magento trae productos relacionados y de venta cruzada, pero no por medida: hay que definir si se configura por producto o con una regla (por confirmar).'],
             ['back', 'Varios tamaños en una sola ficha (por decidir)', 'Hoy cada tamaño es un producto distinto y las "otras medidas" son enlaces. Elegirlas dentro de la misma ficha exige productos configurables o un desarrollo a medida. El prototipo funciona con enlaces, sin este cambio.'],
             ['front', 'Puntos clave junto al precio', 'Bloque nuevo en la ficha, con los datos que entregue el backend.'],
             ['front', 'Zona de compra con botón en la página y barra fija de apoyo', 'Plantilla y JavaScript del tema; la barra fija se oculta cuando el botón está a la vista.'],
             ['front', 'Galería con miniaturas laterales, fotos y video bajo la galería', 'El módulo de galería es del tema Rosen.'],
             ['front', 'Secciones abiertas con índice fijo en lugar de pestañas', 'Hoy las pestañas son las nativas de Magento (Descripción y Ficha técnica).'],
+            ['front', 'Sección "Completa tu cama" con botón Agregar', 'Bloque nuevo bajo la zona de compra; agrega al carro sin salir de la ficha y sin marcar nada por defecto. En el carro se sugieren los mismos complementos.'],
             ['front', 'Ficha técnica en tabla con imagen de medidas al lado', 'Presentación; los datos son del backend y del administrador.'],
             ['front', 'Opiniones a todo el ancho y resumen junto a los puntos clave', 'Posición y diseño del widget de Verificado; el contenido depende de su configuración.'],
             ['pb', 'La innovación del descanso, capas, "¿Por qué elegirlo?" y video', 'Ya se arman en Page Builder; solo cambia su orden y su texto. Moverlos fuera de la columna lateral es trabajo del tema.'],
@@ -886,6 +890,7 @@
             ['back', 'Valoración real en las tarjetas y en el comparador', 'Mismo dato de Verificado en el catálogo; los modelos sin reseñas muestran "Sin opiniones aún".'],
             ['back', 'Persistir la búsqueda entre Guía, Modelos y ficha', 'Tipo, tamaño, firmeza y presupuesto viajan en la URL o la sesión; hoy no están todos como filtros equivalentes.'],
             ['front', 'Tarjeta con precio por tamaño, vista rápida y selector de medida', 'Plantilla del listado del tema.'],
+            ['front', 'Listado agrupado por línea, con su precio desde', 'Plantilla del listado del tema: un encabezado por línea con cantidad de modelos, precio desde y en qué se diferencia; con presupuesto, primero la línea más cercana. Los textos salen de los que rosen.cl ya publica para cada línea.'],
             ['front', 'Comparador agrupado, con lo igual resumido y encabezados fijos', 'Magento ya trae comparación de productos; el cambio es de presentación.'],
             ['pb', 'Franja de despacho y devoluciones sobre los resultados', 'Texto editable en un bloque CMS; su posición sobre la grilla es del tema.'],
             ['adm', 'Orden y nombre de los filtros', 'Atributos del catálogo y su configuración en Elasticsuite.']
@@ -902,9 +907,9 @@
     };
     // Dónde está en la página cada elemento de DESARROLLO (mismo orden que las listas de arriba)
     const DEV_SEL = {
-        pdp: [['.hy-ent'], ['.hy-pk-fp'], ['#verOpiniones'], ['[aria-label="Alternativas (desliza para ver más)"]', '#altT'], ['#medidas'],
-              ['#puntos'], ['#comprar', '.ux-compra'], ['.ux-gal'], ['#secNav'], ['#fichaT'], ['#opiniones-t'], ['.hy-capas-sub', '#capasT'], ['.hy-devol', '#devoluciones'], ['#mini', '#galBajo']],
-        lineas: [['#gAdapt', '#gVal'], ['#orden'], ['.ux-card .ux-est', '.ux-card'], ['.v-nav'], ['.ux-card .ux-precio', '.ux-card'], ['.ux-card .hy-acc-comp', '.ux-card .hy-comp', '.ux-card .ux-comparar'], ['#confianza'], ['#gLinea', '#rail']],
+        pdp: [['.hy-ent'], ['.hy-pk-fp'], ['#verOpiniones'], ['[aria-label="Alternativas (desliza para ver más)"]', '#altT'], ['#complementos h2', '#complementos'], ['#medidas'],
+              ['#puntos'], ['#comprar', '.ux-compra'], ['.ux-gal'], ['#secNav'], ['#complementos .hy-compl-add', '#complementos'], ['#fichaT'], ['#opiniones-t'], ['.hy-capas-sub', '#capasT'], ['.hy-devol', '#devoluciones'], ['#mini', '#galBajo']],
+        lineas: [['#gAdapt', '#gVal'], ['#orden'], ['.ux-card .ux-est', '.ux-card'], ['.v-nav'], ['.ux-card .ux-precio', '.ux-card'], ['.hy-linea-g h2', '.hy-linea-g'], ['.ux-card .hy-acc-comp', '.ux-card .hy-comp', '.ux-card .ux-comparar'], ['#confianza'], ['#gLinea', '#rail']],
         guia: [['#fResumen'], ['#fAyuda'], ['#prevRoot'], ['#fBusqueda'], ['#fOtros'], ['#servT', '#servDespacho'], ['#ayudaT']]
     };
     const devTab = document.createElement('button');
